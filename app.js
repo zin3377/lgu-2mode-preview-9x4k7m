@@ -1,0 +1,3366 @@
+/* ===== 샘플 데이터 (운영 시작 시 엑셀 업로드·JSON 복원으로 교체) ===== */
+var SAMPLE = {
+ "companies": [
+  {
+   "id": "c01",
+   "name": "(주)수완푸드",
+   "industry": "요식업",
+   "region": "광주 광산구",
+   "size": 12,
+   "team": "광주수완팀",
+   "status": "정상",
+   "place": true,
+   "localRank": 3,
+   "blogRank": 2,
+   "blogTop": 5,
+   "rankChange": 1,
+   "isNew": false,
+   "lat": 35.177701,
+   "lng": 126.829622,
+   "activities": {
+    "visit": true,
+    "place": true,
+    "photo": true,
+    "blog": false,
+    "review": true
+   },
+   "competitors": [
+    {
+     "name": "KT 수완점",
+     "lat": 35.17905,
+     "lng": 126.830498,
+     "rating": 4.0,
+     "reviews": 164,
+     "hours": "10:00-19:30",
+     "recent": "결합 할인 안내 중"
+    },
+    {
+     "name": "SKT 수완중앙점",
+     "lat": 35.17641,
+     "lng": 126.832276,
+     "rating": 3.9,
+     "reviews": 96,
+     "hours": "09:30-19:00",
+     "recent": "결합 할인 안내 중"
+    },
+    {
+     "name": "KT 수완역전점",
+     "lat": 35.17835,
+     "lng": 126.833845,
+     "rating": 4.3,
+     "reviews": 164,
+     "hours": "09:30-19:00",
+     "recent": "공시지원금 상향 안내"
+    },
+    {
+     "name": "SKT 수완2호점",
+     "lat": 35.174245,
+     "lng": 126.836479,
+     "rating": 4.1,
+     "reviews": 72,
+     "hours": "10:00-21:00",
+     "recent": "방문 리뷰 이벤트 진행"
+    },
+    {
+     "name": "알뜰폰 수완점",
+     "lat": 35.170207,
+     "lng": 126.825517,
+     "rating": 3.7,
+     "reviews": 54,
+     "hours": "10:00-20:00",
+     "recent": "리뷰 이벤트 종료"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "name": "(주)첨단헬스케어",
+   "industry": "헬스장",
+   "region": "광주 북구",
+   "size": 8,
+   "team": "광주첨단팀",
+   "status": "정상",
+   "place": true,
+   "localRank": 5,
+   "blogRank": 4,
+   "blogTop": 3,
+   "rankChange": 2,
+   "isNew": true,
+   "lat": 35.22075,
+   "lng": 126.847409,
+   "activities": {
+    "visit": true,
+    "place": true,
+    "photo": true,
+    "blog": false,
+    "review": false
+   },
+   "competitors": [
+    {
+     "name": "KT 첨단점",
+     "lat": 35.220534,
+     "lng": 126.848792,
+     "rating": 4.4,
+     "reviews": 72,
+     "hours": "09:30-19:00",
+     "recent": "결합 할인 안내 중"
+    },
+    {
+     "name": "SKT 첨단중앙점",
+     "lat": 35.22278,
+     "lng": 126.844996,
+     "rating": 4.6,
+     "reviews": 28,
+     "hours": "10:00-19:00",
+     "recent": "신규 개통 이벤트 진행 중"
+    },
+    {
+     "name": "KT 첨단역전점",
+     "lat": 35.221435,
+     "lng": 126.842879,
+     "rating": 4.8,
+     "reviews": 128,
+     "hours": "10:00-21:00",
+     "recent": "결합 할인 안내 중"
+    },
+    {
+     "name": "SKT 첨단2호점",
+     "lat": 35.218645,
+     "lng": 126.840542,
+     "rating": 3.6,
+     "reviews": 210,
+     "hours": "09:30-19:00",
+     "recent": "결합 할인 안내 중"
+    },
+    {
+     "name": "알뜰폰 첨단점",
+     "lat": 35.228493,
+     "lng": 126.851422,
+     "rating": 4.1,
+     "reviews": 118,
+     "hours": "10:00-21:00",
+     "recent": "신규 매장 오픈 안내"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "name": "(주)전주한옥베이커리",
+   "industry": "베이커리",
+   "region": "전주 완산구",
+   "size": 15,
+   "team": "전주팀",
+   "status": "정상",
+   "place": true,
+   "localRank": 2,
+   "blogRank": 1,
+   "blogTop": 8,
+   "rankChange": 0,
+   "isNew": false,
+   "lat": 35.811467,
+   "lng": 127.113927,
+   "activities": {
+    "visit": true,
+    "place": true,
+    "photo": true,
+    "blog": true,
+    "review": true
+   },
+   "competitors": [
+    {
+     "name": "KT 완산점",
+     "lat": 35.81094,
+     "lng": 127.115788,
+     "rating": 3.9,
+     "reviews": 28,
+     "hours": "10:00-19:00",
+     "recent": "공시지원금 상향 안내"
+    },
+    {
+     "name": "SKT 완산중앙점",
+     "lat": 35.813779,
+     "lng": 127.112176,
+     "rating": 4.0,
+     "reviews": 128,
+     "hours": "10:00-20:00",
+     "recent": "방문 리뷰 이벤트 진행"
+    },
+    {
+     "name": "KT 완산역전점",
+     "lat": 35.814965,
+     "lng": 127.111657,
+     "rating": 4.4,
+     "reviews": 210,
+     "hours": "09:30-19:00",
+     "recent": "사은품 증정 이벤트"
+    },
+    {
+     "name": "SKT 완산2호점",
+     "lat": 35.812803,
+     "lng": 127.12097,
+     "rating": 4.7,
+     "reviews": 28,
+     "hours": "10:00-19:30",
+     "recent": "기기 변경 프로모션 안내"
+    },
+    {
+     "name": "알뜰폰 완산점",
+     "lat": 35.819466,
+     "lng": 127.117659,
+     "rating": 4.2,
+     "reviews": 118,
+     "hours": "09:30-19:00",
+     "recent": "신규 개통 이벤트 진행 중"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "name": "(주)안산테크",
+   "industry": "IT서비스",
+   "region": "안산 단원구",
+   "size": 32,
+   "team": "안산팀",
+   "status": "주의",
+   "place": true,
+   "localRank": 18,
+   "blogRank": 12,
+   "blogTop": 1,
+   "rankChange": -3,
+   "isNew": false,
+   "lat": 37.318274,
+   "lng": 126.830617,
+   "activities": {
+    "visit": true,
+    "place": true,
+    "photo": false,
+    "blog": false,
+    "review": false
+   },
+   "competitors": [
+    {
+     "name": "KT 단원점",
+     "lat": 37.31974,
+     "lng": 126.831229,
+     "rating": 4.6,
+     "reviews": 248,
+     "hours": "10:00-19:30",
+     "recent": "사은품 증정 이벤트"
+    },
+    {
+     "name": "SKT 단원중앙점",
+     "lat": 37.315691,
+     "lng": 126.831361,
+     "rating": 3.9,
+     "reviews": 118,
+     "hours": "10:00-19:30",
+     "recent": "신규 매장 오픈 안내"
+    },
+    {
+     "name": "KT 단원역전점",
+     "lat": 37.320757,
+     "lng": 126.826408,
+     "rating": 3.8,
+     "reviews": 248,
+     "hours": "10:00-19:00",
+     "recent": "공시지원금 상향 안내"
+    },
+    {
+     "name": "SKT 단원2호점",
+     "lat": 37.323439,
+     "lng": 126.826048,
+     "rating": 4.6,
+     "reviews": 28,
+     "hours": "10:00-20:00",
+     "recent": "결합 할인 안내 중"
+    },
+    {
+     "name": "알뜰폰 단원점",
+     "lat": 37.316606,
+     "lng": 126.840945,
+     "rating": 4.4,
+     "reviews": 164,
+     "hours": "10:00-19:30",
+     "recent": "리뷰 이벤트 종료"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "name": "(주)수완카페로스터리",
+   "industry": "카페",
+   "region": "광주 광산구",
+   "size": 6,
+   "team": "광주수완팀",
+   "status": "정상",
+   "place": true,
+   "localRank": 4,
+   "blogRank": 3,
+   "blogTop": 4,
+   "rankChange": 1,
+   "isNew": true,
+   "lat": 35.176036,
+   "lng": 126.830292,
+   "activities": {
+    "visit": true,
+    "place": true,
+    "photo": true,
+    "blog": false,
+    "review": false
+   },
+   "competitors": [
+    {
+     "name": "KT 수완점",
+     "lat": 35.176393,
+     "lng": 126.828464,
+     "rating": 4.0,
+     "reviews": 54,
+     "hours": "09:30-19:00",
+     "recent": "방문 리뷰 이벤트 진행"
+    },
+    {
+     "name": "SKT 수완중앙점",
+     "lat": 35.177634,
+     "lng": 126.832987,
+     "rating": 4.1,
+     "reviews": 164,
+     "hours": "10:00-21:00",
+     "recent": "기기 변경 프로모션 안내"
+    },
+    {
+     "name": "KT 수완역전점",
+     "lat": 35.179625,
+     "lng": 126.827407,
+     "rating": 4.5,
+     "reviews": 248,
+     "hours": "10:00-19:00",
+     "recent": "방문 리뷰 이벤트 진행"
+    },
+    {
+     "name": "SKT 수완2호점",
+     "lat": 35.180275,
+     "lng": 126.836485,
+     "rating": 4.4,
+     "reviews": 248,
+     "hours": "10:00-19:00",
+     "recent": "기기 변경 프로모션 안내"
+    },
+    {
+     "name": "알뜰폰 수완점",
+     "lat": 35.181194,
+     "lng": 126.838374,
+     "rating": 3.7,
+     "reviews": 164,
+     "hours": "10:00-21:00",
+     "recent": "공시지원금 상향 안내"
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "name": "(주)광주뷰티랩",
+   "industry": "미용실",
+   "region": "광주 서구",
+   "size": 9,
+   "team": "광주수완팀",
+   "status": "정상",
+   "place": true,
+   "localRank": 6,
+   "blogRank": 5,
+   "blogTop": 2,
+   "rankChange": -1,
+   "isNew": false,
+   "lat": 35.153419,
+   "lng": 126.889026,
+   "activities": {
+    "visit": true,
+    "place": true,
+    "photo": true,
+    "blog": true,
+    "review": false
+   },
+   "competitors": [
+    {
+     "name": "KT 상무점",
+     "lat": 35.153738,
+     "lng": 126.887755,
+     "rating": 4.0,
+     "reviews": 248,
+     "hours": "10:00-19:30",
+     "recent": "기기 변경 프로모션 안내"
+    },
+    {
+     "name": "SKT 상무중앙점",
+     "lat": 35.151187,
+     "lng": 126.88933,
+     "rating": 4.5,
+     "reviews": 210,
+     "hours": "10:00-19:00",
+     "recent": "신규 매장 오픈 안내"
+    },
+    {
+     "name": "KT 상무역전점",
+     "lat": 35.152618,
+     "lng": 126.884742,
+     "rating": 3.9,
+     "reviews": 118,
+     "hours": "10:00-21:00",
+     "recent": "신규 개통 이벤트 진행 중"
+    },
+    {
+     "name": "SKT 상무2호점",
+     "lat": 35.157125,
+     "lng": 126.883607,
+     "rating": 4.3,
+     "reviews": 248,
+     "hours": "10:00-19:30",
+     "recent": "신규 매장 오픈 안내"
+    },
+    {
+     "name": "알뜰폰 상무점",
+     "lat": 35.155428,
+     "lng": 126.879505,
+     "rating": 4.7,
+     "reviews": 41,
+     "hours": "10:00-20:00",
+     "recent": "신규 개통 이벤트 진행 중"
+    }
+   ]
+  },
+  {
+   "id": "c07",
+   "name": "(주)전주모터스",
+   "industry": "자동차 정비",
+   "region": "전주 덕진구",
+   "size": 21,
+   "team": "전주팀",
+   "status": "미노출",
+   "place": false,
+   "localRank": null,
+   "blogRank": null,
+   "blogTop": 0,
+   "rankChange": 0,
+   "isNew": false,
+   "lat": 35.84464,
+   "lng": 127.128967,
+   "activities": {
+    "visit": true,
+    "place": false,
+    "photo": false,
+    "blog": false,
+    "review": false
+   },
+   "competitors": [
+    {
+     "name": "KT 덕진점",
+     "lat": 35.84365,
+     "lng": 127.12882,
+     "rating": 4.2,
+     "reviews": 118,
+     "hours": "10:00-20:00",
+     "recent": "기기 변경 프로모션 안내"
+    },
+    {
+     "name": "SKT 덕진중앙점",
+     "lat": 35.845986,
+     "lng": 127.126074,
+     "rating": 3.8,
+     "reviews": 128,
+     "hours": "10:00-20:00",
+     "recent": "사은품 증정 이벤트"
+    },
+    {
+     "name": "KT 덕진역전점",
+     "lat": 35.846809,
+     "lng": 127.125132,
+     "rating": 4.7,
+     "reviews": 128,
+     "hours": "10:00-20:00",
+     "recent": "사은품 증정 이벤트"
+    },
+    {
+     "name": "SKT 덕진2호점",
+     "lat": 35.849196,
+     "lng": 127.123272,
+     "rating": 3.9,
+     "reviews": 54,
+     "hours": "10:00-21:00",
+     "recent": "방문 리뷰 이벤트 진행"
+    },
+    {
+     "name": "알뜰폰 덕진점",
+     "lat": 35.852531,
+     "lng": 127.126648,
+     "rating": 4.6,
+     "reviews": 54,
+     "hours": "10:00-19:30",
+     "recent": "결합 할인 안내 중"
+    }
+   ]
+  },
+  {
+   "id": "c08",
+   "name": "(주)안산키즈스쿨",
+   "industry": "교육",
+   "region": "안산 상록구",
+   "size": 18,
+   "team": "안산팀",
+   "status": "주의",
+   "place": true,
+   "localRank": 14,
+   "blogRank": 9,
+   "blogTop": 1,
+   "rankChange": 2,
+   "isNew": false,
+   "lat": 37.297858,
+   "lng": 126.870919,
+   "activities": {
+    "visit": true,
+    "place": true,
+    "photo": true,
+    "blog": false,
+    "review": false
+   },
+   "competitors": [
+    {
+     "name": "KT 상록점",
+     "lat": 37.298643,
+     "lng": 126.87196,
+     "rating": 4.4,
+     "reviews": 41,
+     "hours": "10:00-19:00",
+     "recent": "사은품 증정 이벤트"
+    },
+    {
+     "name": "SKT 상록중앙점",
+     "lat": 37.299936,
+     "lng": 126.86926,
+     "rating": 4.0,
+     "reviews": 118,
+     "hours": "10:00-21:00",
+     "recent": "리뷰 이벤트 종료"
+    },
+    {
+     "name": "KT 상록역전점",
+     "lat": 37.293771,
+     "lng": 126.870821,
+     "rating": 4.3,
+     "reviews": 72,
+     "hours": "09:30-19:00",
+     "recent": "기기 변경 프로모션 안내"
+    },
+    {
+     "name": "SKT 상록2호점",
+     "lat": 37.298527,
+     "lng": 126.87921,
+     "rating": 3.8,
+     "reviews": 96,
+     "hours": "10:00-21:00",
+     "recent": "신규 개통 이벤트 진행 중"
+    },
+    {
+     "name": "알뜰폰 상록점",
+     "lat": 37.302142,
+     "lng": 126.880236,
+     "rating": 4.6,
+     "reviews": 41,
+     "hours": "10:00-19:30",
+     "recent": "신규 개통 이벤트 진행 중"
+    }
+   ]
+  },
+  {
+   "id": "c09",
+   "name": "(주)수완약국",
+   "industry": "약국",
+   "region": "광주 광산구",
+   "size": 5,
+   "team": "광주수완팀",
+   "status": "정상",
+   "place": true,
+   "localRank": 1,
+   "blogRank": 2,
+   "blogTop": 2,
+   "rankChange": 0,
+   "isNew": true,
+   "lat": 35.179959,
+   "lng": 126.829451,
+   "activities": {
+    "visit": true,
+    "place": true,
+    "photo": false,
+    "blog": false,
+    "review": false
+   },
+   "competitors": [
+    {
+     "name": "KT 수완점",
+     "lat": 35.181063,
+     "lng": 126.828274,
+     "rating": 4.5,
+     "reviews": 118,
+     "hours": "10:00-21:00",
+     "recent": "공시지원금 상향 안내"
+    },
+    {
+     "name": "SKT 수완중앙점",
+     "lat": 35.178452,
+     "lng": 126.831547,
+     "rating": 3.9,
+     "reviews": 128,
+     "hours": "09:30-19:00",
+     "recent": "리뷰 이벤트 종료"
+    },
+    {
+     "name": "KT 수완역전점",
+     "lat": 35.184235,
+     "lng": 126.828861,
+     "rating": 3.7,
+     "reviews": 210,
+     "hours": "10:00-19:30",
+     "recent": "방문 리뷰 이벤트 진행"
+    },
+    {
+     "name": "SKT 수완2호점",
+     "lat": 35.173647,
+     "lng": 126.830315,
+     "rating": 4.2,
+     "reviews": 72,
+     "hours": "10:00-20:00",
+     "recent": "신규 개통 이벤트 진행 중"
+    },
+    {
+     "name": "알뜰폰 수완점",
+     "lat": 35.175325,
+     "lng": 126.83831,
+     "rating": 4.8,
+     "reviews": 164,
+     "hours": "10:00-20:00",
+     "recent": "방문 리뷰 이벤트 진행"
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "name": "(주)첨단치과",
+   "industry": "치과",
+   "region": "광주 북구",
+   "size": 14,
+   "team": "광주첨단팀",
+   "status": "정상",
+   "place": true,
+   "localRank": 3,
+   "blogRank": 2,
+   "blogTop": 6,
+   "rankChange": 3,
+   "isNew": false,
+   "lat": 35.220584,
+   "lng": 126.849724,
+   "activities": {
+    "visit": true,
+    "place": true,
+    "photo": true,
+    "blog": true,
+    "review": false
+   },
+   "competitors": [
+    {
+     "name": "KT 첨단점",
+     "lat": 35.22202,
+     "lng": 126.850358,
+     "rating": 3.8,
+     "reviews": 28,
+     "hours": "10:00-19:00",
+     "recent": "공시지원금 상향 안내"
+    },
+    {
+     "name": "SKT 첨단중앙점",
+     "lat": 35.222806,
+     "lng": 126.851472,
+     "rating": 4.0,
+     "reviews": 54,
+     "hours": "10:00-21:00",
+     "recent": "리뷰 이벤트 종료"
+    },
+    {
+     "name": "KT 첨단역전점",
+     "lat": 35.223281,
+     "lng": 126.846247,
+     "rating": 4.0,
+     "reviews": 54,
+     "hours": "10:00-19:30",
+     "recent": "신규 개통 이벤트 진행 중"
+    },
+    {
+     "name": "SKT 첨단2호점",
+     "lat": 35.226426,
+     "lng": 126.852227,
+     "rating": 3.7,
+     "reviews": 118,
+     "hours": "09:30-19:00",
+     "recent": "방문 리뷰 이벤트 진행"
+    },
+    {
+     "name": "알뜰폰 첨단점",
+     "lat": 35.225995,
+     "lng": 126.856504,
+     "rating": 4.6,
+     "reviews": 72,
+     "hours": "10:00-19:30",
+     "recent": "사은품 증정 이벤트"
+    }
+   ]
+  },
+  {
+   "id": "c11",
+   "name": "(주)전주꽃집",
+   "industry": "플라워",
+   "region": "전주 완산구",
+   "size": 7,
+   "team": "전주팀",
+   "status": "주의",
+   "place": true,
+   "localRank": 11,
+   "blogRank": 8,
+   "blogTop": 1,
+   "rankChange": -2,
+   "isNew": false,
+   "lat": 35.813852,
+   "lng": 127.109284,
+   "activities": {
+    "visit": true,
+    "place": true,
+    "photo": true,
+    "blog": false,
+    "review": false
+   },
+   "competitors": [
+    {
+     "name": "KT 완산점",
+     "lat": 35.81448,
+     "lng": 127.108057,
+     "rating": 4.6,
+     "reviews": 96,
+     "hours": "10:00-19:00",
+     "recent": "결합 할인 안내 중"
+    },
+    {
+     "name": "SKT 완산중앙점",
+     "lat": 35.81271,
+     "lng": 127.111797,
+     "rating": 4.1,
+     "reviews": 41,
+     "hours": "10:00-20:00",
+     "recent": "신규 개통 이벤트 진행 중"
+    },
+    {
+     "name": "KT 완산역전점",
+     "lat": 35.810189,
+     "lng": 127.109149,
+     "rating": 4.3,
+     "reviews": 41,
+     "hours": "10:00-21:00",
+     "recent": "기기 변경 프로모션 안내"
+    },
+    {
+     "name": "SKT 완산2호점",
+     "lat": 35.816709,
+     "lng": 127.102228,
+     "rating": 4.0,
+     "reviews": 248,
+     "hours": "10:00-19:00",
+     "recent": "방문 리뷰 이벤트 진행"
+    },
+    {
+     "name": "알뜰폰 완산점",
+     "lat": 35.817491,
+     "lng": 127.118212,
+     "rating": 3.7,
+     "reviews": 54,
+     "hours": "10:00-20:00",
+     "recent": "기기 변경 프로모션 안내"
+    }
+   ]
+  },
+  {
+   "id": "c12",
+   "name": "(주)안산마트",
+   "industry": "마트",
+   "region": "안산 단원구",
+   "size": 42,
+   "team": "안산팀",
+   "status": "미노출",
+   "place": false,
+   "localRank": null,
+   "blogRank": null,
+   "blogTop": 0,
+   "rankChange": 0,
+   "isNew": false,
+   "lat": 37.318562,
+   "lng": 126.831868,
+   "activities": {
+    "visit": true,
+    "place": true,
+    "photo": false,
+    "blog": false,
+    "review": false
+   },
+   "competitors": [
+    {
+     "name": "KT 단원점",
+     "lat": 37.318511,
+     "lng": 126.833267,
+     "rating": 4.4,
+     "reviews": 118,
+     "hours": "10:00-19:30",
+     "recent": "사은품 증정 이벤트"
+    },
+    {
+     "name": "SKT 단원중앙점",
+     "lat": 37.318704,
+     "lng": 126.829084,
+     "rating": 3.8,
+     "reviews": 72,
+     "hours": "10:00-19:30",
+     "recent": "기기 변경 프로모션 안내"
+    },
+    {
+     "name": "KT 단원역전점",
+     "lat": 37.320604,
+     "lng": 126.835517,
+     "rating": 4.4,
+     "reviews": 28,
+     "hours": "10:00-21:00",
+     "recent": "리뷰 이벤트 종료"
+    },
+    {
+     "name": "SKT 단원2호점",
+     "lat": 37.312429,
+     "lng": 126.833213,
+     "rating": 3.8,
+     "reviews": 210,
+     "hours": "10:00-20:00",
+     "recent": "신규 매장 오픈 안내"
+    },
+    {
+     "name": "알뜰폰 단원점",
+     "lat": 37.324578,
+     "lng": 126.824825,
+     "rating": 3.6,
+     "reviews": 72,
+     "hours": "10:00-19:30",
+     "recent": "공시지원금 상향 안내"
+    }
+   ]
+  },
+  {
+   "id": "c13",
+   "name": "(주)광주인테리어",
+   "industry": "인테리어",
+   "region": "광주 동구",
+   "size": 11,
+   "team": "광주수완팀",
+   "status": "정상",
+   "place": true,
+   "localRank": 7,
+   "blogRank": 4,
+   "blogTop": 3,
+   "rankChange": 1,
+   "isNew": true,
+   "lat": 35.147372,
+   "lng": 126.925648,
+   "activities": {
+    "visit": true,
+    "place": true,
+    "photo": true,
+    "blog": false,
+    "review": false
+   },
+   "competitors": [
+    {
+     "name": "KT 충장로점",
+     "lat": 35.147623,
+     "lng": 126.923717,
+     "rating": 3.7,
+     "reviews": 54,
+     "hours": "09:30-19:00",
+     "recent": "기기 변경 프로모션 안내"
+    },
+    {
+     "name": "SKT 충장로중앙점",
+     "lat": 35.145481,
+     "lng": 126.924744,
+     "rating": 4.3,
+     "reviews": 248,
+     "hours": "10:00-19:30",
+     "recent": "신규 개통 이벤트 진행 중"
+    },
+    {
+     "name": "KT 충장로역전점",
+     "lat": 35.151563,
+     "lng": 126.924789,
+     "rating": 4.5,
+     "reviews": 54,
+     "hours": "10:00-19:00",
+     "recent": "신규 매장 오픈 안내"
+    },
+    {
+     "name": "SKT 충장로2호점",
+     "lat": 35.141151,
+     "lng": 126.925145,
+     "rating": 4.2,
+     "reviews": 248,
+     "hours": "10:00-21:00",
+     "recent": "기기 변경 프로모션 안내"
+    },
+    {
+     "name": "알뜰폰 충장로점",
+     "lat": 35.151651,
+     "lng": 126.917104,
+     "rating": 4.5,
+     "reviews": 118,
+     "hours": "10:00-21:00",
+     "recent": "사은품 증정 이벤트"
+    }
+   ]
+  },
+  {
+   "id": "c14",
+   "name": "(주)수완동물병원",
+   "industry": "동물병원",
+   "region": "광주 광산구",
+   "size": 10,
+   "team": "광주수완팀",
+   "status": "주의",
+   "place": true,
+   "localRank": 16,
+   "blogRank": null,
+   "blogTop": 0,
+   "rankChange": -1,
+   "isNew": false,
+   "lat": 35.175651,
+   "lng": 126.832835,
+   "activities": {
+    "visit": true,
+    "place": true,
+    "photo": false,
+    "blog": false,
+    "review": false
+   },
+   "competitors": [
+    {
+     "name": "KT 수완점",
+     "lat": 35.175003,
+     "lng": 126.834037,
+     "rating": 3.9,
+     "reviews": 164,
+     "hours": "10:00-21:00",
+     "recent": "사은품 증정 이벤트"
+    },
+    {
+     "name": "SKT 수완중앙점",
+     "lat": 35.17466,
+     "lng": 126.835091,
+     "rating": 4.1,
+     "reviews": 210,
+     "hours": "10:00-21:00",
+     "recent": "신규 매장 오픈 안내"
+    },
+    {
+     "name": "KT 수완역전점",
+     "lat": 35.175798,
+     "lng": 126.827684,
+     "rating": 4.6,
+     "reviews": 54,
+     "hours": "10:00-19:30",
+     "recent": "사은품 증정 이벤트"
+    },
+    {
+     "name": "SKT 수완2호점",
+     "lat": 35.176868,
+     "lng": 126.840035,
+     "rating": 4.3,
+     "reviews": 28,
+     "hours": "09:30-19:00",
+     "recent": "방문 리뷰 이벤트 진행"
+    },
+    {
+     "name": "알뜰폰 수완점",
+     "lat": 35.177041,
+     "lng": 126.823516,
+     "rating": 4.1,
+     "reviews": 41,
+     "hours": "10:00-20:00",
+     "recent": "방문 리뷰 이벤트 진행"
+    }
+   ]
+  },
+  {
+   "id": "c15",
+   "name": "(주)전주한의원",
+   "industry": "한의원",
+   "region": "전주 덕진구",
+   "size": 8,
+   "team": "전주팀",
+   "status": "정상",
+   "place": true,
+   "localRank": 2,
+   "blogRank": 3,
+   "blogTop": 4,
+   "rankChange": 2,
+   "isNew": false,
+   "lat": 35.839972,
+   "lng": 127.128928,
+   "activities": {
+    "visit": true,
+    "place": true,
+    "photo": true,
+    "blog": true,
+    "review": false
+   },
+   "competitors": [
+    {
+     "name": "KT 덕진점",
+     "lat": 35.8403,
+     "lng": 127.130426,
+     "rating": 4.4,
+     "reviews": 41,
+     "hours": "09:30-19:00",
+     "recent": "신규 매장 오픈 안내"
+    },
+    {
+     "name": "SKT 덕진중앙점",
+     "lat": 35.841918,
+     "lng": 127.129603,
+     "rating": 4.3,
+     "reviews": 96,
+     "hours": "09:30-19:00",
+     "recent": "리뷰 이벤트 종료"
+    },
+    {
+     "name": "KT 덕진역전점",
+     "lat": 35.836874,
+     "lng": 127.131546,
+     "rating": 4.4,
+     "reviews": 128,
+     "hours": "10:00-19:30",
+     "recent": "방문 리뷰 이벤트 진행"
+    },
+    {
+     "name": "SKT 덕진2호점",
+     "lat": 35.838299,
+     "lng": 127.121969,
+     "rating": 3.9,
+     "reviews": 128,
+     "hours": "09:30-19:00",
+     "recent": "사은품 증정 이벤트"
+    },
+    {
+     "name": "알뜰폰 덕진점",
+     "lat": 35.833023,
+     "lng": 127.133118,
+     "rating": 4.3,
+     "reviews": 54,
+     "hours": "10:00-19:30",
+     "recent": "결합 할인 안내 중"
+    }
+   ]
+  },
+  {
+   "id": "c16",
+   "name": "(주)안산세탁소",
+   "industry": "세탁",
+   "region": "안산 상록구",
+   "size": 5,
+   "team": "안산팀",
+   "status": "미노출",
+   "place": false,
+   "localRank": null,
+   "blogRank": null,
+   "blogTop": 0,
+   "rankChange": 0,
+   "isNew": false,
+   "lat": 37.299848,
+   "lng": 126.871461,
+   "activities": {
+    "visit": true,
+    "place": false,
+    "photo": false,
+    "blog": false,
+    "review": false
+   },
+   "competitors": [
+    {
+     "name": "KT 상록점",
+     "lat": 37.300144,
+     "lng": 126.869704,
+     "rating": 4.1,
+     "reviews": 118,
+     "hours": "09:30-19:00",
+     "recent": "사은품 증정 이벤트"
+    },
+    {
+     "name": "SKT 상록중앙점",
+     "lat": 37.301176,
+     "lng": 126.874093,
+     "rating": 3.6,
+     "reviews": 248,
+     "hours": "10:00-19:30",
+     "recent": "방문 리뷰 이벤트 진행"
+    },
+    {
+     "name": "KT 상록역전점",
+     "lat": 37.303022,
+     "lng": 126.873505,
+     "rating": 4.2,
+     "reviews": 54,
+     "hours": "10:00-21:00",
+     "recent": "결합 할인 안내 중"
+    },
+    {
+     "name": "SKT 상록2호점",
+     "lat": 37.295907,
+     "lng": 126.876999,
+     "rating": 4.1,
+     "reviews": 118,
+     "hours": "10:00-19:00",
+     "recent": "신규 매장 오픈 안내"
+    },
+    {
+     "name": "알뜰폰 상록점",
+     "lat": 37.298737,
+     "lng": 126.88203,
+     "rating": 4.2,
+     "reviews": 54,
+     "hours": "10:00-19:00",
+     "recent": "결합 할인 안내 중"
+    }
+   ]
+  },
+  {
+   "id": "c17",
+   "name": "(주)광주학원",
+   "industry": "학원",
+   "region": "광주 서구",
+   "size": 25,
+   "team": "광주수완팀",
+   "status": "주의",
+   "place": true,
+   "localRank": 9,
+   "blogRank": 6,
+   "blogTop": 2,
+   "rankChange": 1,
+   "isNew": true,
+   "lat": 35.151621,
+   "lng": 126.892465,
+   "activities": {
+    "visit": true,
+    "place": true,
+    "photo": true,
+    "blog": false,
+    "review": false
+   },
+   "competitors": [
+    {
+     "name": "KT 상무점",
+     "lat": 35.150312,
+     "lng": 126.893011,
+     "rating": 4.3,
+     "reviews": 28,
+     "hours": "10:00-21:00",
+     "recent": "결합 할인 안내 중"
+    },
+    {
+     "name": "SKT 상무중앙점",
+     "lat": 35.153478,
+     "lng": 126.895105,
+     "rating": 4.1,
+     "reviews": 164,
+     "hours": "10:00-20:00",
+     "recent": "사은품 증정 이벤트"
+    },
+    {
+     "name": "KT 상무역전점",
+     "lat": 35.155442,
+     "lng": 126.895092,
+     "rating": 3.7,
+     "reviews": 54,
+     "hours": "09:30-19:00",
+     "recent": "리뷰 이벤트 종료"
+    },
+    {
+     "name": "SKT 상무2호점",
+     "lat": 35.156215,
+     "lng": 126.888165,
+     "rating": 4.0,
+     "reviews": 164,
+     "hours": "10:00-19:00",
+     "recent": "결합 할인 안내 중"
+    },
+    {
+     "name": "알뜰폰 상무점",
+     "lat": 35.151633,
+     "lng": 126.901936,
+     "rating": 4.3,
+     "reviews": 164,
+     "hours": "09:30-19:00",
+     "recent": "사은품 증정 이벤트"
+    }
+   ]
+  },
+  {
+   "id": "c18",
+   "name": "(주)수완주유소",
+   "industry": "주유소",
+   "region": "광주 광산구",
+   "size": 16,
+   "team": "광주수완팀",
+   "status": "미노출",
+   "place": false,
+   "localRank": null,
+   "blogRank": null,
+   "blogTop": 0,
+   "rankChange": 0,
+   "isNew": false,
+   "lat": 35.176061,
+   "lng": 126.830993,
+   "activities": {
+    "visit": true,
+    "place": true,
+    "photo": false,
+    "blog": false,
+    "review": false
+   },
+   "competitors": [
+    {
+     "name": "KT 수완점",
+     "lat": 35.176956,
+     "lng": 126.832654,
+     "rating": 3.8,
+     "reviews": 54,
+     "hours": "10:00-20:00",
+     "recent": "신규 매장 오픈 안내"
+    },
+    {
+     "name": "SKT 수완중앙점",
+     "lat": 35.177304,
+     "lng": 126.833425,
+     "rating": 3.9,
+     "reviews": 72,
+     "hours": "09:30-19:00",
+     "recent": "공시지원금 상향 안내"
+    },
+    {
+     "name": "KT 수완역전점",
+     "lat": 35.176595,
+     "lng": 126.826046,
+     "rating": 3.9,
+     "reviews": 164,
+     "hours": "09:30-19:00",
+     "recent": "신규 개통 이벤트 진행 중"
+    },
+    {
+     "name": "SKT 수완2호점",
+     "lat": 35.180293,
+     "lng": 126.837251,
+     "rating": 4.0,
+     "reviews": 128,
+     "hours": "09:30-19:00",
+     "recent": "리뷰 이벤트 종료"
+    },
+    {
+     "name": "알뜰폰 수완점",
+     "lat": 35.176681,
+     "lng": 126.841241,
+     "rating": 4.5,
+     "reviews": 41,
+     "hours": "10:00-20:00",
+     "recent": "사은품 증정 이벤트"
+    }
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "plan-change",
+   "title": "요금제 변경",
+   "inquiry": "지금 요금제가 비싸다고 느끼는 고객에게 더 맞는 요금제로 바꾸고 싶어요.",
+   "keywords": [
+    "요금제",
+    "요금",
+    "비싸",
+    "데이터",
+    "사용량",
+    "변경",
+    "할인",
+    "부담",
+    "줄이"
+   ],
+   "ucrm": [
+    "현재 요금제와 월 사용량(데이터·통화·문자) 확인",
+    "최근 3개월 요금 내역 확인",
+    "약정 잔여 기간과 위약금 확인"
+   ],
+   "subscription": [
+    "데이터 사용량 대비 요금제 적정 여부",
+    "부가서비스 중복 가입 여부",
+    "요금제 변경 가능 시점"
+   ],
+   "process": [
+    "UCRM에서 현재 요금제와 사용 패턴 확인",
+    "사용량에 맞는 하위·동급 요금제 2개 비교 안내",
+    "변경 후 예상 요금과 유의사항 설명",
+    "고객 동의 후 요금제 변경 처리"
+   ],
+   "guideText": "지금 쓰시는 요금제보다 사용량에 맞는 요금제로 바꾸면 매달 요금을 줄일 수 있어요. 데이터 사용량을 먼저 확인하고 딱 맞는 요금제를 골라드릴게요.",
+   "products": [
+    "5G 스탠다드 요금제",
+    "LTE 든든 요금제"
+   ],
+   "cautions": [
+    "약정 기간 중 변경 시 혜택이 달라질 수 있으니 변경 전 약정 조건을 꼭 확인하세요",
+    "요금제 변경은 다음 청구 주기부터 적용될 수 있습니다"
+   ],
+   "targets": [
+    {
+     "label": "데이터 사용량 대비 상위 요금제 사용",
+     "point": "사용량에 맞는 요금제로 바꾸면 절감 효과를 바로 보여주세요"
+    },
+    {
+     "label": "요금 불만 제기 고객",
+     "point": "요금 비교표로 절감액을 숫자로 제시하세요"
+    }
+   ]
+  },
+  {
+   "id": "bundle-discount",
+   "title": "결합 할인",
+   "inquiry": "인터넷과 휴대폰을 같이 쓰는데 결합 할인을 받고 있는지 확인하고 싶어요.",
+   "keywords": [
+    "결합",
+    "인터넷",
+    "가족",
+    "할인",
+    "묶",
+    "같이",
+    "투게더"
+   ],
+   "ucrm": [
+    "인터넷·휴대폰 결합 가입 여부 확인",
+    "가족 결합 가능 회선 수 확인",
+    "현재 적용 중인 결합 할인 금액 확인"
+   ],
+   "subscription": [
+    "결합 대상 회선 수",
+    "결합 할인 적용 여부",
+    "가족 결합 가능 여부"
+   ],
+   "process": [
+    "UCRM에서 결합 가입 상태 확인",
+    "미적용 결합 상품 안내 및 적용 조건 설명",
+    "결합 신청 접수 및 적용 예정일 안내",
+    "다음 달 청구서에서 할인 적용 확인"
+   ],
+   "guideText": "휴대폰과 인터넷을 함께 쓰시면 결합 할인으로 매달 요금을 아낄 수 있어요. 지금 결합이 안 되어 있다면 바로 신청해드릴게요.",
+   "products": [
+    "U+ 투게더 결합",
+    "가족 결합 할인"
+   ],
+   "cautions": [
+    "결합 할인은 대표 회선과 가족 회선 조건을 모두 충족해야 적용됩니다",
+    "결합 해지 시 할인도 함께 종료될 수 있습니다"
+   ],
+   "targets": [
+    {
+     "label": "결합 할인 미적용",
+     "point": "월 절감액을 먼저 보여주면 신청 전환율이 높아요"
+    },
+    {
+     "label": "가족 회선 2개 이상 보유",
+     "point": "가족 결합으로 묶으면 할인 폭이 커져요"
+    }
+   ]
+  },
+  {
+   "id": "cancel-defense",
+   "title": "해지 방어",
+   "inquiry": "고객이 해지하겠다고 합니다. 어떻게 대응하면 좋을까요?",
+   "keywords": [
+    "해지",
+    "위약금",
+    "그만",
+    "타사",
+    "불만",
+    "약정",
+    "유지"
+   ],
+   "ucrm": [
+    "해지 사유 확인 (요금·품질·서비스·이사 등)",
+    "약정 잔여 기간과 위약금 확인",
+    "최근 요금 납부 내역과 연체 여부 확인",
+    "결합 상품 가입 현황 확인",
+    "최근 상담 이력 확인"
+   ],
+   "subscription": [
+    "약정 만료까지 남은 기간",
+    "위약금 발생 여부와 금액",
+    "유지 시 제공 가능한 혜택"
+   ],
+   "process": [
+    "해지 사유를 먼저 충분히 청취",
+    "사유별 유지 혜택 안내 (요금 부담이면 요금제·결합 조정 제안)",
+    "고객이 원하는 조건이 있으면 가능한 범위에서 조정 제안",
+    "유지 의사가 없으면 해지 절차와 위약금 안내 후 해지 유보 처리"
+   ],
+   "guideText": "해지를 고민하시는 이유를 먼저 듣고, 그 이유에 맞는 해결책을 찾아드리는 게 먼저예요. 요금 때문이라면 요금제를 낮추거나 결합 할인을 적용해서 부담을 줄여드릴 수 있어요.",
+   "products": [
+    "5G 스탠다드 요금제",
+    "U+ 투게더 결합"
+   ],
+   "cautions": [
+    "해지 방어 과정에서 고객 의사에 반하는 강요성 유지는 하지 마세요",
+    "위약금과 해지 절차는 고객이 요청하면 정확히 안내해야 합니다"
+   ],
+   "targets": [
+    {
+     "label": "약정 만료 3개월 이내",
+     "point": "재약정 혜택을 먼저 제시하면 유지 가능성이 높아요"
+    },
+    {
+     "label": "결합 할인 미적용",
+     "point": "결합 적용으로 월 요금을 낮춰 해지 사유를 줄이세요"
+    },
+    {
+     "label": "요금 불만으로 해지 문의",
+     "point": "요금제 조정안을 숫자로 보여주고 선택하게 하세요"
+    }
+   ]
+  },
+  {
+   "id": "device-change",
+   "title": "기기 변경",
+   "inquiry": "쓰던 폰을 바꾸고 싶은 고객에게 기기 변경 절차를 안내하고 싶어요.",
+   "keywords": [
+    "기기",
+    "폰",
+    "휴대폰",
+    "교체",
+    "할부",
+    "개통",
+    "기변",
+    "바꾸고"
+   ],
+   "ucrm": [
+    "현재 기기 사용 기간 확인 (24개월 이상 여부)",
+    "할부 잔여금 확인",
+    "기기변경 지원금·공시지원금 확인"
+   ],
+   "subscription": [
+    "기기 사용 기간",
+    "할부 잔여금",
+    "지원금 적용 가능 여부"
+   ],
+   "process": [
+    "UCRM에서 기기 사용 기간과 할부 잔금 확인",
+    "변경 희망 기종과 지원금 안내",
+    "기존 기기 반납·보상 조건 설명",
+    "개통 일정 조율 및 변경 처리"
+   ],
+   "guideText": "지금 쓰시는 폰을 바꾸실 때 남은 할부금과 받을 수 있는 지원금을 먼저 확인해드릴게요. 원하시는 기종이 있으면 조건을 비교해서 안내해드릴게요.",
+   "products": [
+    "갤럭시 S 시리즈",
+    "아이폰 시리즈"
+   ],
+   "cautions": [
+    "할부 잔금이 남아 있으면 기기 변경 시 잔금을 정산해야 합니다",
+    "공시지원금과 선택약정 중 유리한 쪽을 비교해 안내하세요"
+   ],
+   "targets": [
+    {
+     "label": "기기 24개월 이상 사용",
+     "point": "지원금 조건이 가장 좋아지는 시점이라 안내하기 좋아요"
+    },
+    {
+     "label": "할부 잔금 없음",
+     "point": "추가 부담 없이 변경 가능하니 바로 진행하세요"
+    }
+   ]
+  },
+  {
+   "id": "corp-plan",
+   "title": "법인 요금제",
+   "inquiry": "직원 10명 규모의 작은 회사에서 법인 요금제를 알아보고 있어요.",
+   "keywords": [
+    "법인",
+    "회사",
+    "사업자",
+    "직원",
+    "회선",
+    "단체",
+    "기업"
+   ],
+   "ucrm": [
+    "법인 가입 자격(사업자등록증) 확인",
+    "회선 수와 사용 패턴 확인",
+    "법인 전용 요금제·할인 조건 확인"
+   ],
+   "subscription": [
+    "법인 가입 가능 여부",
+    "필요 회선 수",
+    "법인 할인 적용 조건"
+   ],
+   "process": [
+    "법인 정보와 필요 회선 수 확인",
+    "법인 전용 요금제와 회선별 혜택 안내",
+    "견적서 제공 및 가입 서류 안내",
+    "개통 일정 조율"
+   ],
+   "guideText": "직원 수에 맞는 법인 요금제를 안내해드릴게요. 회선을 묶으면 요금도 줄고 관리도 한 번에 할 수 있어요.",
+   "products": [
+    "법인 5G 요금제",
+    "법인 결합 상품"
+   ],
+   "cautions": [
+    "법인 가입에는 사업자등록증 등 서류가 필요합니다",
+    "회선 추가·변경 조건을 가입 전에 안내하세요"
+   ],
+   "targets": [
+    {
+     "label": "소규모 법인 5인 이하",
+     "point": "소규모 법인 전용 혜택을 먼저 제시하세요"
+    },
+    {
+     "label": "회선 5개 이상 필요",
+     "point": "회선을 묶을수록 단가가 내려가니 견적으로 보여주세요"
+    }
+   ]
+  }
+ ],
+ "products": [
+  {
+   "id": "p1",
+   "name": "5G 스탠다드 요금제",
+   "benefit": "데이터 12GB + 통화 무제한",
+   "price": "월 55,000원",
+   "conditions": "약정 24개월, 선택약정 25% 할인 적용 가능"
+  },
+  {
+   "id": "p2",
+   "name": "LTE 든든 요금제",
+   "benefit": "데이터 6GB + 통화 무제한",
+   "price": "월 38,500원",
+   "conditions": "약정 24개월"
+  },
+  {
+   "id": "p3",
+   "name": "U+ 투게더 결합",
+   "benefit": "인터넷+휴대폰 결합 시 월 최대 22,000원 할인",
+   "price": "결합 시 할인 적용",
+   "conditions": "인터넷 회선 1개 + 휴대폰 회선 1개 이상"
+  },
+  {
+   "id": "p4",
+   "name": "가족 결합 할인",
+   "benefit": "가족 회선 묶으면 회선당 월 최대 11,000원 할인",
+   "price": "회선 수에 따라 차등",
+   "conditions": "가족 관계 증명 필요"
+  },
+  {
+   "id": "p5",
+   "name": "갤럭시 S 시리즈",
+   "benefit": "공시지원금 또는 선택약정 중 선택",
+   "price": "기종별 상이",
+   "conditions": "신규·기기변경 가능, 할부 24개월"
+  },
+  {
+   "id": "p6",
+   "name": "아이폰 시리즈",
+   "benefit": "공시지원금 또는 선택약정 중 선택",
+   "price": "기종별 상이",
+   "conditions": "신규·기기변경 가능, 할부 24개월"
+  },
+  {
+   "id": "p7",
+   "name": "법인 5G 요금제",
+   "benefit": "회선당 데이터 12GB + 법인 전용 할인",
+   "price": "월 49,500원/회선",
+   "conditions": "사업자등록증 필요, 5회선 이상"
+  },
+  {
+   "id": "p8",
+   "name": "법인 결합 상품",
+   "benefit": "인터넷+법인 회선 결합 할인",
+   "price": "견적 별도",
+   "conditions": "법인 명의 가입"
+  }
+ ]
+};
+/* =========================================================================
+   LG유플러스 2모드 웹앱 — 정적 버전 (1안)
+   서버·DB 없이 브라우저에서 바로 동작합니다. 모든 저장은 localStorage.
+   ========================================================================= */
+(function () {
+  'use strict';
+
+  var KEY = 'lgu.plan1.v1';
+  var KST = 'Asia/Seoul';
+  var ACTS = [
+    { key: 'visit', label: '방문 상담', desc: '현장 방문 · 대표 상담' },
+    { key: 'place', label: '플레이스 정보', desc: '등록 · 영업시간 · 메뉴 정비' },
+    { key: 'photo', label: '사진 등록', desc: '매장 · 시공 사진 업로드' },
+    { key: 'blog', label: '블로그 포스팅', desc: '키워드 글 1건 발행' },
+    { key: 'review', label: '리뷰 안내', desc: '방문 고객 리뷰 요청' }
+  ];
+  var TONES = { formal: '정중형', concise: '간결형', guide: '안내형' };
+
+  /* ---------- 유틸 ---------- */
+  function $(id) { return document.getElementById(id); }
+  function $$(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function num(v, d) { var n = Number(v); return isFinite(n) ? n : (d == null ? 0 : d); }
+  function fmtDist(m) { return m < 1000 ? Math.round(m) + 'm' : (m / 1000).toFixed(1) + 'km'; }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function hasJong(word) {
+    var t = String(word || '').trim();
+    if (!t) return false;
+    var c = t.charCodeAt(t.length - 1);
+    if (c < 0xAC00 || c > 0xD7A3) return false;
+    return (c - 0xAC00) % 28 !== 0;
+  }
+  function withJosa(word, jong, noJong) { return String(word || '') + (hasJong(word) ? jong : noJong); }
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2400);
+  }
+  function setText(id, v) { var e = $(id); if (e) e.textContent = v; }
+
+  function kstParts(d) {
+    var parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: KST, year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'short',
+      hour: '2-digit', minute: '2-digit', hour12: false
+    }).formatToParts(d);
+    var o = {};
+    parts.forEach(function (p) { o[p.type] = p.value; });
+    return o;
+  }
+  function fmtKstClock(d) {
+    var p = kstParts(d);
+    return p.month + '.' + p.day + ' (' + p.weekday + ') ' + p.hour + ':' + p.minute + ' KST';
+  }
+  function fmtKstShort(iso) {
+    if (!iso) return '';
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    var p = kstParts(d);
+    return p.month + '.' + p.day + ' ' + p.hour + ':' + p.minute;
+  }
+  function weekRange() {
+    var p = kstParts(new Date());
+    var base = Date.UTC(num(p.year), num(p.month) - 1, num(p.day));
+    var dow = new Date(base).getUTCDay();
+    var offset = (dow + 6) % 7; // 월요일 시작
+    var mon = base - offset * 86400000;
+    var sun = mon + 6 * 86400000;
+    function f(t) { var d = new Date(t); return (d.getUTCMonth() + 1) + '/' + d.getUTCDate(); }
+    return f(mon) + ' ~ ' + f(sun);
+  }
+
+  /* ---------- 상태 ---------- */
+  var storageOK = true;
+
+  function freshState() {
+    return {
+      version: 1,
+      source: 'sample',
+      settings: {
+        storeName: 'LG유플러스 ○○점',
+        manager: '홍길동 매니저',
+        phone: '010-0000-0000',
+        optout: '수신거부: 매장 문의',
+        goal: 85,
+        aiKey: '',
+        aiModel: 'gemini-3.5-flash-lite'
+      },
+      companies: clone(SAMPLE.companies),
+      favorites: [],
+      history: [],
+      log: [],
+      map: { companyId: null, radius: 500 },
+      view: { mode: 1, sub: 'list', hist: 'history' }
+    };
+  }
+
+  function normalizeCompany(c, i) {
+    var acts = c.activities || {};
+    var norm = {
+      id: c.id || ('c' + pad2(i + 1)),
+      name: String(c.name || '이름 없음'),
+      industry: String(c.industry || '미지정'),
+      region: String(c.region || ''),
+      size: num(c.size, 0),
+      team: String(c.team || '미지정'),
+      status: /^(정상|주의|미노출)$/.test(c.status) ? c.status : '정상',
+      place: !!c.place,
+      localRank: c.localRank == null || c.localRank === '' ? null : num(c.localRank, null),
+      blogRank: c.blogRank == null || c.blogRank === '' ? null : num(c.blogRank, null),
+      blogTop: num(c.blogTop, 0),
+      rankChange: num(c.rankChange, 0),
+      isNew: !!c.isNew,
+      lat: c.lat == null || c.lat === '' ? null : Number(c.lat),
+      lng: c.lng == null || c.lng === '' ? null : Number(c.lng),
+      activities: {},
+      // 경쟁매장 좌표는 숫자일 때만 유효값으로 남긴다(없거나 숫자가 아니면 null → 지도에서 건너뜀)
+      competitors: Array.isArray(c.competitors) ? c.competitors.map(function (x) {
+        return {
+          name: String((x && x.name) || '경쟁매장'),
+          lat: (x && x.lat != null && x.lat !== '' && isFinite(Number(x.lat))) ? Number(x.lat) : null,
+          lng: (x && x.lng != null && x.lng !== '' && isFinite(Number(x.lng))) ? Number(x.lng) : null,
+          reviews: num(x && x.reviews, 0),
+          rating: num(x && x.rating, 0),
+          hours: String((x && x.hours) || ''),
+          recent: String((x && x.recent) || '')
+        };
+      }) : []
+    };
+    ACTS.forEach(function (a) { norm.activities[a.key] = !!acts[a.key]; });
+    if (!isFinite(norm.lat)) norm.lat = null;
+    if (!isFinite(norm.lng)) norm.lng = null;
+    return norm;
+  }
+
+  function loadState() {
+    var raw = null;
+    try { raw = localStorage.getItem(KEY); } catch (e) { storageOK = false; }
+    if (!raw) return freshState();
+    var s;
+    try { s = JSON.parse(raw); } catch (e) { return freshState(); }
+    if (!s || !Array.isArray(s.companies)) return freshState();
+    var fresh = freshState();
+    var merged = Object.assign(fresh, s);
+    merged.settings = Object.assign(fresh.settings, s.settings || {});
+    merged.map = Object.assign(fresh.map, s.map || {});
+    merged.view = Object.assign(fresh.view, s.view || {});
+    merged.favorites = Array.isArray(s.favorites) ? s.favorites : [];
+    merged.history = Array.isArray(s.history) ? s.history : [];
+    merged.log = Array.isArray(s.log) ? s.log : [];
+    merged.companies = s.companies.map(normalizeCompany);
+    return merged;
+  }
+
+  var state = loadState();
+
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); }
+    catch (e) {
+      if (storageOK) { storageOK = false; toast('브라우저 저장소를 쓸 수 없어 이번 실행에만 유지됩니다.'); }
+    }
+  }
+  function byId(id) {
+    for (var i = 0; i < state.companies.length; i++) if (state.companies[i].id === id) return state.companies[i];
+    return null;
+  }
+
+  /* ---------- 시계 / 헤더 ---------- */
+  function tickClock() {
+    setText('kstClock', fmtKstClock(new Date()));
+  }
+  function renderDataChip() {
+    var n = state.companies.length;
+    var chip = $('dataChip');
+    chip.textContent = state.source === 'sample' ? '샘플 · 업체 ' + n + '곳' : '업체 ' + n + '곳';
+    chip.title = state.source === 'sample'
+      ? '현재 샘플 업체 목록입니다. 데이터 관리에서 CSV·XLSX 업로드 또는 JSON 복원으로 실제 목록으로 교체하세요.'
+      : '업로드·복원된 업체 목록입니다. 데이터 관리에서 백업할 수 있습니다.';
+  }
+
+  /* ---------- 모드 전환 ---------- */
+  function setMode(m, opts) {
+    state.view.mode = m;
+    var m1 = m === 1;
+    $('mode1').hidden = !m1;
+    $('mode2').hidden = m1;
+    $('tabMode1').classList.toggle('active', m1);
+    $('tabMode2').classList.toggle('active', !m1);
+    $('tabMode1').setAttribute('aria-selected', String(m1));
+    $('tabMode2').setAttribute('aria-selected', String(!m1));
+    $$('.mobile-tabbar button').forEach(function (b) {
+      b.classList.toggle('active', num(b.getAttribute('data-mode')) === m);
+    });
+    if (!m1) renderMode2();
+    if (!opts || !opts.silent) save();
+    if (!opts || !opts.keepScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function setSub(sub) {
+    state.view.sub = sub;
+    ['list', 'map', 'team', 'data'].forEach(function (k) {
+      $('sub' + k.charAt(0).toUpperCase() + k.slice(1)).hidden = k !== sub;
+    });
+    $$('.sub-tab').forEach(function (b) {
+      var on = b.getAttribute('data-sub') === sub;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', String(on));
+    });
+    if (sub === 'map') renderMap();
+    if (sub === 'team') { renderTeams(); renderActivitySelect(); }
+    save();
+  }
+
+  /* =========================================================================
+     모드 ① — UCRM · MMS 도우미
+     ========================================================================= */
+  var selectedScenarioId = null;
+  var selectedTone = 'formal';
+  var currentMms = null;
+
+  function scenarioById(id) {
+    for (var i = 0; i < SAMPLE.scenarios.length; i++) if (SAMPLE.scenarios[i].id === id) return SAMPLE.scenarios[i];
+    return null;
+  }
+
+  function genericGuide() {
+    return {
+      id: 'general', title: '일반 상담', inquiry: '', keywords: [], products: [],
+      ucrm: ['고객 문의 내용과 요청 사항 정리', '현재 요금제·약정·결합 상태 확인', '최근 3개월 요금·처리 이력 확인'],
+      subscription: ['가입 명의와 요금제', '약정 잔여 기간', '적용 중인 할인·부가서비스'],
+      process: ['문의 내용 확인', '확인 결과와 가능한 조치 안내', '대안·조건 비교 제시', '고객 동의 후 처리'],
+      guideText: '문의 주신 내용 확인했습니다. 가입 정보를 확인한 뒤 가능한 조치와 조건을 비교해 자세히 안내드리겠습니다.',
+      cautions: ['개인정보를 화면에 입력·저장하지 않기', '최종 요금·조건은 가입 정보 확인 후 확정 안내'],
+      targets: []
+    };
+  }
+
+  function matchScenario(text) {
+    var q = String(text || '');
+    if (!q.trim()) return null;
+    var best = null, bestScore = 0;
+    SAMPLE.scenarios.forEach(function (g) {
+      var score = 0;
+      g.keywords.forEach(function (k) { if (q.indexOf(k) !== -1) score += 1; });
+      if (score > bestScore) { bestScore = score; best = g; }
+    });
+    return bestScore > 0 ? best : null;
+  }
+
+  function renderScenarios() {
+    var row = $('scenarioRow');
+    row.innerHTML = SAMPLE.scenarios.map(function (g) {
+      return '<button type="button" class="scenario-btn' + (g.id === selectedScenarioId ? ' active' : '') +
+        '" data-scenario="' + esc(g.id) + '" aria-pressed="' + (g.id === selectedScenarioId) + '">' + esc(g.title) + '</button>';
+    }).join('');
+  }
+
+  function selectScenario(id, fillInquiry) {
+    selectedScenarioId = id;
+    var g = scenarioById(id) || genericGuide();
+    if (fillInquiry) $('inquiryInput').value = g.inquiry || '';
+    $('matchNote').hidden = true;
+    renderScenarios();
+    renderGuideCard(g);
+    // 시나리오의 첫 상품을 자동 선택 (상품이 비어 있을 때)
+    if (g.products && g.products.length && !$('productSelect').value && !$('cpName').value.trim()) {
+      var p = SAMPLE.products.filter(function (x) { return x.name === g.products[0]; })[0];
+      if (p) $('productSelect').value = p.id;
+    }
+  }
+
+  function renderGuideCard(g) {
+    var card = $('guideCard');
+    function ul(items) {
+      if (!items || !items.length) return '<p class="muted">해당 없음</p>';
+      return '<ul>' + items.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
+    }
+    var html = '<h3>' + esc(g.title) + ' 가이드</h3>';
+    html += '<h3>UCRM 확인 항목</h3>' + ul(g.ucrm);
+    html += '<h3>처리 순서</h3><ol>' + (g.process || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>';
+    html += '<h3>가입 정보 확인</h3>' + ul(g.subscription);
+    if (g.products && g.products.length) {
+      html += '<h3>적용 가능 상품</h3><div class="guide-products">' +
+        g.products.map(function (p) { return '<span class="chip chip-pink">' + esc(p) + '</span>'; }).join('') + '</div>';
+    }
+    html += '<h3>안내 문구</h3><p>' + esc(g.guideText) + '</p>';
+    if (g.targets && g.targets.length) {
+      html += '<h3>공략 대상 조건</h3>';
+      g.targets.forEach(function (t, i) {
+        html += '<div class="target-badges"><span class="target-badge">' + (i + 1) + '순위 · ' + esc(t.label) + '</span></div>' +
+          '<p class="target-point">' + esc(t.point) + '</p>';
+      });
+    }
+    html += '<h3>유의 사항</h3>' + ul(g.cautions);
+    card.innerHTML = html;
+    card.hidden = false;
+  }
+
+  function renderProducts() {
+    var sel = $('productSelect');
+    sel.innerHTML = '<option value="">상품을 선택하세요</option>' +
+      SAMPLE.products.map(function (p) {
+        return '<option value="' + esc(p.id) + '">' + esc(p.name) + (p.price ? ' · ' + esc(p.price) : '') + '</option>';
+      }).join('');
+  }
+
+  function currentProduct() {
+    var custom = $('cpName').value.trim();
+    if (custom) {
+      return {
+        custom: true,
+        name: custom,
+        price: $('cpPrice').value.trim(),
+        benefit: $('cpBenefit').value.trim(),
+        conditions: $('cpConditions').value.trim()
+      };
+    }
+    var id = $('productSelect').value;
+    if (!id) return null;
+    for (var i = 0; i < SAMPLE.products.length; i++) if (SAMPLE.products[i].id === id) return SAMPLE.products[i];
+    return null;
+  }
+
+  /* EUC-KR 기준 바이트: ASCII 1바이트, 그 외 2바이트 (이모지 등 서로게이트는 2바이트로 계산하고 경고) */
+  function mmsBytes(s) {
+    var b = 0;
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charCodeAt(i);
+      if (c < 0x80) b += 1;
+      else if (c >= 0xD800 && c <= 0xDBFF) { b += 2; i++; }
+      else b += 2;
+    }
+    return b;
+  }
+  function hasSurrogate(s) {
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charCodeAt(i);
+      if (c >= 0xD800 && c <= 0xDBFF) return true;
+    }
+    return false;
+  }
+
+  function buildMms(product, guide, tone) {
+    var st = state.settings;
+    var store = (st.storeName || 'LG유플러스 매장').trim();
+    var manager = (st.manager || '담당자').trim();
+    var phone = (st.phone || '').trim();
+    var optout = (st.optout || '').trim();
+    var name = product ? product.name : 'LG유플러스 상품';
+    var price = product && product.price ? product.price : '';
+    var benefit = product && product.benefit ? product.benefit : '';
+    var conditions = product && product.conditions ? product.conditions : '';
+    var target = '';
+    if (guide && guide.targets && guide.targets.length) target = guide.targets[0].label;
+    if (product && product.conditions) target = target ? target + ' · ' + product.conditions : product.conditions;
+    var guideText = guide ? guide.guideText : '';
+    var sign = '\n\n담당: ' + manager + (phone ? '\n문의: ' + phone : '') + (optout ? '\n' + optout : '');
+
+    var body;
+    if (tone === 'concise') {
+      body = '[' + store + '] ' + name + (price ? ' · ' + price : '') + ' 안내드립니다. ' +
+        (benefit ? benefit + '. ' : '') +
+        (target ? '대상: ' + target + '. ' : '') +
+        '문의 ' + (phone || manager) + '. ' + optout;
+    } else if (tone === 'guide') {
+      body = '[' + store + ']\n' + name + ' 안내드립니다.\n\n' +
+        (price ? '▶ 요금: ' + price + '\n' : '') +
+        (benefit ? '▶ 혜택: ' + benefit + '\n' : '') +
+        (target ? '▶ 대상: ' + target + '\n' : '') +
+        (guideText ? '\n' + guideText + '\n' : '') +
+        '\n궁금하신 점은 아래 연락처로 문의해 주세요.' + sign;
+    } else {
+      body = '[' + store + ']\n안녕하세요, 고객님. ' + store + '입니다.\n\n' +
+        withJosa(name + (price ? ' · ' + price : ''), '을', '를') + ' 안내드립니다.\n' +
+        (benefit ? '· 혜택: ' + benefit + '\n' : '') +
+        (target ? '· 대상 조건: ' + target + '\n' : '') +
+        (guideText ? '\n' + guideText + '\n' : '') +
+        '\n자세한 상담은 아래 연락처로 연락 주시면 친절히 안내드리겠습니다.' + sign;
+    }
+    return { text: body, chars: body.length, bytes: mmsBytes(body), tone: tone, usedAi: false };
+  }
+
+  function toneLabel(t) { return TONES[t] || t; }
+
+  function showMms(result) {
+    currentMms = result;
+    $('mmsResult').hidden = false;
+    $('mmsFrom').textContent = state.settings.storeName || 'LG유플러스 매장';
+    $('mmsText').textContent = result.text;
+    var bytes = result.bytes;
+    setText('mmsLength', result.chars + '자 · ' + bytes.toLocaleString('ko-KR') + '바이트');
+    var kind = $('mmsKind');
+    var warn = $('mmsWarn');
+    var msgs = [];
+    if (bytes > 2000) {
+      kind.textContent = '2,000바이트 초과';
+      kind.className = 'chip chip-red';
+      msgs.push('장문(MMS) 2,000바이트를 초과했습니다. 복사·저장을 막았으니 문구를 줄여 주세요.');
+    } else if (bytes > 90) {
+      kind.textContent = '장문(MMS)';
+      kind.className = 'chip chip-amber';
+    } else {
+      kind.textContent = '단문(SMS)';
+      kind.className = 'chip chip-green';
+    }
+    if (hasSurrogate(result.text)) msgs.push('이모지 등 EUC-KR에 없는 문자가 있습니다. 발송 시 깨질 수 있으니 빼고 보내세요.');
+    warn.hidden = msgs.length === 0;
+    warn.textContent = msgs.join(' ');
+    $('mmsAi').hidden = !result.usedAi;
+    $('copyMsg').hidden = true;
+  }
+
+  function addHistory(result) {
+    if (result.bytes > 2000) return; // 2,000바이트 초과 문구는 이력에도 남기지 않는다(복사 우회 차단)
+    state.history.unshift({
+      id: 'h' + Date.now(),
+      text: result.text,
+      chars: result.chars,
+      bytes: result.bytes,
+      tone: result.tone,
+      scenario: selectedScenarioId,
+      createdAt: new Date().toISOString()
+    });
+    state.history = state.history.slice(0, 30);
+    save();
+    renderHistory();
+  }
+
+  function renderHistory() {
+    var ul = $('mmsHistory');
+    if (!state.history.length) { ul.innerHTML = '<li class="muted">아직 생성한 문구가 없습니다.</li>'; return; }
+    ul.innerHTML = state.history.map(function (h, i) {
+      return '<li><div class="hist-text">' + esc(h.text) + '</div>' +
+        '<div class="hist-meta">' + esc(fmtKstShort(h.createdAt)) + ' · ' + h.chars + '자 · ' + h.bytes + '바이트 · ' + esc(toneLabel(h.tone)) + '</div>' +
+        '<div class="hist-actions"><button type="button" class="mini-btn" data-load-hist="' + i + '">불러오기</button>' +
+        '<button type="button" class="mini-btn" data-copy-hist="' + i + '">복사</button></div></li>';
+    }).join('');
+  }
+
+  function renderFavorites() {
+    var ul = $('mmsFavorites');
+    if (!state.favorites.length) { ul.innerHTML = '<li class="muted">즐겨찾기가 없습니다. 문구를 만든 뒤 [즐겨찾기 저장]을 누르세요.</li>'; return; }
+    ul.innerHTML = state.favorites.map(function (f, i) {
+      return '<li><div class="hist-text">' + esc(f.text) + '</div>' +
+        '<div class="hist-meta">' + esc(f.label) + ' · ' + esc(fmtKstShort(f.createdAt)) + '</div>' +
+        '<div class="hist-actions"><button type="button" class="mini-btn" data-copy-fav="' + i + '">복사</button>' +
+        '<button type="button" class="mini-btn" data-load-fav="' + i + '">불러오기</button>' +
+        '<button type="button" class="mini-btn danger" data-del-fav="' + i + '">삭제</button></div></li>';
+    }).join('');
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(function () { return fallbackCopy(text); });
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    ta.remove();
+    if (!ok) throw new Error('복사에 실패했습니다. 문구를 직접 선택해 복사해 주세요.');
+  }
+
+  function buildAiPrompt(result, guide, product) {
+    var st = state.settings;
+    return [
+      '너는 LG유플러스 매장 상담원이 고객에게 보낼 문자(MMS) 문구를 쓴다.',
+      '아래 정보만 사용하고, 없는 혜택·금액·수치를 만들지 마라.',
+      '고객 개인정보를 넣지 마라. 광고성 과장 표현을 쓰지 마라.',
+      '톤: ' + toneLabel(result.tone) + ' (정중형=정중한 여러 문장, 간결형=짧은 한 덩어리, 안내형=항목형 안내).',
+      '분량: 120~400자. 마지막에 담당자·연락처·수신거부 안내를 포함한다.',
+      '출력은 문자 본문만, 따옴표나 설명 없이.',
+      '',
+      '[매장] ' + (st.storeName || '') + ' / 담당 ' + (st.manager || '') + ' / 연락 ' + (st.phone || '') + ' / ' + (st.optout || ''),
+      '[상품] ' + (product ? product.name : '-') + ' / 요금 ' + (product && product.price ? product.price : '-'),
+      '[혜택] ' + (product && product.benefit ? product.benefit : '-'),
+      '[대상 조건] ' + (guide && guide.targets && guide.targets.length ? guide.targets[0].label : (product && product.conditions ? product.conditions : '-')),
+      '[안내 내용] ' + (guide ? guide.guideText : '-'),
+      '',
+      '[규칙 기반 초안]',
+      result.text
+    ].join('\n');
+  }
+
+  /* AI 키 보관: 평문 저장 금지.
+     - 키는 메모리에만 평문으로 두고, localStorage에는 난독화(obf1:) 형태로만 저장한다.
+       (난독화이지 암호화가 아니므로, 공용 PC에서는 사용 후 [키 삭제]를 누르는 것이 안전하다.)
+     - JSON 백업에는 키를 아예 포함하지 않는다.
+     - 구버전 평문 저장값이 있으면 처음 읽을 때 난독화 형태로 마이그레이션한다. */
+  var KEY_SALT = 'lgu-plan1-ai';
+  var sessionAiKey = '';
+  function obfuscateKey(k) {
+    var x = '';
+    for (var i = 0; i < k.length; i++) x += String.fromCharCode(k.charCodeAt(i) ^ KEY_SALT.charCodeAt(i % KEY_SALT.length));
+    return 'obf1:' + btoa(x);
+  }
+  function deobfuscateKey(s) {
+    if (!s || s.indexOf('obf1:') !== 0) return '';
+    try {
+      var raw = atob(s.slice(5));
+      var out = '';
+      for (var i = 0; i < raw.length; i++) out += String.fromCharCode(raw.charCodeAt(i) ^ KEY_SALT.charCodeAt(i % KEY_SALT.length));
+      return out;
+    } catch (e) { return ''; }
+  }
+  function getAiKey() {
+    if (sessionAiKey) return sessionAiKey;
+    var stored = (state.settings.aiKey || '').trim();
+    if (!stored) return '';
+    if (stored.indexOf('obf1:') === 0) {
+      var dec = deobfuscateKey(stored);
+      if (dec) sessionAiKey = dec;
+      return dec;
+    }
+    // 구버전 평문 저장값: 메모리로 옮기고 난독화 형태로 다시 저장한다.
+    sessionAiKey = stored;
+    state.settings.aiKey = obfuscateKey(stored);
+    save();
+    return stored;
+  }
+
+  function aiGenerate(prompt) {
+    var key = getAiKey();
+    if (!key) return Promise.resolve(null);
+    var model = (state.settings.aiModel || 'gemini-3.5-flash-lite').trim();
+    var url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent';
+    return fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: { temperature: 0.5, maxOutputTokens: 700 }
+      })
+    }).then(function (res) {
+      if (!res.ok) throw new Error('AI 응답 오류 (' + res.status + ')');
+      return res.json();
+    }).then(function (data) {
+      var cand = data.candidates && data.candidates[0];
+      var text = cand && cand.content && cand.content.parts
+        ? cand.content.parts.map(function (p) { return p.text || ''; }).join('').trim() : '';
+      if (!text) throw new Error('AI 응답이 비어 있습니다');
+      return text.replace(/^["'`]+|["'`]+$/g, '').trim();
+    });
+  }
+
+  function generateMms(opts) {
+    opts = opts || {};
+    var inquiry = $('inquiryInput').value.trim();
+    var guide = selectedScenarioId ? scenarioById(selectedScenarioId) : null;
+    if (inquiry) {
+      var m = matchScenario(inquiry);
+      if (m && (!guide || m.id !== guide.id)) {
+        selectedScenarioId = m.id;
+        guide = m;
+        renderScenarios();
+        renderGuideCard(m);
+        var note = $('matchNote');
+        note.textContent = '문의 내용으로 「' + m.title + '」 가이드를 선택했습니다.';
+        note.hidden = false;
+      } else if (!guide) {
+        guide = genericGuide();
+        var note2 = $('matchNote');
+        note2.textContent = '일치하는 시나리오를 찾지 못해 일반 상담 가이드로 안내합니다. 시나리오를 직접 고르면 더 정확합니다.';
+        note2.hidden = false;
+        renderGuideCard(guide);
+      }
+      if (!currentProduct() && guide.products && guide.products.length) {
+        var p0 = SAMPLE.products.filter(function (x) { return x.name === guide.products[0]; })[0];
+        if (p0) $('productSelect').value = p0.id;
+      }
+    }
+    if (!guide) guide = genericGuide();
+    var product = currentProduct();
+    if (!product) {
+      toast('상품을 선택하거나 상품을 직접 입력해 주세요.');
+      $('productSelect').focus();
+      return Promise.resolve(null);
+    }
+    var result = buildMms(product, guide, selectedTone);
+    showMms(result);
+    addHistory(result);
+
+    if (!getAiKey()) return Promise.resolve(result);
+    var btn = opts.btn || $('generateBtn');
+    var old = btn.textContent;
+    btn.disabled = true; btn.textContent = 'AI 생성 중…';
+    return aiGenerate(buildAiPrompt(result, guide, product)).then(function (text) {
+      btn.disabled = false; btn.textContent = old;
+      if (!text) return result;
+      var ai = { text: text, chars: text.length, bytes: mmsBytes(text), tone: selectedTone, usedAi: true };
+      showMms(ai);
+      if (ai.bytes <= 2000) {
+        if (state.history[0] && state.history[0].text === result.text) {
+          state.history[0] = {
+            id: 'h' + Date.now(), text: ai.text, chars: ai.chars, bytes: ai.bytes,
+            tone: ai.tone, scenario: selectedScenarioId, createdAt: new Date().toISOString()
+          };
+        } else {
+          addHistory(ai);
+        }
+        save(); renderHistory();
+      }
+      return ai;
+    }).catch(function () {
+      btn.disabled = false; btn.textContent = old;
+      toast('AI 호출에 실패해 규칙 기반 문구로 표시했습니다.');
+      return result;
+    });
+  }
+
+  function renderPriceBook() {
+    var box = $('priceBookBody');
+    if (!box) return;
+    box.innerHTML = SAMPLE.products.map(function (p) {
+      return '<button type="button" class="price-row" data-pid="' + esc(p.id) + '"><b>' + esc(p.name) + '</b>' +
+        '<span class="p">' + esc(p.price || '') + '</span><small>' + esc(p.benefit || '') + (p.conditions ? ' · ' + esc(p.conditions) : '') + '</small></button>';
+    }).join('');
+  }
+
+  function initMode1() {
+    renderProducts();
+    renderPriceBook();
+    renderScenarios();
+    $('productSelect').value = SAMPLE.products[0].id;
+    renderHistory();
+    renderFavorites();
+
+    renderGuideCard(genericGuide());
+    $('guideCard').hidden = true;
+
+    // 매장 정보 바인딩
+    var map = { stName: 'storeName', stManager: 'manager', stPhone: 'phone', stOptout: 'optout' };
+    Object.keys(map).forEach(function (id) {
+      var input = $(id);
+      input.value = state.settings[map[id]] || '';
+      input.addEventListener('input', function () {
+        state.settings[map[id]] = input.value;
+        save();
+        if (currentMms) {
+          var g = selectedScenarioId ? scenarioById(selectedScenarioId) : genericGuide();
+          var p = currentProduct();
+          if (p) showMms(buildMms(p, g, selectedTone));
+        }
+      });
+    });
+
+    // AI 설정
+    $('aiKey').value = getAiKey();
+    $('aiModel').value = state.settings.aiModel || 'gemini-3.5-flash-lite';
+    function renderAiState() {
+      setText('aiState', getAiKey() ? 'AI 사용 중 · 실패 시 규칙 기반으로 자동 전환' : '규칙 기반으로 동작 중');
+    }
+    renderAiState();
+    $('aiSaveBtn').addEventListener('click', function () {
+      var k = $('aiKey').value.trim();
+      sessionAiKey = k;
+      state.settings.aiKey = k ? obfuscateKey(k) : '';
+      state.settings.aiModel = $('aiModel').value.trim() || 'gemini-3.5-flash-lite';
+      save(); renderAiState();
+      toast(k ? 'AI 키를 저장했습니다.' : '키가 비어 있어 규칙 기반으로 동작합니다.');
+    });
+    $('aiClearBtn').addEventListener('click', function () {
+      sessionAiKey = '';
+      state.settings.aiKey = '';
+      $('aiKey').value = '';
+      save(); renderAiState();
+      toast('AI 키를 삭제했습니다.');
+    });
+
+    // 시나리오 · 톤
+    $('scenarioRow').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-scenario]');
+      if (!b) return;
+      selectScenario(b.getAttribute('data-scenario'), true);
+    });
+    $('toneRow').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-tone]');
+      if (!b) return;
+      selectedTone = b.getAttribute('data-tone');
+      $$('#toneRow .tone-btn').forEach(function (x) {
+        var on = x === b;
+        x.classList.toggle('active', on);
+        x.setAttribute('aria-pressed', String(on));
+      });
+      if (currentMms) {
+        var p = currentProduct();
+        if (p) {
+          var g = selectedScenarioId ? scenarioById(selectedScenarioId) : genericGuide();
+          showMms(buildMms(p, g, selectedTone));
+        }
+      }
+    });
+
+    $('productSelect').addEventListener('change', function () {
+      if (this.value) {
+        ['cpName', 'cpPrice', 'cpBenefit', 'cpConditions'].forEach(function (id) { $(id).value = ''; });
+      }
+    });
+    $('priceBookBody').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-pid]');
+      if (!b) return;
+      var id = b.getAttribute('data-pid');
+      $('productSelect').value = id;
+      ['cpName', 'cpPrice', 'cpBenefit', 'cpConditions'].forEach(function (x) { $(x).value = ''; });
+      generateMms({ btn: $('generateBtn') });
+    });
+    $('guideBtn').addEventListener('click', function () { generateMms({ btn: $('guideBtn') }); });
+    $('generateBtn').addEventListener('click', function () { generateMms({ btn: $('generateBtn') }); });
+    $('regenBtn').addEventListener('click', function () { generateMms({ btn: $('regenBtn') }); });
+    $('clearBtn').addEventListener('click', function () {
+      $('inquiryInput').value = '';
+      $('matchNote').hidden = true;
+      $('productSelect').value = SAMPLE.products[0].id;
+    });
+
+    $('copyBtn').addEventListener('click', function () {
+      if (!currentMms) return;
+      if (currentMms.bytes > 2000) { toast('2,000바이트를 초과해 복사할 수 없습니다. 문구를 줄여 주세요.'); return; }
+      copyText(currentMms.text).then(function () {
+        $('copyMsg').hidden = false;
+        setTimeout(function () { $('copyMsg').hidden = true; }, 2200);
+        toast('문구를 복사했습니다. 문자 앱에 붙여넣으세요.');
+      }).catch(function (err) { toast(err.message); });
+    });
+
+    $('favBtn').addEventListener('click', function () {
+      if (!currentMms) { toast('먼저 문구를 생성해 주세요.'); return; }
+      if (currentMms.bytes > 2000) { toast('2,000바이트를 초과한 문구는 저장할 수 없습니다.'); return; }
+      var label = (selectedScenarioId ? (scenarioById(selectedScenarioId) || {}).title : '직접 입력') + ' · ' + toneLabel(currentMms.tone) + ' · ' + currentMms.chars + '자';
+      state.favorites.unshift({ id: 'f' + Date.now(), label: label, text: currentMms.text, createdAt: new Date().toISOString() });
+      state.favorites = state.favorites.slice(0, 50);
+      save(); renderFavorites();
+      toast('즐겨찾기에 저장했습니다.');
+    });
+
+    // 이력/즐겨찾기 탭
+    $$('.hist-tab').forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        var kind = tab.getAttribute('data-hist');
+        $$('.hist-tab').forEach(function (t) {
+          var on = t === tab;
+          t.classList.toggle('active', on);
+          t.setAttribute('aria-selected', String(on));
+        });
+        $('mmsHistory').hidden = kind !== 'history';
+        $('mmsFavorites').hidden = kind !== 'favorites';
+      });
+    });
+
+    $('mmsHistory').addEventListener('click', function (e) {
+      var load = e.target.closest('[data-load-hist]');
+      var cp = e.target.closest('[data-copy-hist]');
+      if (load) {
+        var h = state.history[num(load.getAttribute('data-load-hist'))];
+        if (h) showMms({ text: h.text, chars: h.chars, bytes: h.bytes, tone: h.tone, usedAi: false });
+      }
+      if (cp) {
+        var h2 = state.history[num(cp.getAttribute('data-copy-hist'))];
+        if (!h2) return;
+        var hb = h2.bytes != null ? h2.bytes : mmsBytes(h2.text);
+        if (hb > 2000) { toast('2,000바이트를 초과한 문구는 복사할 수 없습니다.'); return; }
+        copyText(h2.text).then(function () { toast('이력 문구를 복사했습니다.'); }).catch(function (err) { toast(err.message); });
+      }
+    });
+    $('mmsFavorites').addEventListener('click', function (e) {
+      var cp = e.target.closest('[data-copy-fav]');
+      var load = e.target.closest('[data-load-fav]');
+      var del = e.target.closest('[data-del-fav]');
+      if (cp) {
+        var f = state.favorites[num(cp.getAttribute('data-copy-fav'))];
+        if (!f) return;
+        if (mmsBytes(f.text) > 2000) { toast('2,000바이트를 초과한 문구는 복사할 수 없습니다.'); return; }
+        copyText(f.text).then(function () { toast('즐겨찾기 문구를 복사했습니다.'); }).catch(function (err) { toast(err.message); });
+      }
+      if (load) {
+        var f2 = state.favorites[num(load.getAttribute('data-load-fav'))];
+        if (f2) showMms({ text: f2.text, chars: f2.text.length, bytes: mmsBytes(f2.text), tone: 'formal', usedAi: false });
+      }
+      if (del) {
+        state.favorites.splice(num(del.getAttribute('data-del-fav')), 1);
+        save(); renderFavorites();
+        toast('즐겨찾기에서 삭제했습니다.');
+      }
+    });
+  }
+
+  /* =========================================================================
+     모드 ② — 법인 SEG 대시보드
+     ========================================================================= */
+  function activityStats(list) {
+    var done = 0;
+    list.forEach(function (c) { ACTS.forEach(function (a) { if (c.activities[a.key]) done += 1; }); });
+    return { done: done, possible: list.length * ACTS.length };
+  }
+  function rateOf(done, possible) { return possible ? Math.round(done / possible * 100) : 0; }
+
+  function renderKpis() {
+    var list = state.companies;
+    var st = activityStats(list);
+    var rate = rateOf(st.done, st.possible);
+    var goal = num(state.settings.goal, 85);
+    setText('kpiTotal', list.length + '곳');
+    var byStatus = { '정상': 0, '주의': 0, '미노출': 0 };
+    list.forEach(function (c) { if (byStatus[c.status] != null) byStatus[c.status] += 1; });
+    setText('kpiTotalNote', '정상 ' + byStatus['정상'] + ' · 주의 ' + byStatus['주의'] + ' · 미노출 ' + byStatus['미노출']);
+    setText('kpiDone', st.done + '건');
+    setText('kpiDoneNote', st.done + ' / ' + st.possible + '건 (활동 5종 × 업체)');
+    setText('kpiRate', rate + '%');
+
+    var diff = goal - rate;
+    var goalEl = $('kpiGoalDiff');
+    if (diff > 0) {
+      goalEl.textContent = '목표까지 ' + Math.round(diff) + '%p';
+      goalEl.className = 'bad';
+    } else if (diff < 0) {
+      goalEl.textContent = '목표 초과 +' + Math.abs(Math.round(diff)) + '%p';
+      goalEl.className = 'over';
+    } else {
+      goalEl.textContent = '목표 달성';
+      goalEl.className = 'good';
+    }
+    setText('kpiGoalLabel', '주간 목표(' + goal + '%) 대비');
+    setText('kpiGoalNote', diff > 0 ? '남은 활동을 체크하면 올라갑니다' : '이번 주 목표를 채웠습니다');
+    setText('kpiNew', list.filter(function (c) { return c.isNew; }).length + '곳');
+    setText('periodNote', '이번 주 ' + weekRange() + ' 기준 · ' + fmtKstClock(new Date()));
+    $('goalInput').value = goal;
+  }
+
+  function filteredCompanies() {
+    var q = $('companySearch').value.trim().toLowerCase();
+    var status = $('statusFilter').value;
+    var team = $('teamFilter').value;
+    return state.companies.filter(function (c) {
+      if (status && c.status !== status) return false;
+      if (team && c.team !== team) return false;
+      if (q && (c.name + ' ' + c.region + ' ' + c.industry + ' ' + c.team).toLowerCase().indexOf(q) === -1) return false;
+      return true;
+    });
+  }
+
+  function statusPill(s) {
+    var cls = s === '정상' ? 'ok' : (s === '주의' ? 'warn' : 'no');
+    return '<span class="pill ' + cls + '">' + esc(s) + '</span>';
+  }
+  function rankChangeHtml(v) {
+    if (v > 0) return '<span style="color:var(--green);font-weight:800">▲ ' + v + '</span>';
+    if (v < 0) return '<span style="color:var(--red);font-weight:800">▼ ' + Math.abs(v) + '</span>';
+    return '<span class="muted">—</span>';
+  }
+
+  function renderList() {
+    var rows = filteredCompanies();
+    var tb = $('companyTbody');
+    tb.innerHTML = rows.map(function (c) {
+      var done = ACTS.filter(function (a) { return c.activities[a.key]; }).length;
+      var actCls = done === 5 ? 'ok' : (done >= 3 ? 'warn' : 'no');
+      return '<tr>' +
+        '<td><span class="name">' + esc(c.name) + '</span>' + (c.isNew ? ' <span class="pill new">신규</span>' : '') + '</td>' +
+        '<td>' + esc(c.industry) + '<span class="sub">' + esc(c.region) + '</span></td>' +
+        '<td>' + (c.size ? c.size + '인' : '–') + '</td>' +
+        '<td>' + esc(c.team) + '</td>' +
+        '<td>' + statusPill(c.status) + '</td>' +
+        '<td>' + (c.place ? '<span class="pill ok">등록</span>' : '<span class="pill no">미등록</span>') + '</td>' +
+        '<td>' + (c.localRank == null ? '<span class="muted">–</span>' : c.localRank + '위') + '</td>' +
+        '<td>' + (c.blogRank == null ? '<span class="muted">–</span>' : c.blogRank + '위') +
+        '<span class="sub">상위 ' + c.blogTop + '건</span></td>' +
+        '<td>' + rankChangeHtml(c.rankChange) + '</td>' +
+        '<td><span class="pill ' + actCls + '">' + done + ' / 5</span></td>' +
+        '</tr>';
+    }).join('') || '<tr><td colspan="10" class="muted">조건에 맞는 업체가 없습니다.</td></tr>';
+
+    $('companyCards').innerHTML = rows.map(function (c) {
+      var done = ACTS.filter(function (a) { return c.activities[a.key]; }).length;
+      return '<article class="cc"><div class="cc-top"><div><b>' + esc(c.name) + '</b>' + (c.isNew ? ' <span class="pill new">신규</span>' : '') +
+        '<div class="cc-meta">' + esc(c.industry) + ' · ' + esc(c.region) + (c.size ? ' · ' + c.size + '인' : '') + ' · ' + esc(c.team) + '</div></div>' +
+        '<div>' + statusPill(c.status) + '</div></div>' +
+        '<div class="cc-stats"><span>플레이스 ' + (c.place ? '등록' : '미등록') + '</span>' +
+        '<span>지역 ' + (c.localRank == null ? '–' : c.localRank + '위') + '</span>' +
+        '<span>블로그 ' + (c.blogRank == null ? '–' : c.blogRank + '위') + '</span>' +
+        '<span>전주 ' + (c.rankChange > 0 ? '▲' + c.rankChange : (c.rankChange < 0 ? '▼' + Math.abs(c.rankChange) : '—')) + '</span></div>' +
+        '<div class="cc-act">' + ACTS.map(function (a) {
+          return '<span class="' + (c.activities[a.key] ? 'dot-on' : 'dot-off') + '">' + esc(a.label) + '</span>';
+        }).join('') + '</div>' +
+        '<div class="cc-meta" style="margin-top:6px">현장활동 ' + done + '/5 완료</div></article>';
+    }).join('') || '<p class="muted">조건에 맞는 업체가 없습니다.</p>';
+
+    setText('listCount', rows.length + '개 업체 표시 · 전체 ' + state.companies.length + '개');
+  }
+
+  function renderFilters() {
+    var teams = [];
+    state.companies.forEach(function (c) { if (teams.indexOf(c.team) === -1) teams.push(c.team); });
+    var sel = $('teamFilter');
+    var cur = sel.value;
+    sel.innerHTML = '<option value="">팀 전체</option>' + teams.map(function (t) {
+      return '<option' + (t === cur ? ' selected' : '') + '>' + esc(t) + '</option>';
+    }).join('');
+  }
+
+  /* ---------- 지도 ---------- */
+  function haversine(a, b) {
+    var R = 6371000, p = Math.PI / 180;
+    var dLat = (b.lat - a.lat) * p, dLng = (b.lng - a.lng) * p;
+    var h = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(a.lat * p) * Math.cos(b.lat * p) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+    return 2 * R * Math.asin(Math.sqrt(h));
+  }
+  function mapCompany() {
+    var id = state.map.companyId;
+    var c = id ? byId(id) : null;
+    return c || state.companies[0] || null;
+  }
+
+  // 지도 확대·축소: 팬(드래그 이동)은 지원하지 않는다. 버튼만 일관되게 동작한다.
+  var mapZoom = 1;
+  function applyMapZoom(box) {
+    var svgEl = box.querySelector('svg');
+    if (!svgEl) return;
+    svgEl.style.transform = 'scale(' + mapZoom.toFixed(2) + ')';
+    svgEl.style.transformOrigin = 'center center';
+  }
+  function drawMap(company, radius, selectedIdx) {
+    var box = $('mapContainer');
+    if (!company) { box.innerHTML = '<p class="muted" style="padding:16px">업체가 없습니다.</p>'; return; }
+    if (company.lat == null || company.lng == null) {
+      box.innerHTML = '<div style="padding:18px"><p class="muted" style="margin:0">이 업체는 좌표가 없어 지도를 표시할 수 없습니다. 엑셀 업로드 시 <b>위도·경도</b> 열을 채우면 지도가 표시됩니다.</p></div>';
+      return;
+    }
+    var comps = company.competitors || [];
+    // 좌표가 없는 경쟁매장은 지도에 그릴 수 없어 건너뛴다(원본 인덱스는 유지해 핀·카드 선택이 어긋나지 않게 한다).
+    var validComps = comps.map(function (c, i) { return { c: c, i: i }; })
+      .filter(function (x) { return x.c.lat != null && x.c.lng != null; });
+    // viewBox를 컨테이너 픽셀 크기에 맞춰 글자·핀이 화면에서 실제 크기로 보이게 한다.
+    var W = Math.max(320, Math.round(box.clientWidth || 900));
+    var H = Math.max(260, Math.round(box.clientHeight || 400));
+    var PAD = W < 560 ? 38 : 58;
+    var lats = [company.lat].concat(validComps.map(function (x) { return x.c.lat; }));
+    var lngs = [company.lng].concat(validComps.map(function (x) { return x.c.lng; }));
+    var minLat = Math.min.apply(null, lats), maxLat = Math.max.apply(null, lats);
+    var minLng = Math.min.apply(null, lngs), maxLng = Math.max.apply(null, lngs);
+    var span = W < 560 ? 0.011 : 0.014;
+    if (maxLat - minLat < span) { var cLat = (maxLat + minLat) / 2; minLat = cLat - span / 2; maxLat = cLat + span / 2; }
+    if (maxLng - minLng < span) { var cLng = (maxLng + minLng) / 2; minLng = cLng - span / 2; maxLng = cLng + span / 2; }
+    function toXY(p) {
+      return {
+        x: PAD + (p.lng - minLng) / (maxLng - minLng) * (W - 2 * PAD),
+        y: PAD + (maxLat - p.lat) / (maxLat - minLat) * (H - 2 * PAD)
+      };
+    }
+    var own = toXY(company);
+    // 반경 원은 위도 1도=111,320m 기준의 근사값이다. 경도 1도는 위도보다 짧아 고위도에서 원이 실제보다 가로로 넓게 보일 수 있다.
+    var radiusPx = (radius / 111320) / (maxLat - minLat) * (H - 2 * PAD);
+
+    // 배경: 물길 · 공원 · 블록 · 도로 (좌표와 무관한 장식)
+    var bg = '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#eef3f7"/>';
+    bg += '<path d="M0 ' + (H * 0.82) + ' C' + (W * 0.2) + ' ' + (H * 0.76) + ' ' + (W * 0.34) + ' ' + (H * 0.9) + ' ' + (W * 0.52) + ' ' + (H * 0.84) +
+      ' S' + (W * 0.84) + ' ' + (H * 0.72) + ' ' + W + ' ' + (H * 0.78) + ' L' + W + ' ' + H + ' L0 ' + H + ' Z" fill="#dceaf3"/>';
+    bg += '<rect x="' + (W * 0.09) + '" y="' + (H * 0.13) + '" width="' + (W * 0.21) + '" height="' + (H * 0.23) + '" rx="12" fill="#e2efe3"/>';
+    bg += '<rect x="' + (W * 0.68) + '" y="' + (H * 0.11) + '" width="' + (W * 0.23) + '" height="' + (H * 0.28) + '" rx="12" fill="#e6f0e8"/>';
+    bg += '<rect x="' + (W * 0.71) + '" y="' + (H * 0.57) + '" width="' + (W * 0.19) + '" height="' + (H * 0.21) + '" rx="10" fill="#e8ecf3"/>';
+    bg += '<rect x="' + (W * 0.13) + '" y="' + (H * 0.57) + '" width="' + (W * 0.17) + '" height="' + (H * 0.23) + '" rx="10" fill="#e8ecf3"/>';
+    for (var gy = 0; gy <= H; gy += 40) bg += '<line x1="0" y1="' + gy + '" x2="' + W + '" y2="' + gy + '" stroke="#e3ebf1" stroke-width="1"/>';
+    for (var gx = 0; gx <= W; gx += 40) bg += '<line x1="' + gx + '" y1="0" x2="' + gx + '" y2="' + H + '" stroke="#e3ebf1" stroke-width="1"/>';
+    var roads = [
+      [0, H * 0.40, W, H * 0.40, 16], [0, H * 0.75, W, H * 0.75, 11],
+      [W * 0.27, 0, W * 0.27, H, 13], [W * 0.66, 0, W * 0.66, H, 10],
+      [0, H, W * 0.86, 0, 9]
+    ];
+    roads.forEach(function (r) {
+      bg += '<line x1="' + r[0].toFixed(1) + '" y1="' + r[1].toFixed(1) + '" x2="' + r[2].toFixed(1) + '" y2="' + r[3].toFixed(1) + '" stroke="#ffffff" stroke-width="' + r[4] + '" stroke-linecap="round"/>';
+      bg += '<line x1="' + r[0].toFixed(1) + '" y1="' + r[1].toFixed(1) + '" x2="' + r[2].toFixed(1) + '" y2="' + r[3].toFixed(1) + '" stroke="#f4c65a" stroke-width="1.3" stroke-dasharray="8 7"/>';
+    });
+
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(company.name) + ' 기준 경쟁매장 지도">';
+    svg += bg;
+    svg += '<circle cx="' + own.x.toFixed(1) + '" cy="' + own.y.toFixed(1) + '" r="' + radiusPx.toFixed(1) + '" fill="rgba(255,45,120,.09)" stroke="#ff2d78" stroke-width="1.6" stroke-dasharray="7 5"/>';
+
+    comps.forEach(function (c, i) {
+      if (c.lat == null || c.lng == null) return; // 좌표 없는 경쟁매장은 핀을 그리지 않는다
+      var p = toXY(c);
+      var d = haversine(company, c);
+      var outside = d > radius;
+      var on = i === selectedIdx;
+      svg += '<g class="map-pin" data-comp="' + i + '" role="button" tabindex="0" aria-label="' + esc(c.name) + ' ' + fmtDist(d) + '" style="cursor:pointer;opacity:' + (outside ? '.55' : '1') + '">';
+      if (on) svg += '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="19" fill="rgba(255,45,120,.22)"/>';
+      svg += '<path d="M' + p.x.toFixed(1) + ' ' + (p.y + 12).toFixed(1) + ' c-9 0 -15 -6 -15 -15 a15 15 0 0 1 30 0 c0 9 -6 15 -15 15 z" fill="#4a5578" stroke="#fff" stroke-width="2.2"/>';
+      svg += '<text x="' + p.x.toFixed(1) + '" y="' + (p.y - 3).toFixed(1) + '" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">' + (i + 1) + '</text>';
+      if (!outside || on) {
+        var ly = (i % 2 === 0) ? p.y + 29 : p.y - 22;
+        svg += '<text x="' + p.x.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="middle" font-size="11.5" font-weight="700" fill="#20243a" paint-order="stroke" stroke="#fff" stroke-width="3.6">' + esc(c.name) + '</text>';
+      }
+      svg += '</g>';
+    });
+
+    svg += '<g class="map-pin" data-own="1" role="img" aria-label="우리 매장 ' + esc(company.name) + '">';
+    svg += '<circle cx="' + own.x.toFixed(1) + '" cy="' + own.y.toFixed(1) + '" r="21" fill="rgba(255,45,120,.16)"/>';
+    svg += '<path d="M' + own.x.toFixed(1) + ' ' + (own.y + 15).toFixed(1) + ' c-11 0 -18 -7 -18 -18 a18 18 0 0 1 36 0 c0 11 -7 18 -18 18 z" fill="#ff2d78" stroke="#fff" stroke-width="2.4"/>';
+    svg += '<text x="' + own.x.toFixed(1) + '" y="' + (own.y - 5).toFixed(1) + '" text-anchor="middle" font-size="10.5" font-weight="900" fill="#fff">U+</text>';
+    svg += '<text x="' + own.x.toFixed(1) + '" y="' + (own.y + 36).toFixed(1) + '" text-anchor="middle" font-size="12" font-weight="800" fill="#c3125a" paint-order="stroke" stroke="#fff" stroke-width="4">' + esc(company.name) + '</text>';
+    svg += '</g>';
+    svg += '</svg>';
+
+    box.innerHTML = svg + '<div class="map-zoom"><button type="button" id="zoomIn" aria-label="확대">+</button><button type="button" id="zoomOut" aria-label="축소">−</button><button type="button" id="zoomReset" aria-label="초기화" style="font-size:12px">⟲</button></div>';
+    applyMapZoom(box);
+    $('zoomIn').addEventListener('click', function () { mapZoom = Math.min(3, mapZoom * 1.25); applyMapZoom(box); });
+    $('zoomOut').addEventListener('click', function () { mapZoom = Math.max(1, mapZoom / 1.25); applyMapZoom(box); });
+    $('zoomReset').addEventListener('click', function () { mapZoom = 1; applyMapZoom(box); });
+  }
+
+  function renderMapSummary(company, radius) {
+    var box = $('radiusSummary');
+    if (!company) { box.textContent = ''; return; }
+    if (company.lat == null || company.lng == null) { box.textContent = '좌표 없음 — 엑셀의 위도·경도 열을 채워 주세요.'; return; }
+    var label = radius < 1000 ? radius + 'm' : (radius / 1000) + 'km';
+    var items = (company.competitors || []).filter(function (c) { return c.lat != null && c.lng != null; }).map(function (c) { return { c: c, d: haversine(company, c) }; });
+    var within = items.filter(function (x) { return x.d <= radius; }).sort(function (a, b) { return a.d - b.d; });
+    if (!within.length) {
+      box.innerHTML = '반경 ' + label + ' 내 경쟁매장이 없습니다. 반경을 넓혀 보세요.';
+      return;
+    }
+    var avgRev = Math.round(within.reduce(function (t, x) { return t + num(x.c.reviews); }, 0) / within.length);
+    var avgRating = (within.reduce(function (t, x) { return t + num(x.c.rating); }, 0) / within.length).toFixed(1);
+    box.innerHTML = '반경 ' + label + ' 내 경쟁매장 <b>' + within.length + '곳</b> · 최근접 ' + esc(within[0].c.name) + ' ' + fmtDist(within[0].d) +
+      ' · 경쟁 평균 리뷰 ' + avgRev + '개 · 평균 평점 ' + avgRating;
+  }
+
+  function renderCompetitorList(company, radius, selectedIdx) {
+    var box = $('competitorList');
+    if (!company || company.lat == null) { box.innerHTML = ''; return; }
+    var items = (company.competitors || []).filter(function (c) { return c.lat != null && c.lng != null; }).map(function (c) { return { c: c, d: haversine(company, c) }; })
+      .sort(function (a, b) { return a.d - b.d; });
+    box.innerHTML = items.map(function (x) {
+      var i = company.competitors.indexOf(x.c);
+      var out = x.d > radius;
+      return '<button type="button" class="comp-card' + (i === selectedIdx ? ' active' : '') + '" data-comp-card="' + i + '" aria-pressed="' + (i === selectedIdx) + '">' +
+        '<b>' + esc(x.c.name) + ' ' + (out ? '<span class="pill warn">반경 밖</span>' : '') + '</b>' +
+        '<small><span class="dist">' + fmtDist(x.d) + '</span> · 평점 ' + num(x.c.rating).toFixed(1) + ' · 리뷰 ' + x.c.reviews + '개<br>' + esc(x.c.hours || '') + ' · ' + esc(x.c.recent || '') + '</small></button>';
+    }).join('');
+  }
+
+  function renderMapInfo(company, idx) {
+    var card = $('mapCompanyInfo');
+    if (!company || idx == null || !company.competitors[idx]) { card.hidden = true; card.innerHTML = ''; return; }
+    var c = company.competitors[idx];
+    var d = haversine(company, c);
+    var distText = isFinite(d) ? fmtDist(d) : '–';
+    card.innerHTML = '<div class="compare-head"><div><b>' + esc(c.name) + '</b> <span class="chip chip-soft">경쟁매장</span>' +
+      '<div class="muted" style="margin-top:2px">' + esc(company.name) + ' 기준 · 플레이스 ' + (company.place ? '등록' : '미등록') + ' · 지역순위 ' + (company.localRank == null ? '–' : company.localRank + '위') + '</div></div>' +
+      '<span class="chip chip-pink">' + distText + '</span></div>' +
+      '<div class="compare-grid">' +
+      '<div><span>평점</span><b>' + num(c.rating).toFixed(1) + '</b></div>' +
+      '<div><span>리뷰</span><b>' + c.reviews + '개</b></div>' +
+      '<div><span>영업시간</span><b>' + esc(c.hours || '–') + '</b></div>' +
+      '<div><span>최근 콘텐츠</span><b>' + esc(c.recent || '–') + '</b></div>' +
+      '</div>';
+    card.hidden = false;
+  }
+
+  function selectCompetitor(i) {
+    var company = mapCompany();
+    if (!company) return;
+    state.map.sel = i;
+    drawMap(company, num(state.map.radius, 500), i);
+    renderCompetitorList(company, num(state.map.radius, 500), i);
+    renderMapInfo(company, i);
+    save();
+  }
+
+  function renderMap() {
+    var sel = $('mapCompany');
+    var keep = sel.value || state.map.companyId;
+    sel.innerHTML = state.companies.map(function (c) {
+      return '<option value="' + esc(c.id) + '">' + esc(c.name) + '</option>';
+    }).join('');
+    if (keep && state.companies.some(function (c) { return c.id === keep; })) sel.value = keep;
+    var company = mapCompany();
+    if (company) {
+      state.map.companyId = company.id;
+      sel.value = company.id;
+    }
+    var radius = num(state.map.radius, 500);
+    $$('#radiusRow .radius-btn').forEach(function (b) {
+      b.classList.toggle('active', num(b.getAttribute('data-radius')) === radius);
+    });
+    drawMap(company, radius, state.map.sel == null ? null : state.map.sel);
+    renderMapSummary(company, radius);
+    renderCompetitorList(company, radius, state.map.sel == null ? null : state.map.sel);
+    renderMapInfo(company, state.map.sel);
+  }
+
+  /* ---------- 팀 · 활동 ---------- */
+  function teamStats() {
+    var teams = {};
+    state.companies.forEach(function (c) {
+      if (!teams[c.team]) teams[c.team] = { team: c.team, assigned: 0, done: 0, possible: 0 };
+      teams[c.team].assigned += 1;
+      teams[c.team].possible += ACTS.length;
+      ACTS.forEach(function (a) { if (c.activities[a.key]) teams[c.team].done += 1; });
+    });
+    return Object.keys(teams).map(function (k) { return teams[k]; }).sort(function (a, b) {
+      return (b.done / (b.possible || 1)) - (a.done / (a.possible || 1));
+    });
+  }
+
+  function renderTeams() {
+    var goal = num(state.settings.goal, 85);
+    var stats = teamStats();
+    $('teamCharts').innerHTML = stats.map(function (t, i) {
+      var rate = rateOf(t.done, t.possible);
+      var achieved = goal ? Math.round(rate / goal * 100) : 0;
+      return '<div class="team-row"><div class="team-row-top"><b>' + esc(t.team) + '</b>' +
+        '<span>배정 ' + t.assigned + '곳 · 완료 ' + t.done + '/' + t.possible + ' · <b style="color:var(--ink)">' + rate + '%</b></span></div>' +
+        '<div class="bar' + (i === 0 ? '' : ' blue') + '"><i style="width:' + Math.min(100, rate) + '%"></i></div>' +
+        '<div class="muted" style="margin-top:5px">주간 목표 ' + goal + '% 대비 달성률 ' + achieved + '%</div></div>';
+    }).join('') || '<p class="muted">팀 정보가 없습니다.</p>';
+
+    $('teamTbody').innerHTML = stats.map(function (t) {
+      var rate = rateOf(t.done, t.possible);
+      var achieved = goal ? Math.round(rate / goal * 100) : 0;
+      return '<tr><td><b>' + esc(t.team) + '</b></td><td>' + t.assigned + '</td><td>' + t.done + ' / ' + t.possible + '</td><td><b>' + rate + '%</b></td><td>' + achieved + '%</td></tr>';
+    }).join('') || '<tr><td colspan="5" class="muted">데이터가 없습니다.</td></tr>';
+  }
+
+  function renderActivitySelect() {
+    var sel = $('activityCompany');
+    var cur = sel.value || state.view.activityCompany || (state.companies[0] && state.companies[0].id) || '';
+    sel.innerHTML = state.companies.map(function (c) {
+      return '<option value="' + esc(c.id) + '">' + esc(c.name) + ' (' + esc(c.team) + ')</option>';
+    }).join('');
+    if (cur) sel.value = cur;
+    renderChecks();
+  }
+
+  function renderChecks() {
+    var id = $('activityCompany').value;
+    var c = id ? byId(id) : null;
+    var box = $('activityChecks');
+    if (!c) { box.innerHTML = '<p class="muted">업체를 선택하세요.</p>'; setText('activitySummary', ''); return; }
+    state.view.activityCompany = c.id;
+    box.innerHTML = ACTS.map(function (a) {
+      var on = !!c.activities[a.key];
+      return '<button type="button" class="act' + (on ? ' done' : '') + '" data-act="' + a.key + '" aria-pressed="' + on + '">' +
+        '<span class="box">' + (on ? '✓' : '') + '</span><span><b>' + esc(a.label) + '</b><small>' + esc(a.desc) + '</small></span></button>';
+    }).join('');
+    var done = ACTS.filter(function (a) { return c.activities[a.key]; }).length;
+    setText('activitySummary', c.name + ' · ' + done + '/5 완료');
+    renderLog();
+  }
+
+  function renderLog() {
+    var ul = $('activityLog');
+    if (!state.log.length) { ul.innerHTML = '<li class="muted">아직 체크 기록이 없습니다.</li>'; return; }
+    ul.innerHTML = state.log.slice(0, 12).map(function (l) {
+      return '<li><time>' + esc(fmtKstShort(l.at)) + '</time><span>' + esc(l.company) + ' · ' + esc(l.label) +
+        ' <b style="color:' + (l.on ? 'var(--green)' : 'var(--muted)') + '">' + (l.on ? '완료' : '해제') + '</b></span></li>';
+    }).join('');
+  }
+
+  function toggleActivity(key) {
+    var id = $('activityCompany').value;
+    var c = id ? byId(id) : null;
+    if (!c) return;
+    c.activities[key] = !c.activities[key];
+    var label = (ACTS.filter(function (a) { return a.key === key; })[0] || {}).label || key;
+    state.log.unshift({ at: new Date().toISOString(), company: c.name, label: label, on: c.activities[key] });
+    state.log = state.log.slice(0, 60);
+    save();
+    renderChecks(); renderKpis(); renderTeams(); renderList();
+    toast(c.name + ' · ' + label + (c.activities[key] ? ' 완료' : ' 해제'));
+  }
+
+  /* ---------- 데이터: CSV ---------- */
+  var CSV_HEAD = ['업체명', '업종', '지역', '규모(인)', '담당팀', '상태', '플레이스등록', '지역검색순위', '블로그상위건수', '블로그순위', '전주대비', '방문', '플레이스활동', '사진등록', '블로그활동', '리뷰안내', '위도', '경도', '신규'];
+
+  function q(v) {
+    v = String(v == null ? '' : v);
+    return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+  }
+  function buildCsv() {
+    var rows = [CSV_HEAD.join(',')];
+    state.companies.forEach(function (c) {
+      rows.push([
+        c.name, c.industry, c.region, c.size, c.team, c.status,
+        c.place ? '완료' : '미완료',
+        c.localRank == null ? '' : c.localRank,
+        c.blogTop,
+        c.blogRank == null ? '' : c.blogRank,
+        c.rankChange,
+        c.activities.visit ? '완료' : '미완료',
+        c.activities.place ? '완료' : '미완료',
+        c.activities.photo ? '완료' : '미완료',
+        c.activities.blog ? '완료' : '미완료',
+        c.activities.review ? '완료' : '미완료',
+        c.lat == null ? '' : c.lat,
+        c.lng == null ? '' : c.lng,
+        c.isNew ? '예' : ''
+      ].map(q).join(','));
+    });
+    return rows.join('\r\n');
+  }
+
+  function todayStamp() {
+    var p = kstParts(new Date());
+    return p.year + p.month + p.day;
+  }
+
+  function download(filename, text, type) {
+    var blob = new Blob([text], { type: type || 'text/plain;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+  }
+
+  /* ---------- 데이터: 업로드 파싱 ---------- */
+  function decodeBuffer(buf) {
+    try { return new TextDecoder('utf-8', { fatal: true }).decode(buf); }
+    catch (e) {
+      try { return new TextDecoder('euc-kr').decode(buf); }
+      catch (e2) { return new TextDecoder('utf-8').decode(buf); }
+    }
+  }
+
+  function parseCsv(text) {
+    text = String(text).replace(/^\uFEFF/, '');
+    var rows = [], row = [], cur = '', inQ = false;
+    for (var i = 0; i < text.length; i++) {
+      var ch = text[i];
+      if (inQ) {
+        if (ch === '"') {
+          if (text[i + 1] === '"') { cur += '"'; i++; }
+          else inQ = false;
+        } else cur += ch;
+      } else if (ch === '"') inQ = true;
+      else if (ch === ',') { row.push(cur); cur = ''; }
+      else if (ch === '\n') { row.push(cur); cur = ''; rows.push(row); row = []; }
+      else if (ch !== '\r') cur += ch;
+    }
+    if (cur !== '' || row.length) { row.push(cur); rows.push(row); }
+    return rows.filter(function (r) { return r.some(function (x) { return String(x).trim() !== ''; }); });
+  }
+
+  function inflateRaw(bytes) {
+    if (typeof DecompressionStream === 'undefined') {
+      return Promise.reject(new Error('이 브라우저는 XLSX 압축 해제를 지원하지 않습니다. CSV로 올려 주세요.'));
+    }
+    var stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+    return new Response(stream).arrayBuffer().then(function (buf) { return new Uint8Array(buf); });
+  }
+
+  function unzip(buf) {
+    var u8 = new Uint8Array(buf);
+    var dv = new DataView(buf);
+    var eocd = -1;
+    for (var i = u8.length - 22; i >= Math.max(0, u8.length - 66000); i--) {
+      if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+    }
+    if (eocd < 0) return Promise.reject(new Error('XLSX 파일 구조를 읽을 수 없습니다.'));
+    var count = dv.getUint16(eocd + 10, true);
+    var off = dv.getUint32(eocd + 16, true);
+    var files = {};
+    var jobs = [];
+    for (var n = 0; n < count; n++) {
+      if (dv.getUint32(off, true) !== 0x02014b50) break;
+      var method = dv.getUint16(off + 10, true);
+      var csize = dv.getUint32(off + 20, true);
+      var nameLen = dv.getUint16(off + 28, true);
+      var extraLen = dv.getUint16(off + 30, true);
+      var cmtLen = dv.getUint16(off + 32, true);
+      var localOff = dv.getUint32(off + 42, true);
+      var name = new TextDecoder('utf-8').decode(u8.slice(off + 46, off + 46 + nameLen));
+      var lNameLen = dv.getUint16(localOff + 26, true);
+      var lExtraLen = dv.getUint16(localOff + 28, true);
+      var dataStart = localOff + 30 + lNameLen + lExtraLen;
+      var data = u8.slice(dataStart, dataStart + csize);
+      (function (name, method, data) {
+        if (method === 0) { files[name] = Promise.resolve(data); }
+        else if (method === 8) { files[name] = inflateRaw(data); }
+      })(name, method, data);
+      off += 46 + nameLen + extraLen + cmtLen;
+    }
+    Object.keys(files).forEach(function (k) { jobs.push(files[k].then(function (v) { files[k] = v; })); });
+    return Promise.all(jobs).then(function () { return files; });
+  }
+
+  function xmlText(s) {
+    return String(s)
+      .replace(/<[^>]*>/g, '')
+      .replace(/&#x([0-9a-fA-F]+);/g, function (m, h) { return String.fromCodePoint(parseInt(h, 16)); })
+      .replace(/&#(\d+);/g, function (m, d) { return String.fromCodePoint(parseInt(d, 10)); })
+      .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&');
+  }
+
+  function colIndex(ref) {
+    var m = /^([A-Z]+)/.exec(ref || '');
+    if (!m) return 0;
+    var s = m[1], n = 0;
+    for (var i = 0; i < s.length; i++) n = n * 26 + (s.charCodeAt(i) - 64);
+    return n - 1;
+  }
+
+  function xlsxRows(buf) {
+    return unzip(buf).then(function (files) {
+      var dec = new TextDecoder('utf-8');
+      var shared = [];
+      if (files['xl/sharedStrings.xml']) {
+        var sx = dec.decode(files['xl/sharedStrings.xml']);
+        var sis = sx.match(/<si>[\s\S]*?<\/si>/g) || [];
+        shared = sis.map(function (si) {
+          var ts = si.match(/<t[^>]*>[\s\S]*?<\/t>/g) || [];
+          return ts.map(xmlText).join('');
+        });
+      }
+      var sheetKey = Object.keys(files).filter(function (k) { return /^xl\/worksheets\/sheet\d+\.xml$/.test(k); }).sort()[0];
+      if (!sheetKey) throw new Error('XLSX 안에서 시트를 찾지 못했습니다.');
+      var sheet = dec.decode(files[sheetKey]);
+      var rows = [], maxCol = 0;
+      var rowMatches = sheet.match(/<row[^>]*>[\s\S]*?<\/row>/g) || [];
+      rowMatches.forEach(function (rx) {
+        var cells = [];
+        var re = /<c([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g;
+        var m;
+        while ((m = re.exec(rx))) {
+          var attrs = m[1] || '';
+          var inner = m[2] || '';
+          var refM = /r="([A-Z]+\d+)"/.exec(attrs);
+          var idx = refM ? colIndex(refM[1]) : cells.length;
+          var type = (/t="([^"]+)"/.exec(attrs) || [])[1] || '';
+          var val = '';
+          if (type === 's') {
+            var vm = /<v>([\s\S]*?)<\/v>/.exec(inner);
+            val = vm ? (shared[num(xmlText(vm[1]))] || '') : '';
+          } else if (type === 'inlineStr') {
+            var ts = inner.match(/<t[^>]*>[\s\S]*?<\/t>/g) || [];
+            val = ts.map(xmlText).join('');
+          } else {
+            var vm2 = /<v>([\s\S]*?)<\/v>/.exec(inner);
+            val = vm2 ? xmlText(vm2[1]) : '';
+          }
+          cells[idx] = val;
+          if (idx + 1 > maxCol) maxCol = idx + 1;
+        }
+        rows.push(cells);
+      });
+      return rows.map(function (r) {
+        var out = [];
+        for (var i = 0; i < maxCol; i++) out.push(r[i] == null ? '' : r[i]);
+        return out;
+      }).filter(function (r) { return r.some(function (x) { return String(x).trim() !== ''; }); });
+    });
+  }
+
+  /* ---------- 데이터: 업로드 반영 ---------- */
+  var HEAD_ALIASES = {
+    '업체명': 'name', '업체': 'name', '상호': 'name', '상호명': 'name',
+    '업종': 'industry', '지역': 'region', '규모': 'size', '규모인': 'size', '직원수': 'size',
+    '담당': 'team', '담당팀': 'team', '팀': 'team', '상태': 'status',
+    '플레이스등록': 'place', '플레이스': 'place', '플레이스등록여부': 'place',
+    '지역검색순위': 'localRank', '지역순위': 'localRank', '지역검색': 'localRank',
+    '블로그상위건수': 'blogTop', '블로그상위': 'blogTop', '상위노출': 'blogTop',
+    '블로그순위': 'blogRank', '블로그': 'blogRank',
+    '전주대비': 'rankChange', '순위변동': 'rankChange',
+    '방문': 'visit', '방문상담': 'visit',
+    '플레이스활동': 'placeAct', '사진등록': 'photo', '사진': 'photo',
+    '블로그활동': 'blogAct', '리뷰안내': 'review', '리뷰': 'review',
+    '위도': 'lat', '경도': 'lng',
+    '신규': 'isNew', '신규업체': 'isNew'
+  };
+  function normHead(h) { return String(h || '').replace(/[\s()\[\]_]/g, '').replace(/인$/, ''); }
+  function truthy(v) {
+    var t = String(v).trim();
+    if (/^(미완료|미등록|없음|x|n|no|false|0|아니오|-)$/i.test(t)) return false;
+    return /^(완료|등록|o|y|yes|true|1|예|했음|有)$/i.test(t);
+  }
+  function cell(row, i) { return i == null ? '' : String(row[i] == null ? '' : row[i]).trim(); }
+
+  function applyRows(rows) {
+    if (!rows.length) throw new Error('파일에 데이터가 없습니다.');
+    var head = rows[0];
+    var idx = {};
+    head.forEach(function (h, i) {
+      var key = HEAD_ALIASES[normHead(h)];
+      if (key && idx[key] == null) idx[key] = i;
+    });
+    if (idx.name == null) throw new Error('머리글에 "업체명" 열이 없습니다. CSV 다운로드 파일의 머리글을 참고하세요.');
+
+    var added = 0, updated = 0, skipped = 0, errors = [];
+    rows.slice(1).forEach(function (r, ri) {
+      var rowNo = ri + 2; // 머리글(1행) 다음부터
+      var name = cell(r, idx.name);
+      if (!name) { skipped += 1; return; }
+      var c = state.companies.filter(function (x) { return x.name === name; })[0];
+      if (!c) {
+        c = normalizeCompany({
+          name: name, industry: '미지정', region: '', size: 0, team: '미지정',
+          status: '정상', isNew: false, activities: {}
+        }, state.companies.length);
+        c.id = 'u' + Date.now() + '_' + state.companies.length;
+        state.companies.push(c);
+        added += 1;
+      } else updated += 1;
+      // 행·열 번호를 포함한 오류 기록 (조용히 무시하지 않는다)
+      function bad(col, msg) { errors.push(rowNo + '행 ' + col + ' 열: ' + msg); }
+      function numCell(key, label) {
+        var v = cell(r, idx[key]);
+        if (v === '') return null; // 빈 칸은 기존 값 유지
+        var n = Number(v);
+        if (!isFinite(n)) { bad(label, '\'' + v + '\'는 숫자가 아닙니다. 기존 값을 유지합니다.'); return null; }
+        return n;
+      }
+      function knownCell(key, label) {
+        var v = cell(r, idx[key]);
+        if (v === '') return null; // 빈 칸은 기존 값 유지
+        if (/^(미완료|미등록|없음|x|n|no|false|0|아니오|-)$/i.test(v)) return false;
+        if (/^(완료|등록|o|y|yes|true|1|예|했음|有)$/i.test(v)) return true;
+        bad(label, '\'' + v + '\'는 완료/미완료로 적어 주세요. 기존 값을 유지합니다.');
+        return null;
+      }
+
+      if (idx.industry != null && cell(r, idx.industry)) c.industry = cell(r, idx.industry);
+      if (idx.region != null && cell(r, idx.region)) c.region = cell(r, idx.region);
+      var sz = idx.size != null ? numCell('size', '규모(인)') : null;
+      if (sz != null) c.size = sz;
+      if (idx.team != null && cell(r, idx.team)) c.team = cell(r, idx.team);
+      if (idx.status != null && cell(r, idx.status)) {
+        if (/^(정상|주의|미노출)$/.test(cell(r, idx.status))) c.status = cell(r, idx.status);
+        else bad('상태', '\'' + cell(r, idx.status) + '\'는 정상/주의/미노출 중 하나여야 합니다. 기존 값을 유지합니다.');
+      }
+      var pl = idx.place != null ? knownCell('place', '플레이스등록') : null;
+      if (pl != null) c.place = pl;
+      var lr = idx.localRank != null ? numCell('localRank', '지역검색순위') : null;
+      if (lr != null) c.localRank = lr;
+      var br = idx.blogRank != null ? numCell('blogRank', '블로그순위') : null;
+      if (br != null) c.blogRank = br;
+      var bt = idx.blogTop != null ? numCell('blogTop', '블로그상위건수') : null;
+      if (bt != null) c.blogTop = bt;
+      var rc = idx.rankChange != null ? numCell('rankChange', '전주대비') : null;
+      if (rc != null) c.rankChange = rc;
+      var aVisit = idx.visit != null ? knownCell('visit', '방문') : null;
+      if (aVisit != null) c.activities.visit = aVisit;
+      var aPlace = idx.placeAct != null ? knownCell('placeAct', '플레이스활동') : null;
+      if (aPlace != null) c.activities.place = aPlace;
+      var aPhoto = idx.photo != null ? knownCell('photo', '사진등록') : null;
+      if (aPhoto != null) c.activities.photo = aPhoto;
+      var aBlog = idx.blogAct != null ? knownCell('blogAct', '블로그활동') : null;
+      if (aBlog != null) c.activities.blog = aBlog;
+      var aReview = idx.review != null ? knownCell('review', '리뷰안내') : null;
+      if (aReview != null) c.activities.review = aReview;
+      // 신규 표시: 파일의 '신규' 열이 있으면 그 값을 따르고, 없으면 새로 추가된 행도 신규로 표시하지 않는다.
+      if (idx.isNew != null && cell(r, idx.isNew) !== '') {
+        var nv = cell(r, idx.isNew);
+        if (/^(신규|예|o|y|yes|true|1)$/i.test(nv)) c.isNew = true;
+        else if (/^(아니오|없음|x|n|no|false|0|-)$/i.test(nv)) c.isNew = false;
+        else bad('신규', '\'' + nv + '\'는 예/아니오로 적어 주세요. 기존 값을 유지합니다.');
+      }
+      if (idx.lat != null && cell(r, idx.lat) !== '') {
+        var la = Number(cell(r, idx.lat));
+        if (isFinite(la)) c.lat = la; else bad('위도', '\'' + cell(r, idx.lat) + '\'는 숫자가 아닙니다. 기존 값을 유지합니다.');
+      }
+      if (idx.lng != null && cell(r, idx.lng) !== '') {
+        var ln = Number(cell(r, idx.lng));
+        if (isFinite(ln)) c.lng = ln; else bad('경도', '\'' + cell(r, idx.lng) + '\'는 숫자가 아닙니다. 기존 값을 유지합니다.');
+      }
+    });
+    state.source = 'upload';
+    save();
+    renderAll();
+    return { added: added, updated: updated, skipped: skipped, errors: errors, total: state.companies.length };
+  }
+
+  function showUploadResult(res, filename) {
+    var box = $('uploadResult');
+    box.hidden = false;
+    box.innerHTML = '<b>' + esc(filename) + '</b> 반영 완료 — ' +
+      '갱신 <span class="ok">' + res.updated + '개</span> · 추가 <span class="ok">' + res.added + '개</span> · 건너뜀 ' + res.skipped + '개 · 전체 ' + res.total + '개' +
+      (res.errors.length ? '<ul>' + res.errors.slice(0, 50).map(function (e) { return '<li class="bad">' + esc(e) + '</li>'; }).join('') + '</ul>' + (res.errors.length > 50 ? '<p class="muted">외 오류 ' + (res.errors.length - 50) + '건이 더 있습니다.</p>' : '') : '') +
+      '<p class="muted" style="margin:8px 0 0">업체명이 같으면 기존 업체를 갱신하고, 없으면 새로 추가합니다. 삭제는 하지 않습니다.</p>';
+    toast('업체 목록을 반영했습니다.');
+  }
+
+  function handleUpload(file) {
+    if (!file) return;
+    if (/\.xls$/i.test(file.name)) {
+      var boxXls = $('uploadResult');
+      boxXls.hidden = false;
+      boxXls.innerHTML = '<p class="bad" style="margin:0">구버전 .xls 파일은 지원하지 않습니다. 엑셀에서 .xlsx 또는 CSV로 저장한 뒤 올려 주세요.</p>';
+      toast('구버전 .xls 파일은 올릴 수 없습니다.');
+      return;
+    }
+    if (!/\.xlsx$/i.test(file.name) && !/\.csv$/i.test(file.name)) {
+      var boxExt = $('uploadResult');
+      boxExt.hidden = false;
+      boxExt.innerHTML = '<p class="bad" style="margin:0">CSV 또는 XLSX 파일만 올릴 수 있습니다.</p>';
+      toast('CSV 또는 XLSX 파일만 올릴 수 있습니다.');
+      return;
+    }
+    var isXlsx = /\.xlsx$/i.test(file.name);
+    var reader = new FileReader();
+    reader.onload = function () {
+      var promise;
+      if (isXlsx) {
+        promise = xlsxRows(reader.result).then(function (rows) { return rows; });
+      } else {
+        promise = Promise.resolve(parseCsv(decodeBuffer(reader.result)));
+      }
+      promise.then(function (rows) {
+        var res = applyRows(rows);
+        showUploadResult(res, file.name);
+      }).catch(function (err) {
+        var box = $('uploadResult');
+        box.hidden = false;
+        box.innerHTML = '<p class="bad" style="margin:0">업로드 실패 — ' + esc(err.message) + '</p>';
+        toast('업로드에 실패했습니다.');
+      });
+    };
+    if (isXlsx) reader.readAsArrayBuffer(file);
+    else reader.readAsArrayBuffer(file);
+  }
+
+  /* ---------- 데이터: JSON 백업/복원 ---------- */
+  function backupJson() {
+    var payload = {
+      app: 'lgu-2mode-plan1',
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      settings: Object.assign({}, state.settings, { aiKey: '' }), // 백업 파일에는 AI 키를 포함하지 않는다
+      companies: state.companies,
+      favorites: state.favorites,
+      history: state.history,
+      log: state.log
+    };
+    download('lgu-2mode-plan1-백업-' + todayStamp() + '.json', JSON.stringify(payload, null, 2), 'application/json;charset=utf-8');
+    toast('JSON 백업 파일을 내려받았습니다.');
+  }
+
+  var pendingRestore = null;
+  // 백업 파일 구조 검증: companies 배열(빈 배열 허용), 각 업체의 업체명, settings·favorites·history·log 형태 확인
+  function validateBackup(data) {
+    var errs = [];
+    if (!data || typeof data !== 'object') return ['JSON 객체가 아닙니다.'];
+    if (data.app && data.app !== 'lgu-2mode-plan1') errs.push('app 값이 이 앱의 백업이 아닙니다(' + data.app + ').');
+    if (!Array.isArray(data.companies)) errs.push('companies 배열이 없습니다.');
+    else data.companies.forEach(function (c, i) {
+      if (!c || typeof c !== 'object') errs.push((i + 1) + '번째 업체가 객체가 아닙니다.');
+      else if (!c.name || String(c.name).trim() === '') errs.push((i + 1) + '번째 업체에 업체명이 없습니다.');
+    });
+    if (data.settings != null && typeof data.settings !== 'object') errs.push('settings가 객체가 아닙니다.');
+    ['favorites', 'history', 'log'].forEach(function (k) {
+      if (data[k] != null && !Array.isArray(data[k])) errs.push(k + '가 배열이 아닙니다.');
+    });
+    return errs;
+  }
+  function previewRestore(file) {
+    var reader = new FileReader();
+    reader.onload = function () {
+      var box = $('restorePreview');
+      box.hidden = false;
+      var data;
+      try { data = JSON.parse(String(reader.result)); }
+      catch (e) { box.innerHTML = '<p class="bad" style="margin:0">JSON 파일을 읽을 수 없습니다.</p>'; return; }
+      var vErrs = validateBackup(data);
+      if (vErrs.length) {
+        box.innerHTML = '<p class="bad" style="margin:0">이 백업 파일을 복원할 수 없습니다.</p><ul>' +
+          vErrs.map(function (e) { return '<li class="bad">' + esc(e) + '</li>'; }).join('') + '</ul>';
+        return;
+      }
+      pendingRestore = data;
+      box.innerHTML = '<b>' + esc(file.name) + '</b> 확인 — 업체 <b>' + data.companies.length + '개</b> · 즐겨찾기 ' +
+        (data.favorites || []).length + '개 · 이력 ' + (data.history || []).length + '개' +
+        '<div class="muted" style="margin-top:4px">백업 시각: ' + esc(fmtKstShort(data.exportedAt)) + ' · 지금 데이터를 이 백업으로 바꿉니다.</div>' +
+        '<div class="btn-row"><button type="button" class="btn btn-primary" id="applyRestore">이 백업으로 복원</button>' +
+        '<button type="button" class="btn" id="cancelRestore">취소</button></div>';
+      $('applyRestore').addEventListener('click', function () {
+        state.companies = pendingRestore.companies.map(normalizeCompany);
+        state.settings = Object.assign(freshState().settings, pendingRestore.settings || {});
+        sessionAiKey = ''; // 복원된 키는 다음 사용 시 난독화 형태로 마이그레이션된다
+        state.favorites = Array.isArray(pendingRestore.favorites) ? pendingRestore.favorites : [];
+        state.history = Array.isArray(pendingRestore.history) ? pendingRestore.history : [];
+        state.log = Array.isArray(pendingRestore.log) ? pendingRestore.log : [];
+        state.source = 'restore';
+        state.map = { companyId: null, radius: 500 };
+        save();
+        renderAll();
+        applySettingsToInputs();
+        box.innerHTML = '<p class="ok" style="margin:0">복원했습니다. 업체 ' + state.companies.length + '개를 불러왔습니다.</p>';
+        pendingRestore = null;
+        toast('백업에서 복원했습니다.');
+      });
+      $('cancelRestore').addEventListener('click', function () {
+        pendingRestore = null; box.hidden = true;
+      });
+    };
+    reader.readAsText(file);
+  }
+
+  function confirmReset() {
+    var box = $('restorePreview');
+    box.hidden = false;
+    box.innerHTML = '<b>업체 · 활동 데이터를 샘플 18곳으로 되돌릴까요?</b>' +
+      '<div class="muted" style="margin-top:4px">현재 업체 목록·현장활동 체크·최근 기록이 사라집니다. 즐겨찾기·생성 이력·매장 정보는 유지됩니다. 필요하면 먼저 JSON 백업을 받아 두세요.</div>' +
+      '<div class="btn-row"><button type="button" class="btn danger" id="applyReset">초기화 실행</button>' +
+      '<button type="button" class="btn" id="cancelReset">취소</button></div>';
+    $('applyReset').addEventListener('click', function () {
+      state.companies = clone(SAMPLE.companies).map(normalizeCompany);
+      state.log = [];
+      state.source = 'sample';
+      state.map = { companyId: null, radius: 500 };
+      save(); renderAll();
+      box.hidden = true;
+      toast('샘플 데이터로 초기화했습니다.');
+    });
+    $('cancelReset').addEventListener('click', function () { box.hidden = true; });
+  }
+
+  /* ---------- 모드 2 렌더 묶음 ---------- */
+  function renderMode2() {
+    renderDataChip();
+    renderKpis();
+    renderFilters();
+    renderList();
+    if (state.view.sub === 'map') renderMap();
+    if (state.view.sub === 'team') { renderTeams(); renderActivitySelect(); }
+  }
+  function renderAll() {
+    renderDataChip();
+    renderKpis();
+    renderFilters();
+    renderList();
+    renderTeams();
+    renderActivitySelect();
+    if (state.view.sub === 'map') renderMap();
+    renderHistory();
+    renderFavorites();
+  }
+
+  function applySettingsToInputs() {
+    var s = state.settings;
+    $('stName').value = s.storeName || '';
+    $('stManager').value = s.manager || '';
+    $('stPhone').value = s.phone || '';
+    $('stOptout').value = s.optout || '';
+    $('aiKey').value = getAiKey();
+    $('aiModel').value = s.aiModel || 'gemini-3.5-flash-lite';
+    $('goalInput').value = s.goal || 85;
+  }
+
+  /* =========================================================================
+     초기화 · 이벤트
+     ========================================================================= */
+  function init() {
+    tickClock();
+    setInterval(tickClock, 30000);
+
+    // 모드 전환
+    $$('.mode-tab').forEach(function (b) {
+      b.addEventListener('click', function () { setMode(num(b.getAttribute('data-mode'))); });
+    });
+    $$('.mobile-tabbar button').forEach(function (b) {
+      b.addEventListener('click', function () { setMode(num(b.getAttribute('data-mode'))); });
+    });
+    $$('.sub-tab').forEach(function (b) {
+      b.addEventListener('click', function () { setSub(b.getAttribute('data-sub')); });
+    });
+
+    initMode1();
+    applySettingsToInputs();
+
+    // 목록 필터
+    ['companySearch', 'statusFilter', 'teamFilter'].forEach(function (id) {
+      $(id).addEventListener('input', renderList);
+      $(id).addEventListener('change', renderList);
+    });
+
+    // 목표
+    $('goalInput').addEventListener('change', function () {
+      var v = Math.max(10, Math.min(100, Math.round(num($('goalInput').value, 85))));
+      state.settings.goal = v;
+      $('goalInput').value = v;
+      save(); renderKpis(); renderTeams();
+    });
+
+    // 지도
+    $('mapCompany').addEventListener('change', function () {
+      state.map.companyId = $('mapCompany').value;
+      state.map.sel = null;
+      save(); renderMap();
+    });
+    $('radiusRow').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-radius]');
+      if (!b) return;
+      state.map.radius = num(b.getAttribute('data-radius'), 500);
+      state.map.sel = null;
+      save(); renderMap();
+    });
+    $('mapContainer').addEventListener('click', function (e) {
+      var pin = e.target.closest('[data-comp]');
+      if (pin) { selectCompetitor(num(pin.getAttribute('data-comp'))); return; }
+    });
+    $('mapContainer').addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      var pin = e.target.closest('[data-comp]');
+      if (pin) { e.preventDefault(); selectCompetitor(num(pin.getAttribute('data-comp'))); }
+    });
+    $('competitorList').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-comp-card]');
+      if (b) selectCompetitor(num(b.getAttribute('data-comp-card')));
+    });
+
+    // 현장활동
+    $('activityCompany').addEventListener('change', renderChecks);
+    $('activityChecks').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-act]');
+      if (b) toggleActivity(b.getAttribute('data-act'));
+    });
+
+    // 데이터
+    $('csvDownloadBtn').addEventListener('click', function () {
+      download('법인타겟_업체목록_' + todayStamp() + '.csv', '\uFEFF' + buildCsv(), 'text/csv;charset=utf-8');
+      toast('CSV 파일을 내려받았습니다.');
+    });
+    $('csvCopyBtn').addEventListener('click', function () {
+      copyText(buildCsv()).then(function () { toast('CSV를 복사했습니다. 엑셀에 붙여넣으세요.'); }).catch(function (err) { toast(err.message); });
+    });
+    $('uploadFile').addEventListener('change', function () {
+      handleUpload(this.files && this.files[0]);
+      this.value = '';
+    });
+    $('backupBtn').addEventListener('click', backupJson);
+    $('restoreFile').addEventListener('change', function () {
+      if (this.files && this.files[0]) previewRestore(this.files[0]);
+      this.value = '';
+    });
+    $('resetBtn').addEventListener('click', confirmReset);
+
+    var resizeTimer = null;
+    window.addEventListener('resize', function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function () {
+        if (state.view.mode === 2 && state.view.sub === 'map') renderMap();
+      }, 200);
+    });
+
+    // 초기 모드·탭 복원
+    if (state.view.mode === 2) setMode(2, { silent: true, keepScroll: true });
+    setSub(state.view.sub || 'list');
+    renderAll();
+    renderMode2();
+    renderMap();
+    if (!storageOK) toast('브라우저 저장소를 쓸 수 없어 이번 실행에만 유지됩니다.');
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
