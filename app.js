@@ -1595,6 +1595,479 @@ var SAMPLE = {
   }
  ]
 };
+
+/* LG유플러스 지점 샘플 — 업체별 주변 지점(직영점·대리점). 실제 운영 시 교체 대상 샘플이다. */
+var UPLUS_SAMPLE = {
+ "c01": [
+  {
+   "name": "LG유플러스 수완점",
+   "type": "직영점",
+   "lat": 35.178982,
+   "lng": 126.829139,
+   "hours": "10:00-20:00",
+   "note": "결합·인터넷 상담"
+  },
+  {
+   "name": "LG유플러스 수완중앙대리점",
+   "type": "대리점",
+   "lat": 35.172082,
+   "lng": 126.836439,
+   "hours": "09:30-19:30",
+   "note": "U+ 가입·기변"
+  },
+  {
+   "name": "LG유플러스 하남점",
+   "type": "직영점",
+   "lat": 35.188282,
+   "lng": 126.841239,
+   "hours": "10:00-19:30",
+   "note": "기업 인터넷 상담"
+  }
+ ],
+ "c05": [
+  {
+   "name": "LG유플러스 수완점",
+   "type": "직영점",
+   "lat": 35.178982,
+   "lng": 126.829139,
+   "hours": "10:00-20:00",
+   "note": "결합·인터넷 상담"
+  },
+  {
+   "name": "LG유플러스 수완중앙대리점",
+   "type": "대리점",
+   "lat": 35.172082,
+   "lng": 126.836439,
+   "hours": "09:30-19:30",
+   "note": "U+ 가입·기변"
+  },
+  {
+   "name": "LG유플러스 하남점",
+   "type": "직영점",
+   "lat": 35.188282,
+   "lng": 126.841239,
+   "hours": "10:00-19:30",
+   "note": "기업 인터넷 상담"
+  }
+ ],
+ "c09": [
+  {
+   "name": "LG유플러스 수완점",
+   "type": "직영점",
+   "lat": 35.178982,
+   "lng": 126.829139,
+   "hours": "10:00-20:00",
+   "note": "결합·인터넷 상담"
+  },
+  {
+   "name": "LG유플러스 수완중앙대리점",
+   "type": "대리점",
+   "lat": 35.172082,
+   "lng": 126.836439,
+   "hours": "09:30-19:30",
+   "note": "U+ 가입·기변"
+  },
+  {
+   "name": "LG유플러스 하남점",
+   "type": "직영점",
+   "lat": 35.188282,
+   "lng": 126.841239,
+   "hours": "10:00-19:30",
+   "note": "기업 인터넷 상담"
+  }
+ ],
+ "c14": [
+  {
+   "name": "LG유플러스 수완점",
+   "type": "직영점",
+   "lat": 35.178982,
+   "lng": 126.829139,
+   "hours": "10:00-20:00",
+   "note": "결합·인터넷 상담"
+  },
+  {
+   "name": "LG유플러스 수완중앙대리점",
+   "type": "대리점",
+   "lat": 35.172082,
+   "lng": 126.836439,
+   "hours": "09:30-19:30",
+   "note": "U+ 가입·기변"
+  },
+  {
+   "name": "LG유플러스 하남점",
+   "type": "직영점",
+   "lat": 35.188282,
+   "lng": 126.841239,
+   "hours": "10:00-19:30",
+   "note": "기업 인터넷 상담"
+  }
+ ],
+ "c18": [
+  {
+   "name": "LG유플러스 수완점",
+   "type": "직영점",
+   "lat": 35.178982,
+   "lng": 126.829139,
+   "hours": "10:00-20:00",
+   "note": "결합·인터넷 상담"
+  },
+  {
+   "name": "LG유플러스 수완중앙대리점",
+   "type": "대리점",
+   "lat": 35.172082,
+   "lng": 126.836439,
+   "hours": "09:30-19:30",
+   "note": "U+ 가입·기변"
+  },
+  {
+   "name": "LG유플러스 하남점",
+   "type": "직영점",
+   "lat": 35.188282,
+   "lng": 126.841239,
+   "hours": "10:00-19:30",
+   "note": "기업 인터넷 상담"
+  }
+ ],
+ "c02": [
+  {
+   "name": "LG유플러스 첨단점",
+   "type": "직영점",
+   "lat": 35.222567,
+   "lng": 126.847067,
+   "hours": "10:00-20:00",
+   "note": "결합·인터넷 상담"
+  },
+  {
+   "name": "LG유플러스 첨단과학대리점",
+   "type": "대리점",
+   "lat": 35.215667,
+   "lng": 126.854366,
+   "hours": "09:30-19:30",
+   "note": "U+ 가입·기변"
+  },
+  {
+   "name": "LG유플러스 용두점",
+   "type": "직영점",
+   "lat": 35.231867,
+   "lng": 126.859167,
+   "hours": "10:00-19:30",
+   "note": "소상공인 상담"
+  }
+ ],
+ "c10": [
+  {
+   "name": "LG유플러스 첨단점",
+   "type": "직영점",
+   "lat": 35.222567,
+   "lng": 126.847067,
+   "hours": "10:00-20:00",
+   "note": "결합·인터넷 상담"
+  },
+  {
+   "name": "LG유플러스 첨단과학대리점",
+   "type": "대리점",
+   "lat": 35.215667,
+   "lng": 126.854366,
+   "hours": "09:30-19:30",
+   "note": "U+ 가입·기변"
+  },
+  {
+   "name": "LG유플러스 용두점",
+   "type": "직영점",
+   "lat": 35.231867,
+   "lng": 126.859167,
+   "hours": "10:00-19:30",
+   "note": "소상공인 상담"
+  }
+ ],
+ "c03": [
+  {
+   "name": "LG유플러스 전주한옥점",
+   "type": "직영점",
+   "lat": 35.814559,
+   "lng": 127.110106,
+   "hours": "10:00-20:00",
+   "note": "결합·인터넷 상담"
+  },
+  {
+   "name": "LG유플러스 완산대리점",
+   "type": "대리점",
+   "lat": 35.807659,
+   "lng": 127.117405,
+   "hours": "09:30-19:30",
+   "note": "U+ 가입·기변"
+  },
+  {
+   "name": "LG유플러스 서신점",
+   "type": "직영점",
+   "lat": 35.823859,
+   "lng": 127.122205,
+   "hours": "10:00-19:30",
+   "note": "기업 인터넷 상담"
+  }
+ ],
+ "c11": [
+  {
+   "name": "LG유플러스 전주한옥점",
+   "type": "직영점",
+   "lat": 35.814559,
+   "lng": 127.110106,
+   "hours": "10:00-20:00",
+   "note": "결합·인터넷 상담"
+  },
+  {
+   "name": "LG유플러스 완산대리점",
+   "type": "대리점",
+   "lat": 35.807659,
+   "lng": 127.117405,
+   "hours": "09:30-19:30",
+   "note": "U+ 가입·기변"
+  },
+  {
+   "name": "LG유플러스 서신점",
+   "type": "직영점",
+   "lat": 35.823859,
+   "lng": 127.122205,
+   "hours": "10:00-19:30",
+   "note": "기업 인터넷 상담"
+  }
+ ],
+ "c07": [
+  {
+   "name": "LG유플러스 덕진점",
+   "type": "직영점",
+   "lat": 35.844206,
+   "lng": 127.127448,
+   "hours": "10:00-20:00",
+   "note": "결합·인터넷 상담"
+  },
+  {
+   "name": "LG유플러스 전주중앙대리점",
+   "type": "대리점",
+   "lat": 35.837306,
+   "lng": 127.134748,
+   "hours": "09:30-19:30",
+   "note": "U+ 가입·기변"
+  },
+  {
+   "name": "LG유플러스 송천점",
+   "type": "직영점",
+   "lat": 35.853506,
+   "lng": 127.139548,
+   "hours": "10:00-19:30",
+   "note": "소상공인 상담"
+  }
+ ],
+ "c15": [
+  {
+   "name": "LG유플러스 덕진점",
+   "type": "직영점",
+   "lat": 35.844206,
+   "lng": 127.127448,
+   "hours": "10:00-20:00",
+   "note": "결합·인터넷 상담"
+  },
+  {
+   "name": "LG유플러스 전주중앙대리점",
+   "type": "대리점",
+   "lat": 35.837306,
+   "lng": 127.134748,
+   "hours": "09:30-19:30",
+   "note": "U+ 가입·기변"
+  },
+  {
+   "name": "LG유플러스 송천점",
+   "type": "직영점",
+   "lat": 35.853506,
+   "lng": 127.139548,
+   "hours": "10:00-19:30",
+   "note": "소상공인 상담"
+  }
+ ],
+ "c04": [
+  {
+   "name": "LG유플러스 안산중앙점",
+   "type": "직영점",
+   "lat": 37.320318,
+   "lng": 126.829743,
+   "hours": "10:00-20:00",
+   "note": "결합·인터넷 상담"
+  },
+  {
+   "name": "LG유플러스 단원대리점",
+   "type": "대리점",
+   "lat": 37.313418,
+   "lng": 126.837042,
+   "hours": "09:30-19:30",
+   "note": "U+ 가입·기변"
+  },
+  {
+   "name": "LG유플러스 고잔점",
+   "type": "직영점",
+   "lat": 37.329618,
+   "lng": 126.841842,
+   "hours": "10:00-19:30",
+   "note": "기업 인터넷 상담"
+  }
+ ],
+ "c12": [
+  {
+   "name": "LG유플러스 안산중앙점",
+   "type": "직영점",
+   "lat": 37.320318,
+   "lng": 126.829743,
+   "hours": "10:00-20:00",
+   "note": "결합·인터넷 상담"
+  },
+  {
+   "name": "LG유플러스 단원대리점",
+   "type": "대리점",
+   "lat": 37.313418,
+   "lng": 126.837042,
+   "hours": "09:30-19:30",
+   "note": "U+ 가입·기변"
+  },
+  {
+   "name": "LG유플러스 고잔점",
+   "type": "직영점",
+   "lat": 37.329618,
+   "lng": 126.841842,
+   "hours": "10:00-19:30",
+   "note": "기업 인터넷 상담"
+  }
+ ],
+ "c08": [
+  {
+   "name": "LG유플러스 상록점",
+   "type": "직영점",
+   "lat": 37.300753,
+   "lng": 126.86969,
+   "hours": "10:00-20:00",
+   "note": "결합·인터넷 상담"
+  },
+  {
+   "name": "LG유플러스 일동대리점",
+   "type": "대리점",
+   "lat": 37.293853,
+   "lng": 126.87699,
+   "hours": "09:30-19:30",
+   "note": "U+ 가입·기변"
+  },
+  {
+   "name": "LG유플러스 사동점",
+   "type": "직영점",
+   "lat": 37.310053,
+   "lng": 126.88179,
+   "hours": "10:00-19:30",
+   "note": "소상공인 상담"
+  }
+ ],
+ "c16": [
+  {
+   "name": "LG유플러스 상록점",
+   "type": "직영점",
+   "lat": 37.300753,
+   "lng": 126.86969,
+   "hours": "10:00-20:00",
+   "note": "결합·인터넷 상담"
+  },
+  {
+   "name": "LG유플러스 일동대리점",
+   "type": "대리점",
+   "lat": 37.293853,
+   "lng": 126.87699,
+   "hours": "09:30-19:30",
+   "note": "U+ 가입·기변"
+  },
+  {
+   "name": "LG유플러스 사동점",
+   "type": "직영점",
+   "lat": 37.310053,
+   "lng": 126.88179,
+   "hours": "10:00-19:30",
+   "note": "소상공인 상담"
+  }
+ ],
+ "c06": [
+  {
+   "name": "LG유플러스 상무점",
+   "type": "직영점",
+   "lat": 35.15442,
+   "lng": 126.889246,
+   "hours": "10:00-20:00",
+   "note": "결합·인터넷 상담"
+  },
+  {
+   "name": "LG유플러스 서구대리점",
+   "type": "대리점",
+   "lat": 35.14752,
+   "lng": 126.896546,
+   "hours": "09:30-19:30",
+   "note": "U+ 가입·기변"
+  },
+  {
+   "name": "LG유플러스 치평점",
+   "type": "직영점",
+   "lat": 35.16372,
+   "lng": 126.901346,
+   "hours": "10:00-19:30",
+   "note": "기업 인터넷 상담"
+  }
+ ],
+ "c17": [
+  {
+   "name": "LG유플러스 상무점",
+   "type": "직영점",
+   "lat": 35.15442,
+   "lng": 126.889246,
+   "hours": "10:00-20:00",
+   "note": "결합·인터넷 상담"
+  },
+  {
+   "name": "LG유플러스 서구대리점",
+   "type": "대리점",
+   "lat": 35.14752,
+   "lng": 126.896546,
+   "hours": "09:30-19:30",
+   "note": "U+ 가입·기변"
+  },
+  {
+   "name": "LG유플러스 치평점",
+   "type": "직영점",
+   "lat": 35.16372,
+   "lng": 126.901346,
+   "hours": "10:00-19:30",
+   "note": "기업 인터넷 상담"
+  }
+ ],
+ "c13": [
+  {
+   "name": "LG유플러스 충장로점",
+   "type": "직영점",
+   "lat": 35.149272,
+   "lng": 126.924148,
+   "hours": "10:00-20:00",
+   "note": "결합·인터넷 상담"
+  },
+  {
+   "name": "LG유플러스 동구대리점",
+   "type": "대리점",
+   "lat": 35.142372,
+   "lng": 126.931448,
+   "hours": "09:30-19:30",
+   "note": "U+ 가입·기변"
+  },
+  {
+   "name": "LG유플러스 지산점",
+   "type": "직영점",
+   "lat": 35.158572,
+   "lng": 126.936248,
+   "hours": "10:00-19:30",
+   "note": "소상공인 상담"
+  }
+ ]
+};
+
 /* =========================================================================
    LG유플러스 2모드 웹앱 — 정적 버전 (1안)
    서버·DB 없이 브라우저에서 바로 동작합니다. 모든 저장은 localStorage.
@@ -1688,15 +2161,24 @@ var SAMPLE = {
         optout: '수신거부: 매장 문의',
         goal: 85,
         aiKey: '',
-        aiModel: 'gemini-3.5-flash-lite'
+        aiModel: 'gemini-3.5-flash-lite',
+        showComp: false
       },
-      companies: clone(SAMPLE.companies),
+      companies: seedCompanies(),
       favorites: [],
       history: [],
       log: [],
       map: { companyId: null, radius: 500 },
       view: { mode: 1, sub: 'list', hist: 'history' }
     };
+  }
+
+  // 샘플 업체에 주변 LG유플러스 지점을 붙여 준다. 업로드·복원된 업체 목록에는 지점 정보가 없다.
+  function seedCompanies() {
+    return clone(SAMPLE.companies).map(function (c) {
+      c.uplus = clone(UPLUS_SAMPLE[c.id] || []);
+      return c;
+    });
   }
 
   function normalizeCompany(c, i) {
@@ -1718,6 +2200,17 @@ var SAMPLE = {
       lat: c.lat == null || c.lat === '' ? null : Number(c.lat),
       lng: c.lng == null || c.lng === '' ? null : Number(c.lng),
       activities: {},
+      // LG유플러스 지점: 저장값이 있으면 쓰고, 없으면(이전 저장·샘플) 샘플 지점으로 채운다.
+      uplus: (Array.isArray(c.uplus) ? c.uplus : (UPLUS_SAMPLE[c.id] || [])).map(function (x) {
+        return {
+          name: String((x && x.name) || 'LG유플러스 지점'),
+          type: String((x && x.type) || '지점'),
+          lat: (x && x.lat != null && x.lat !== '' && isFinite(Number(x.lat))) ? Number(x.lat) : null,
+          lng: (x && x.lng != null && x.lng !== '' && isFinite(Number(x.lng))) ? Number(x.lng) : null,
+          hours: String((x && x.hours) || ''),
+          note: String((x && x.note) || '')
+        };
+      }),
       // 경쟁매장 좌표는 숫자일 때만 유효값으로 남긴다(없거나 숫자가 아니면 null → 지도에서 건너뜀)
       competitors: Array.isArray(c.competitors) ? c.competitors.map(function (x) {
         return {
@@ -2528,23 +3021,40 @@ var SAMPLE = {
     svgEl.style.transform = 'scale(' + mapZoom.toFixed(2) + ')';
     svgEl.style.transformOrigin = 'center center';
   }
-  function drawMap(company, radius, selectedIdx) {
+
+  /* 지도 표시 규칙
+     - 기본: 우리 매장(기준점) + 주변 LG유플러스 지점(직영점·대리점)
+     - 경쟁사(KT·SKT)는 [경쟁사 비교] 토글을 켤 때만 그린다(기본 OFF). */
+  function showCompetitors() { return !!state.settings.showComp; }
+  function branchList(company) {
+    return (company.uplus || []).filter(function (b) { return b.lat != null && b.lng != null; });
+  }
+  function currentSel() {
+    var s = state.map.sel;
+    if (s == null) return null;
+    if (typeof s === 'number') return { kind: 'comp', idx: s }; // 이전 버전 저장값
+    return (s.kind === 'uplus' || s.kind === 'comp') ? s : null;
+  }
+  function radiusLabel(radius) { return radius < 1000 ? radius + 'm' : (radius / 1000) + 'km'; }
+
+  function drawMap(company, radius, sel) {
     var box = $('mapContainer');
     if (!company) { box.innerHTML = '<p class="muted" style="padding:16px">업체가 없습니다.</p>'; return; }
     if (company.lat == null || company.lng == null) {
       box.innerHTML = '<div style="padding:18px"><p class="muted" style="margin:0">이 업체는 좌표가 없어 지도를 표시할 수 없습니다. 엑셀 업로드 시 <b>위도·경도</b> 열을 채우면 지도가 표시됩니다.</p></div>';
       return;
     }
-    var comps = company.competitors || [];
-    // 좌표가 없는 경쟁매장은 지도에 그릴 수 없어 건너뛴다(원본 인덱스는 유지해 핀·카드 선택이 어긋나지 않게 한다).
+    var branches = branchList(company);
+    var comps = showCompetitors() ? (company.competitors || []) : [];
+    // 좌표가 없는 매장은 지도에 그릴 수 없어 건너뛴다(원본 인덱스는 유지해 핀·카드 선택이 어긋나지 않게 한다).
     var validComps = comps.map(function (c, i) { return { c: c, i: i }; })
       .filter(function (x) { return x.c.lat != null && x.c.lng != null; });
     // viewBox를 컨테이너 픽셀 크기에 맞춰 글자·핀이 화면에서 실제 크기로 보이게 한다.
     var W = Math.max(320, Math.round(box.clientWidth || 900));
     var H = Math.max(260, Math.round(box.clientHeight || 400));
     var PAD = W < 560 ? 38 : 58;
-    var lats = [company.lat].concat(validComps.map(function (x) { return x.c.lat; }));
-    var lngs = [company.lng].concat(validComps.map(function (x) { return x.c.lng; }));
+    var lats = [company.lat].concat(branches.map(function (b) { return b.lat; }), validComps.map(function (x) { return x.c.lat; }));
+    var lngs = [company.lng].concat(branches.map(function (b) { return b.lng; }), validComps.map(function (x) { return x.c.lng; }));
     var minLat = Math.min.apply(null, lats), maxLat = Math.max.apply(null, lats);
     var minLng = Math.min.apply(null, lngs), maxLng = Math.max.apply(null, lngs);
     var span = W < 560 ? 0.011 : 0.014;
@@ -2561,51 +3071,70 @@ var SAMPLE = {
     var radiusPx = (radius / 111320) / (maxLat - minLat) * (H - 2 * PAD);
 
     // 배경: 물길 · 공원 · 블록 · 도로 (좌표와 무관한 장식)
-    var bg = '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#eef3f7"/>';
-    bg += '<path d="M0 ' + (H * 0.82) + ' C' + (W * 0.2) + ' ' + (H * 0.76) + ' ' + (W * 0.34) + ' ' + (H * 0.9) + ' ' + (W * 0.52) + ' ' + (H * 0.84) +
-      ' S' + (W * 0.84) + ' ' + (H * 0.72) + ' ' + W + ' ' + (H * 0.78) + ' L' + W + ' ' + H + ' L0 ' + H + ' Z" fill="#dceaf3"/>';
-    bg += '<rect x="' + (W * 0.09) + '" y="' + (H * 0.13) + '" width="' + (W * 0.21) + '" height="' + (H * 0.23) + '" rx="12" fill="#e2efe3"/>';
-    bg += '<rect x="' + (W * 0.68) + '" y="' + (H * 0.11) + '" width="' + (W * 0.23) + '" height="' + (H * 0.28) + '" rx="12" fill="#e6f0e8"/>';
-    bg += '<rect x="' + (W * 0.71) + '" y="' + (H * 0.57) + '" width="' + (W * 0.19) + '" height="' + (H * 0.21) + '" rx="10" fill="#e8ecf3"/>';
-    bg += '<rect x="' + (W * 0.13) + '" y="' + (H * 0.57) + '" width="' + (W * 0.17) + '" height="' + (H * 0.23) + '" rx="10" fill="#e8ecf3"/>';
-    for (var gy = 0; gy <= H; gy += 40) bg += '<line x1="0" y1="' + gy + '" x2="' + W + '" y2="' + gy + '" stroke="#e3ebf1" stroke-width="1"/>';
-    for (var gx = 0; gx <= W; gx += 40) bg += '<line x1="' + gx + '" y1="0" x2="' + gx + '" y2="' + H + '" stroke="#e3ebf1" stroke-width="1"/>';
+    var bg = '<rect x="0" y="0" width="' + W + '" height="' + H + '" class="m-bg"/>';
+    bg += '<path class="m-water" d="M0 ' + (H * 0.82) + ' C' + (W * 0.2) + ' ' + (H * 0.76) + ' ' + (W * 0.34) + ' ' + (H * 0.9) + ' ' + (W * 0.52) + ' ' + (H * 0.84) +
+      ' S' + (W * 0.84) + ' ' + (H * 0.72) + ' ' + W + ' ' + (H * 0.78) + ' L' + W + ' ' + H + ' L0 ' + H + ' Z"/>';
+    bg += '<rect class="m-park" x="' + (W * 0.09) + '" y="' + (H * 0.13) + '" width="' + (W * 0.21) + '" height="' + (H * 0.23) + '" rx="12"/>';
+    bg += '<rect class="m-park-2" x="' + (W * 0.68) + '" y="' + (H * 0.11) + '" width="' + (W * 0.23) + '" height="' + (H * 0.28) + '" rx="12"/>';
+    bg += '<rect class="m-block" x="' + (W * 0.71) + '" y="' + (H * 0.57) + '" width="' + (W * 0.19) + '" height="' + (H * 0.21) + '" rx="10"/>';
+    bg += '<rect class="m-block" x="' + (W * 0.13) + '" y="' + (H * 0.57) + '" width="' + (W * 0.17) + '" height="' + (H * 0.23) + '" rx="10"/>';
+    for (var gy = 0; gy <= H; gy += 40) bg += '<line class="m-grid" x1="0" y1="' + gy + '" x2="' + W + '" y2="' + gy + '" stroke-width="1"/>';
+    for (var gx = 0; gx <= W; gx += 40) bg += '<line class="m-grid" x1="' + gx + '" y1="0" x2="' + gx + '" y2="' + H + '" stroke-width="1"/>';
     var roads = [
       [0, H * 0.40, W, H * 0.40, 16], [0, H * 0.75, W, H * 0.75, 11],
       [W * 0.27, 0, W * 0.27, H, 13], [W * 0.66, 0, W * 0.66, H, 10],
       [0, H, W * 0.86, 0, 9]
     ];
     roads.forEach(function (r) {
-      bg += '<line x1="' + r[0].toFixed(1) + '" y1="' + r[1].toFixed(1) + '" x2="' + r[2].toFixed(1) + '" y2="' + r[3].toFixed(1) + '" stroke="#ffffff" stroke-width="' + r[4] + '" stroke-linecap="round"/>';
-      bg += '<line x1="' + r[0].toFixed(1) + '" y1="' + r[1].toFixed(1) + '" x2="' + r[2].toFixed(1) + '" y2="' + r[3].toFixed(1) + '" stroke="#f4c65a" stroke-width="1.3" stroke-dasharray="8 7"/>';
+      bg += '<line class="m-road" x1="' + r[0].toFixed(1) + '" y1="' + r[1].toFixed(1) + '" x2="' + r[2].toFixed(1) + '" y2="' + r[3].toFixed(1) + '" stroke-width="' + r[4] + '" stroke-linecap="round"/>';
+      bg += '<line class="m-road-dash" x1="' + r[0].toFixed(1) + '" y1="' + r[1].toFixed(1) + '" x2="' + r[2].toFixed(1) + '" y2="' + r[3].toFixed(1) + '" stroke-width="1.3" stroke-dasharray="8 7"/>';
     });
 
-    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(company.name) + ' 기준 경쟁매장 지도">';
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(company.name) + ' 기준 주변 LG유플러스 지점' + (showCompetitors() ? '과 경쟁매장' : '') + ' 지도">';
     svg += bg;
-    svg += '<circle cx="' + own.x.toFixed(1) + '" cy="' + own.y.toFixed(1) + '" r="' + radiusPx.toFixed(1) + '" fill="rgba(255,45,120,.09)" stroke="#ff2d78" stroke-width="1.6" stroke-dasharray="7 5"/>';
+    svg += '<circle class="m-radius" cx="' + own.x.toFixed(1) + '" cy="' + own.y.toFixed(1) + '" r="' + radiusPx.toFixed(1) + '" fill="rgba(255,45,120,.09)" stroke-width="1.6" stroke-dasharray="7 5"/>';
 
-    comps.forEach(function (c, i) {
-      if (c.lat == null || c.lng == null) return; // 좌표 없는 경쟁매장은 핀을 그리지 않는다
+    // LG유플러스 지점 (기본 표시) — 매장 배지 형태
+    branches.forEach(function (b, i) {
+      var p = toXY(b);
+      var d = haversine(company, b);
+      var outside = d > radius;
+      var on = sel && sel.kind === 'uplus' && sel.idx === i;
+      svg += '<g class="map-pin" data-uplus="' + i + '" role="button" tabindex="0" aria-label="LG유플러스 ' + esc(b.name) + ' ' + esc(b.type || '') + ' ' + fmtDist(d) + '" style="cursor:pointer;opacity:' + (outside ? '.5' : '1') + '">';
+      if (on) svg += '<circle cx="' + p.x.toFixed(1) + '" cy="' + (p.y - 15).toFixed(1) + '" r="21" fill="rgba(230,0,126,.18)"/>';
+      svg += '<path d="M' + (p.x - 5).toFixed(1) + ' ' + (p.y - 3).toFixed(1) + ' L' + (p.x + 5).toFixed(1) + ' ' + (p.y - 3).toFixed(1) + ' L' + p.x.toFixed(1) + ' ' + (p.y + 4).toFixed(1) + ' Z" fill="#e6007e"/>';
+      svg += '<rect class="m-pin" x="' + (p.x - 14).toFixed(1) + '" y="' + (p.y - 31).toFixed(1) + '" width="28" height="28" rx="9" fill="#e6007e" stroke-width="2.2"/>';
+      svg += '<text x="' + p.x.toFixed(1) + '" y="' + (p.y - 11).toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">U+</text>';
+      if (W >= 560 ? (!outside || on) : on) {
+        var ly = (i % 2 === 0) ? p.y + 19 : p.y + 32;
+        svg += '<text class="m-label" x="' + p.x.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="middle" font-size="11.5" font-weight="700" paint-order="stroke" stroke-width="3.6">' + esc(b.name) + '</text>';
+      }
+      svg += '</g>';
+    });
+
+    // 경쟁사 (토글 ON일 때만)
+    validComps.forEach(function (x) {
+      var c = x.c, i = x.i;
       var p = toXY(c);
       var d = haversine(company, c);
       var outside = d > radius;
-      var on = i === selectedIdx;
+      var on = sel && sel.kind === 'comp' && sel.idx === i;
       svg += '<g class="map-pin" data-comp="' + i + '" role="button" tabindex="0" aria-label="' + esc(c.name) + ' ' + fmtDist(d) + '" style="cursor:pointer;opacity:' + (outside ? '.55' : '1') + '">';
-      if (on) svg += '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="19" fill="rgba(255,45,120,.22)"/>';
-      svg += '<path d="M' + p.x.toFixed(1) + ' ' + (p.y + 12).toFixed(1) + ' c-9 0 -15 -6 -15 -15 a15 15 0 0 1 30 0 c0 9 -6 15 -15 15 z" fill="#4a5578" stroke="#fff" stroke-width="2.2"/>';
+      if (on) svg += '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="19" fill="rgba(59,130,246,.20)"/>';
+      svg += '<path d="M' + p.x.toFixed(1) + ' ' + (p.y + 12).toFixed(1) + ' c-9 0 -15 -6 -15 -15 a15 15 0 0 1 30 0 c0 9 -6 15 -15 15 z" class="m-pin" fill="#3b82f6" stroke-width="2.2"/>';
       svg += '<text x="' + p.x.toFixed(1) + '" y="' + (p.y - 3).toFixed(1) + '" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">' + (i + 1) + '</text>';
-      if (!outside || on) {
+      if (W >= 560 ? (!outside || on) : on) {
         var ly = (i % 2 === 0) ? p.y + 29 : p.y - 22;
-        svg += '<text x="' + p.x.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="middle" font-size="11.5" font-weight="700" fill="#20243a" paint-order="stroke" stroke="#fff" stroke-width="3.6">' + esc(c.name) + '</text>';
+        svg += '<text class="m-label" x="' + p.x.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="middle" font-size="11.5" font-weight="700" paint-order="stroke" stroke-width="3.6">' + esc(c.name) + '</text>';
       }
       svg += '</g>';
     });
 
     svg += '<g class="map-pin" data-own="1" role="img" aria-label="우리 매장 ' + esc(company.name) + '">';
     svg += '<circle cx="' + own.x.toFixed(1) + '" cy="' + own.y.toFixed(1) + '" r="21" fill="rgba(255,45,120,.16)"/>';
-    svg += '<path d="M' + own.x.toFixed(1) + ' ' + (own.y + 15).toFixed(1) + ' c-11 0 -18 -7 -18 -18 a18 18 0 0 1 36 0 c0 11 -7 18 -18 18 z" fill="#ff2d78" stroke="#fff" stroke-width="2.4"/>';
+    svg += '<path d="M' + own.x.toFixed(1) + ' ' + (own.y + 15).toFixed(1) + ' c-11 0 -18 -7 -18 -18 a18 18 0 0 1 36 0 c0 11 -7 18 -18 18 z" class="m-pin" fill="#ff2d78" stroke-width="2.4"/>';
     svg += '<text x="' + own.x.toFixed(1) + '" y="' + (own.y - 5).toFixed(1) + '" text-anchor="middle" font-size="10.5" font-weight="900" fill="#fff">U+</text>';
-    svg += '<text x="' + own.x.toFixed(1) + '" y="' + (own.y + 36).toFixed(1) + '" text-anchor="middle" font-size="12" font-weight="800" fill="#c3125a" paint-order="stroke" stroke="#fff" stroke-width="4">' + esc(company.name) + '</text>';
+    svg += '<text class="m-label-own" x="' + own.x.toFixed(1) + '" y="' + (own.y + 36).toFixed(1) + '" text-anchor="middle" font-size="12" font-weight="800" paint-order="stroke" stroke-width="4">' + esc(company.name) + '</text>';
     svg += '</g>';
     svg += '</svg>';
 
@@ -2620,36 +3149,86 @@ var SAMPLE = {
     var box = $('radiusSummary');
     if (!company) { box.textContent = ''; return; }
     if (company.lat == null || company.lng == null) { box.textContent = '좌표 없음 — 엑셀의 위도·경도 열을 채워 주세요.'; return; }
-    var label = radius < 1000 ? radius + 'm' : (radius / 1000) + 'km';
-    var items = (company.competitors || []).filter(function (c) { return c.lat != null && c.lng != null; }).map(function (c) { return { c: c, d: haversine(company, c) }; });
-    var within = items.filter(function (x) { return x.d <= radius; }).sort(function (a, b) { return a.d - b.d; });
-    if (!within.length) {
-      box.innerHTML = '반경 ' + label + ' 내 경쟁매장이 없습니다. 반경을 넓혀 보세요.';
+    var label = radiusLabel(radius);
+    var branches = branchList(company).map(function (b) { return { c: b, d: haversine(company, b) }; })
+      .sort(function (a, b) { return a.d - b.d; });
+    var bWithin = branches.filter(function (x) { return x.d <= radius; });
+    var comps = (company.competitors || []).filter(function (c) { return c.lat != null && c.lng != null; })
+      .map(function (c) { return { c: c, d: haversine(company, c) }; });
+    var cWithin = comps.filter(function (x) { return x.d <= radius; });
+    var html = '반경 ' + label + ' 내 LG유플러스 지점 <b>' + bWithin.length + '곳</b>';
+    if (bWithin.length) html += ' · 최근접 ' + esc(bWithin[0].c.name) + ' ' + fmtDist(bWithin[0].d);
+    if (showCompetitors()) {
+      var rated = cWithin.filter(function (x) { return isFinite(num(x.c.rating)); });
+      var avg = rated.length ? (rated.reduce(function (t, x) { return t + num(x.c.rating); }, 0) / rated.length).toFixed(1) : null;
+      html += ' · 경쟁사 <b>' + cWithin.length + '곳</b>' + (avg ? ' (평균 평점 ' + avg + ')' : '');
+    } else {
+      html += ' · 경쟁사 숨김';
+    }
+    box.innerHTML = html;
+  }
+
+  function renderNearbyList(company, radius, sel) {
+    var uBox = $('uplusList'), cBox = $('compList'), cBlock = $('compBlock');
+    if (!company || company.lat == null) {
+      uBox.innerHTML = ''; cBox.innerHTML = ''; if (cBlock) cBlock.hidden = true;
+      setText('uplusCount', ''); setText('compCount', ''); return;
+    }
+    var branches = branchList(company).map(function (b) { return { c: b, d: haversine(company, b) }; })
+      .sort(function (a, b) { return a.d - b.d; });
+    var bWithin = branches.filter(function (x) { return x.d <= radius; });
+    setText('uplusCount', '반경 ' + radiusLabel(radius) + ' 내 ' + bWithin.length + '곳 · 전체 ' + branches.length + '곳');
+    uBox.innerHTML = branches.map(function (x, i) {
+      var out = x.d > radius;
+      var on = sel && sel.kind === 'uplus' && sel.idx === i;
+      return '<button type="button" class="comp-card uplus-card' + (on ? ' active' : '') + '" data-uplus-card="' + i + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+        '<b>' + esc(x.c.name) + ' <span class="pill info">' + esc(x.c.type || '지점') + '</span>' + (out ? ' <span class="pill warn">반경 밖</span>' : '') + '</b>' +
+        '<small><span class="dist">' + fmtDist(x.d) + '</span> · ' + esc(x.c.hours || '영업시간 미등록') + '<br>' + esc(x.c.note || '') + '</small></button>';
+    }).join('') || '<p class="muted">이 업체 주변 LG유플러스 지점 정보가 없습니다. 샘플 업체를 고르거나, 등록된 지점이 있는 업체를 선택해 보세요.</p>';
+
+    if (showCompetitors()) {
+      var comps = (company.competitors || []).filter(function (c) { return c.lat != null && c.lng != null; })
+        .map(function (c) { return { c: c, d: haversine(company, c) }; })
+        .sort(function (a, b) { return a.d - b.d; });
+      var cWithin = comps.filter(function (x) { return x.d <= radius; });
+      cBlock.hidden = false;
+      setText('compCount', '반경 ' + radiusLabel(radius) + ' 내 ' + cWithin.length + '곳 · 전체 ' + comps.length + '곳');
+      cBox.innerHTML = comps.map(function (x) {
+        var i = company.competitors.indexOf(x.c);
+        var out = x.d > radius;
+        var on = sel && sel.kind === 'comp' && sel.idx === i;
+        return '<button type="button" class="comp-card' + (on ? ' active' : '') + '" data-comp-card="' + i + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+          '<b>' + esc(x.c.name) + ' ' + (out ? '<span class="pill warn">반경 밖</span>' : '') + '</b>' +
+          '<small><span class="dist">' + fmtDist(x.d) + '</span> · 평점 ' + num(x.c.rating).toFixed(1) + ' · 리뷰 ' + x.c.reviews + '개<br>' + esc(x.c.hours || '') + ' · ' + esc(x.c.recent || '') + '</small></button>';
+      }).join('');
+    } else {
+      cBlock.hidden = true;
+      cBox.innerHTML = '';
+      setText('compCount', '');
+    }
+  }
+
+  function renderMapInfo(company, sel) {
+    var card = $('mapCompanyInfo');
+    if (!company || !sel) { card.hidden = true; card.innerHTML = ''; return; }
+    if (sel.kind === 'uplus') {
+      var b = branchList(company)[sel.idx];
+      if (!b) { card.hidden = true; card.innerHTML = ''; return; }
+      var bd = haversine(company, b);
+      card.innerHTML = '<div class="compare-head"><div><b>' + esc(b.name) + '</b> <span class="chip chip-pink">LG유플러스 지점</span> <span class="chip chip-soft">' + esc(b.type || '지점') + '</span>' +
+        '<div class="muted" style="margin-top:2px">우리 매장 ' + esc(company.name) + ' 기준</div></div>' +
+        '<span class="chip chip-blue">' + (isFinite(bd) ? fmtDist(bd) : '–') + '</span></div>' +
+        '<div class="compare-grid">' +
+        '<div><span>구분</span><b>' + esc(b.type || '–') + '</b></div>' +
+        '<div><span>영업시간</span><b>' + esc(b.hours || '–') + '</b></div>' +
+        '<div><span>거리</span><b>' + (isFinite(bd) ? fmtDist(bd) : '–') + '</b></div>' +
+        '<div><span>안내</span><b>' + esc(b.note || '–') + '</b></div>' +
+        '</div>';
+      card.hidden = false;
       return;
     }
-    var avgRev = Math.round(within.reduce(function (t, x) { return t + num(x.c.reviews); }, 0) / within.length);
-    var avgRating = (within.reduce(function (t, x) { return t + num(x.c.rating); }, 0) / within.length).toFixed(1);
-    box.innerHTML = '반경 ' + label + ' 내 경쟁매장 <b>' + within.length + '곳</b> · 최근접 ' + esc(within[0].c.name) + ' ' + fmtDist(within[0].d) +
-      ' · 경쟁 평균 리뷰 ' + avgRev + '개 · 평균 평점 ' + avgRating;
-  }
-
-  function renderCompetitorList(company, radius, selectedIdx) {
-    var box = $('competitorList');
-    if (!company || company.lat == null) { box.innerHTML = ''; return; }
-    var items = (company.competitors || []).filter(function (c) { return c.lat != null && c.lng != null; }).map(function (c) { return { c: c, d: haversine(company, c) }; })
-      .sort(function (a, b) { return a.d - b.d; });
-    box.innerHTML = items.map(function (x) {
-      var i = company.competitors.indexOf(x.c);
-      var out = x.d > radius;
-      return '<button type="button" class="comp-card' + (i === selectedIdx ? ' active' : '') + '" data-comp-card="' + i + '" aria-pressed="' + (i === selectedIdx) + '">' +
-        '<b>' + esc(x.c.name) + ' ' + (out ? '<span class="pill warn">반경 밖</span>' : '') + '</b>' +
-        '<small><span class="dist">' + fmtDist(x.d) + '</span> · 평점 ' + num(x.c.rating).toFixed(1) + ' · 리뷰 ' + x.c.reviews + '개<br>' + esc(x.c.hours || '') + ' · ' + esc(x.c.recent || '') + '</small></button>';
-    }).join('');
-  }
-
-  function renderMapInfo(company, idx) {
-    var card = $('mapCompanyInfo');
-    if (!company || idx == null || !company.competitors[idx]) { card.hidden = true; card.innerHTML = ''; return; }
+    var idx = sel.idx;
+    if (!company.competitors[idx]) { card.hidden = true; card.innerHTML = ''; return; }
     var c = company.competitors[idx];
     var d = haversine(company, c);
     var distText = isFinite(d) ? fmtDist(d) : '–';
@@ -2665,14 +3244,27 @@ var SAMPLE = {
     card.hidden = false;
   }
 
-  function selectCompetitor(i) {
+  function selectPin(kind, idx) {
     var company = mapCompany();
     if (!company) return;
-    state.map.sel = i;
-    drawMap(company, num(state.map.radius, 500), i);
-    renderCompetitorList(company, num(state.map.radius, 500), i);
-    renderMapInfo(company, i);
+    state.map.sel = { kind: kind, idx: idx };
+    var radius = num(state.map.radius, 500);
+    drawMap(company, radius, state.map.sel);
+    renderNearbyList(company, radius, state.map.sel);
+    renderMapInfo(company, state.map.sel);
     save();
+  }
+
+  function syncCompToggle() {
+    var on = showCompetitors();
+    var btn = $('compToggle');
+    if (!btn) return;
+    btn.setAttribute('aria-checked', on ? 'true' : 'false');
+    btn.classList.toggle('on', on);
+    var chip = $('compToggleState');
+    if (chip) chip.textContent = on ? '켜짐' : '꺼짐';
+    var legend = $('legendComp');
+    if (legend) legend.classList.toggle('off', !on);
   }
 
   function renderMap() {
@@ -2691,10 +3283,12 @@ var SAMPLE = {
     $$('#radiusRow .radius-btn').forEach(function (b) {
       b.classList.toggle('active', num(b.getAttribute('data-radius')) === radius);
     });
-    drawMap(company, radius, state.map.sel == null ? null : state.map.sel);
+    syncCompToggle();
+    var mSel = currentSel();
+    drawMap(company, radius, mSel);
     renderMapSummary(company, radius);
-    renderCompetitorList(company, radius, state.map.sel == null ? null : state.map.sel);
-    renderMapInfo(company, state.map.sel);
+    renderNearbyList(company, radius, mSel);
+    renderMapInfo(company, mSel);
   }
 
   /* ---------- 팀 · 활동 ---------- */
@@ -3305,17 +3899,34 @@ var SAMPLE = {
       save(); renderMap();
     });
     $('mapContainer').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-uplus]');
+      if (b) { selectPin('uplus', num(b.getAttribute('data-uplus'))); return; }
       var pin = e.target.closest('[data-comp]');
-      if (pin) { selectCompetitor(num(pin.getAttribute('data-comp'))); return; }
+      if (pin) { selectPin('comp', num(pin.getAttribute('data-comp'))); return; }
     });
     $('mapContainer').addEventListener('keydown', function (e) {
       if (e.key !== 'Enter' && e.key !== ' ') return;
+      var b = e.target.closest('[data-uplus]');
+      if (b) { e.preventDefault(); selectPin('uplus', num(b.getAttribute('data-uplus'))); return; }
       var pin = e.target.closest('[data-comp]');
-      if (pin) { e.preventDefault(); selectCompetitor(num(pin.getAttribute('data-comp'))); }
+      if (pin) { e.preventDefault(); selectPin('comp', num(pin.getAttribute('data-comp'))); }
     });
-    $('competitorList').addEventListener('click', function (e) {
+    $('uplusList').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-uplus-card]');
+      if (b) selectPin('uplus', num(b.getAttribute('data-uplus-card')));
+    });
+    $('compList').addEventListener('click', function (e) {
       var b = e.target.closest('[data-comp-card]');
-      if (b) selectCompetitor(num(b.getAttribute('data-comp-card')));
+      if (b) selectPin('comp', num(b.getAttribute('data-comp-card')));
+    });
+    // 경쟁사(KT·SKT) 비교 토글 — 기본 OFF
+    $('compToggle').addEventListener('click', function () {
+      state.settings.showComp = !showCompetitors();
+      var s = currentSel();
+      if (!state.settings.showComp && s && s.kind === 'comp') state.map.sel = null;
+      save();
+      renderMap();
+      toast(state.settings.showComp ? '경쟁사(KT·SKT)를 지도에 표시합니다.' : '경쟁사를 지도에서 숨겼습니다.');
     });
 
     // 현장활동

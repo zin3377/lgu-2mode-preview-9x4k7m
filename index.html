@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="color-scheme" content="light dark">
+<script>
+/* 저장해 둔 화면 모드(밝은/어두운)를 첫 화면이 그려지기 전에 적용해 깜빡임을 막는다. */
+(function () {
+  try {
+    var t = localStorage.getItem('lgu2mode.theme');
+    document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+  } catch (e) { document.documentElement.setAttribute('data-theme', 'light'); }
+})();
+</script>
 <title>LG유플러스 2모드 웹앱 — UCRM·MMS 도우미 / 법인 SEG 대시보드</title>
 <meta name="description" content="LG유플러스 소매·법인 영업 현장용 2모드 웹앱. 고객 DB를 수집하지 않으며 문자 발송 없이 문구 생성과 원클릭 복사만 제공합니다.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e6007e'/%3E%3Ctext x='32' y='42' font-size='26' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='white'%3EU+%3C/text%3E%3C/svg%3E">
@@ -22,6 +31,9 @@
       </span>
     </div>
     <div class="topbar-right">
+      <button type="button" id="themeToggle" class="theme-toggle" aria-label="어두운 화면으로 전환" aria-pressed="false" title="밝은 화면 · 어두운 화면 전환">
+        <span class="tt-ico" aria-hidden="true">🌙</span><span class="tt-label">어두운 화면</span>
+      </button>
       <span class="data-chip" id="dataChip" title="업체 목록은 엑셀 업로드 또는 JSON 복원으로 교체할 수 있습니다.">샘플 데이터 18개 업체</span>
       <span class="kst" id="kstClock" aria-label="한국 표준시 현재 시각">--:--</span>
     </div>
@@ -233,18 +245,33 @@
             <button type="button" class="radius-btn" data-radius="2000">2km</button>
           </span>
         </label>
+        <button type="button" id="compToggle" class="switch-btn" role="switch" aria-checked="false" title="주변 KT·SKT 매장을 지도와 목록에 함께 표시합니다.">
+          <span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span>
+          <span>경쟁사(KT·SKT) 비교</span>
+          <span class="chip chip-soft switch-state" id="compToggleState">꺼짐</span>
+        </button>
         <span id="radiusSummary"></span>
       </div>
-      <div id="mapContainer" class="map-container" aria-label="우리 매장과 경쟁매장 위치 지도"></div>
+      <div id="mapContainer" class="map-container" aria-label="우리 매장과 주변 LG유플러스 지점 지도"></div>
       <div class="map-legend">
         <span><i style="background:var(--pink)"></i>우리 매장</span>
-        <span><i style="background:#4a5578"></i>경쟁매장</span>
+        <span><i style="background:#e6007e"></i>LG유플러스 지점</span>
+        <span id="legendComp"><i style="background:#3b82f6"></i>경쟁사(KT·SKT)</span>
         <span><i style="background:rgba(255,45,120,.14);border:1px dashed var(--pink)"></i>선택 반경</span>
-        <span>핀을 누르면 상세 비교가 열립니다</span>
+        <span>핀을 누르면 상세가 열립니다</span>
       </div>
-      <p class="map-foot">내장 지도입니다. 외부 지도 키 없이 오프라인에서도 표시되며, 카카오 지도 연동은 2안 범위입니다. 경쟁매장 정보는 샘플입니다.</p>
+      <p class="map-foot">내장 지도입니다. 외부 지도 키 없이 오프라인에서도 표시되며, 카카오 지도 연동은 2안 범위입니다. 표시된 LG유플러스 지점·경쟁사 정보는 샘플입니다.</p>
       <div id="mapCompanyInfo" class="compare-card" hidden></div>
-      <div id="competitorList" class="competitor-list"></div>
+      <div id="nearbyLists">
+        <div class="nearby-block">
+          <div class="nearby-head"><b>주변 LG유플러스 지점</b><span class="chip chip-blue" id="uplusCount"></span></div>
+          <div id="uplusList" class="competitor-list"></div>
+        </div>
+        <div class="nearby-block" id="compBlock" hidden>
+          <div class="nearby-head"><b>경쟁사 (KT · SKT)</b><span class="chip chip-soft" id="compCount"></span></div>
+          <div id="compList" class="competitor-list"></div>
+        </div>
+      </div>
     </section>
 
     <!-- 팀 · 현장활동 -->
@@ -312,12 +339,13 @@
 </main>
 
 <nav class="mobile-tabbar" aria-label="모드 전환 하단 탭">
-  <button type="button" data-mode="1" class="active">UCRM · MMS</button>
-  <button type="button" data-mode="2">SEG 대시보드</button>
+  <button type="button" data-mode="1" class="active">① UCRM · MMS</button>
+  <button type="button" data-mode="2">② SEG 대시보드</button>
 </nav>
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+<script src="theme.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
