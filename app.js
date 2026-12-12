@@ -2692,6 +2692,12 @@ var UPLUS_SAMPLE =   {
     chip.title = state.source === 'sample'
       ? '현재 샘플 업체 목록입니다. 데이터 관리에서 CSV·XLSX 업로드 또는 JSON 복원으로 실제 목록으로 교체하세요.'
       : '업로드·복원된 업체 목록입니다. 데이터 관리에서 백업할 수 있습니다.';
+    var banner = $('sampleBanner');
+    if (banner) {
+      banner.hidden = state.source !== 'sample';
+      var bc = $('sampleBannerCount');
+      if (bc) bc.textContent = n;
+    }
   }
 
   /* ---------- 모드 전환 ---------- */

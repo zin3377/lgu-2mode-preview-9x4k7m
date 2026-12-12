@@ -354,7 +354,6 @@
    {
     "id": "u1",
     "username": "admin",
-    "password": "admin1234",
     "name": "관리자",
     "role": "admin",
     "team": "본사"
@@ -362,7 +361,6 @@
    {
     "id": "u2",
     "username": "sales1",
-    "password": "sales1234",
     "name": "김영업",
     "role": "sales",
     "team": "광주팀"
@@ -370,7 +368,6 @@
    {
     "id": "u3",
     "username": "partner1",
-    "password": "partner1234",
     "name": "이파트너",
     "role": "partner",
     "team": "부산팀"
@@ -3020,12 +3017,27 @@
   })();
 
   /* ---------- 저장소(모의 DB) ---------- */
+  /* 체험용(정적) 빌드는 비밀번호를 두지 않는다. 예전 저장값에 남은 비밀번호도 지운다. */
+  function stripPasswords(s) {
+    var changed = false;
+    if (s && Array.isArray(s.users)) {
+      s.users.forEach(function (u) {
+        if (u && Object.prototype.hasOwnProperty.call(u, 'password')) { delete u.password; changed = true; }
+      });
+    }
+    return changed;
+  }
   function loadStore() {
     try {
       var raw = localStorage.getItem(STORE_KEY);
       if (raw) {
         var s = JSON.parse(raw);
-        if (s && s.v === 1 && Array.isArray(s.guides) && Array.isArray(s.companies)) return s;
+        if (s && s.v === 1 && Array.isArray(s.guides) && Array.isArray(s.companies)) {
+          if (stripPasswords(s)) {
+            try { localStorage.setItem(STORE_KEY, JSON.stringify(s)); } catch (e) { /* 저장 실패해도 메모리에서는 지워진 상태 */ }
+          }
+          return s;
+        }
       }
     } catch (e) { /* 손상된 저장값은 샘플로 되돌린다 */ }
     return clone(SEED);
@@ -3214,9 +3226,10 @@
         }) };
       }
       if (method === 'POST') {
-        if (!body.username || !body.password) throw fail(400, '아이디와 비밀번호는 필수입니다.');
+        if (!body.username) throw fail(400, '아이디는 필수입니다.');
         if (store.users.some(function (u) { return u.username === body.username; })) throw fail(409, '이미 사용 중인 아이디입니다.');
-        var nu = { id: nextId('u', store.users), username: body.username, password: body.password, name: body.name || '', role: body.role || 'sales', team: body.team || '' };
+        /* 체험용 모의 저장소: 비밀번호는 받지 않고 저장하지도 않는다. */
+        var nu = { id: nextId('u', store.users), username: body.username, name: body.name || '', role: body.role || 'sales', team: body.team || '' };
         store.users.push(nu); saveStore();
         return { id: nu.id, username: nu.username, name: nu.name, role: nu.role, team: nu.team };
       }
@@ -3228,7 +3241,8 @@
           throw fail(400, '마지막 관리자는 역할을 바꿀 수 없습니다.');
         }
         ['username', 'name', 'role', 'team'].forEach(function (k) { if (body[k] !== undefined) u2[k] = body[k]; });
-        if (body.password) u2.password = body.password;
+        /* 체험용 모의 저장소: 비밀번호 변경값은 저장하지 않는다. */
+        delete u2.password;
         saveStore();
         return { id: u2.id, username: u2.username, name: u2.name, role: u2.role, team: u2.team };
       }
@@ -3766,15 +3780,20 @@
   /* ---------- 사용자 ---------- */
   function userFields(u) {
     u = u || {};
-    return [
+    var fields = [
       { key: 'username', label: '아이디', value: u.username, placeholder: '예: sales2' },
-      { key: 'password', label: u.id ? '비밀번호 (바꿀 때만 입력)' : '비밀번호', value: '', type: 'password' },
       { key: 'name', label: '이름', value: u.name, placeholder: '예: 김영업' },
       { key: 'role', label: '역할', type: 'select', value: u.role || 'sales', options: [
         { value: 'admin', label: '관리자' }, { value: 'sales', label: '영업팀' }, { value: 'partner', label: '파트너' }
       ] },
       { key: 'team', label: '팀', value: u.team, placeholder: '예: 광주팀' }
     ];
+    /* 체험용(정적) 모드는 로그인 없이 쓰는 미리보기라 비밀번호 입력칸을 두지 않는다.
+       서버 모드에서만 실제 비밀번호를 받는다. */
+    if (MODE !== 'static') {
+      fields.splice(1, 0, { key: 'password', label: u.id ? '비밀번호 (바꿀 때만 입력)' : '비밀번호', value: '', type: 'password' });
+    }
+    return fields;
   }
   function loadUsers() {
     apiGet('/admin/users').then(function (data) {
@@ -4225,8 +4244,12 @@
   });
   $('addUserBtn').addEventListener('click', function () {
     openModal('사용자 추가', userFields(), function (v) {
-      if (!v.username.trim() || !v.password || !v.name.trim()) { toast('아이디·비밀번호·이름을 입력해 주세요.'); return; }
-      request('POST', '/admin/users', { username: v.username.trim(), password: v.password, name: v.name.trim(), role: v.role, team: v.team.trim() })
+      if (!v.username.trim() || (MODE !== 'static' && !v.password) || !v.name.trim()) {
+        toast(MODE === 'static' ? '아이디·이름을 입력해 주세요.' : '아이디·비밀번호·이름을 입력해 주세요.'); return;
+      }
+      var newUser = { username: v.username.trim(), name: v.name.trim(), role: v.role, team: v.team.trim() };
+      if (MODE !== 'static') newUser.password = v.password;
+      request('POST', '/admin/users', newUser)
         .then(function () { closeModal(); toast('사용자를 추가했습니다.'); loadUsers(); renderSummary(); })
         .catch(function (err) { toast(errMsg(err)); });
     }, '추가');
