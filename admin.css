@@ -86,3 +86,23 @@
 /* ---------- 바닥 ---------- */
 .admin-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;padding:12px 2px 4px;border-top:1px solid var(--line);font-size:11.5px;line-height:1.6;color:var(--muted)}
 .admin-foot .foot-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+/* ---------- 주소 입력(자동 좌표) ---------- */
+.addr-wrap{display:block}
+.addr-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px}
+.addr-status{display:block;flex:1 1 auto;min-width:0;font-size:11.5px;font-weight:600;line-height:1.5;color:var(--muted)}
+.addr-status.busy{color:var(--amber)}
+.addr-status.ok{color:var(--green)}
+.addr-status.approx{color:var(--amber)}
+.addr-status.err{color:var(--red)}
+.addr-status.manual{color:var(--amber)}
+.addr-bar .mini-btn{flex:none;font-size:11px;padding:4px 8px;margin:0;white-space:nowrap}
+.addr-detail{margin-top:8px;border:1px dashed var(--line);border-radius:10px;padding:8px 10px;background:var(--input-bg)}
+.addr-detail>summary{cursor:pointer;font-size:11.5px;font-weight:700;color:var(--muted);list-style:none}
+.addr-detail>summary::-webkit-details-marker{display:none}
+.addr-detail>summary::before{content:'▸ ';font-weight:900}
+.addr-detail[open]>summary::before{content:'▾ '}
+.addr-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.addr-grid label{font-size:11.5px;font-weight:700;color:var(--ink-2)}
+.addr-grid input{margin-top:4px;font-size:13px;padding:8px 10px}
+@media(max-width:420px){.addr-grid{grid-template-columns:1fr}}

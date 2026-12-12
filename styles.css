@@ -317,6 +317,7 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,va
 .cc-meta{font-size:11.5px;color:var(--muted);margin-top:1px}
 .cc-stats{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .cc-stats span{background:var(--surface-3);border-radius:7px;padding:3px 7px;font-size:11px;color:var(--ink-2)}
+.cc-addr{margin-top:7px;font-size:11.5px;color:var(--ink-2);line-height:1.45}
 .cc-act{display:flex;gap:4px;margin-top:8px;flex-wrap:wrap}
 .dot-on,.dot-off{display:inline-block;border-radius:999px;font-size:10.5px;font-weight:800;padding:2px 7px;white-space:nowrap}
 .dot-on{background:var(--green-soft);color:var(--green)}
@@ -386,6 +387,7 @@ html[data-theme="dark"] .switch-btn.on{color:var(--ink)}
 .ctag.lgu{background:var(--carrier-lgu)}
 .ctag.kt{background:var(--carrier-kt)}
 .ctag.skt{background:var(--carrier-skt)}
+.pill.soft{background:var(--surface-3);color:var(--ink-2)}
 .pill.brand-kt{background:var(--red-soft);color:var(--red)}
 .pill.brand-skt{background:var(--amber-soft);color:var(--amber)}
 #legendUplus.off,#legendKt.off,#legendSkt.off{opacity:.45}

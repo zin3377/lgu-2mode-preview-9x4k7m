@@ -93,7 +93,7 @@
           <h2><span class="sec-ico" aria-hidden="true">🏢</span>업체 관리 <span class="count-chip" id="cntCompanies">0</span></h2>
           <div class="sec-tools"><button type="button" id="addCompanyBtn" class="btn btn-primary" style="min-height:34px;padding:6px 13px;font-size:12.5px">업체 추가</button></div>
         </div>
-        <p class="sec-desc">모드② 업체 목록의 기준입니다. 위도·경도를 넣으면 지도 비교가 그 업체 위치를 중심으로 그려집니다.
+        <p class="sec-desc">모드② 업체 목록의 기준입니다. <b>업체 주소를 입력하면 자동으로 위치가 설정되어</b> 모드② 지도 비교에 그 업체 기준으로 표시됩니다.
           테스트 링크에서는 업체·매장 수정이 <b>이 관리자 화면에만</b> 저장되고, 메인 목록은 샘플 그대로입니다(정식판은 팀이 같은 목록을 씁니다). 메인과 함께 바뀌는 것은 <b>주간 목표·AI 설정</b>입니다.</p>
         <ul id="companyList" class="admin-list"></ul>
       </section>
@@ -103,7 +103,7 @@
           <h2><span class="sec-ico" aria-hidden="true">📍</span>경쟁매장 관리 <span class="count-chip" id="cntCompetitors">0</span></h2>
           <div class="sec-tools"><button type="button" id="addCompetitorBtn" class="btn btn-primary" style="min-height:34px;padding:6px 13px;font-size:12.5px">매장 추가</button></div>
         </div>
-        <p class="sec-desc">업체를 고르면 그 업체 기준으로 지도에 뜨는 <b>LG유플러스 지점</b>(기본 표시)과 <b>경쟁사 KT·SKT</b>(토글 표시) 목록입니다.</p>
+        <p class="sec-desc">업체를 고르면 그 업체 기준으로 지도에 뜨는 <b>LG유플러스 지점</b>(기본 표시)과 <b>경쟁사 KT·SKT</b>(토글 표시) 목록입니다. 매장 주소를 넣으면 업체로부터의 거리가 자동으로 계산됩니다.</p>
         <div class="field-row" style="margin-bottom:8px">
           <label>업체
             <select id="compCompany"><option value="">업체를 선택하세요</option></select>
@@ -154,14 +154,11 @@
           </div>
 
           <div class="set-group">
-            <h3>지도 · 자동 수집</h3>
+            <h3>지도 · 알림</h3>
             <label style="display:block">카카오 지도 키<input type="password" id="setKakaoKey" placeholder="없으면 내장 지도 사용 · 입력 시 실제 지도 연동" autocomplete="new-password"></label>
-            <p class="set-note">비워 두면 지도 키 없이도 동작하는 내장 지도를 씁니다. 키를 넣으면 실제 카카오 지도·로드뷰로 바뀝니다(2안 정식판).</p>
-            <div class="set-grid two" style="margin-top:11px">
-              <label>네이버 클라이언트 ID<input type="text" id="setNaverId" placeholder="자동 수집에 사용" autocomplete="off"></label>
-              <label>네이버 클라이언트 시크릿<input type="password" id="setNaverSecret" placeholder="자동 수집에 사용" autocomplete="new-password"></label>
-            </div>
-            <label style="display:block;margin-top:11px">수집 알림 웹훅 URL<input type="url" id="setWebhook" placeholder="https://… (슬랙·잔디로 수집 실패 알림)"></label>
+            <p class="set-note">비워 두면 지도 키 없이도 동작하는 내장 지도를 씁니다. 키를 넣으면 실제 카카오 지도·로드뷰로 바뀝니다(2안 정식판).<br>주소를 좌표로 바꿀 때는 카카오 <b>REST API 키</b>를 넣으면 더 정확해집니다(없으면 무료 지도 기준으로 찾습니다).</p>
+            <label style="display:block;margin-top:11px">알림 수신 이메일 (선택)<input type="email" id="setNotifyEmail" placeholder="예: manager@example.com — 수집 실패·점검 알림" autocomplete="off"></label>
+            <p class="set-note">자동 수집이 실패하면 이 메일로 알려 줍니다. 비워 두면 알림을 보내지 않습니다.</p>
           </div>
 
           <div class="set-group">
@@ -193,7 +190,7 @@
           <h2><span class="sec-ico" aria-hidden="true">🛰️</span>수집 로그 · 알림</h2>
           <div class="sec-tools"><button type="button" id="collectBtn" class="btn" style="min-height:34px;padding:6px 13px;font-size:12.5px">수집 수동 실행</button></div>
         </div>
-        <p id="collectResult" class="sec-desc" style="margin-bottom:8px">네이버 플레이스 순위·블로그 노출을 모아 오는 작업의 기록입니다.</p>
+        <p id="collectResult" class="sec-desc" style="margin-bottom:8px">경쟁사 매장·지점 정보를 모아 오는 작업의 기록입니다. 실패하면 아래 알림에 쌓이고, 설정한 이메일로도 알려 줍니다.</p>
         <div class="stat-sep">최근 수집 로그</div>
         <ul id="logList" class="log-list"></ul>
         <div class="stat-sep">알림</div>
@@ -215,6 +212,7 @@
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script src="theme.js"></script>
+<script src="geo-kr.js"></script>
 <script src="admin.js"></script>
 </body>
 </html>
