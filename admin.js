@@ -14,7 +14,7 @@
 (function () {
   'use strict';
 
-  var SEED =  {
+  var SEED =   {
   "v": 1,
   "guides": [
    {
@@ -896,7 +896,7 @@
      "reviews": null,
      "hours": "09:30-19:30",
      "recent": "기업 인터넷 상담",
-     "address": "광주 북구 Road"
+     "address": "광주 북구 첨단과기로"
     },
     {
      "id": "m13",
@@ -2205,7 +2205,7 @@
      "reviews": null,
      "hours": "10:00-19:30",
      "recent": "기업 인터넷 상담",
-     "address": "울산 남구 Underpass"
+     "address": "울산 남구 염포로"
     },
     {
      "id": "m112",

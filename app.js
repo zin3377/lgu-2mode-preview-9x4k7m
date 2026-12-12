@@ -1,5 +1,5 @@
 /* ===== 샘플 데이터 (운영 시작 시 엑셀 업로드·JSON 복원으로 교체) ===== */
-var SAMPLE =  {
+var SAMPLE =   {
   "companies": [
    {
     "id": "c01",
@@ -1867,7 +1867,7 @@ var SAMPLE =  {
  };
 
 /* LG유플러스 지점 샘플 — 업체별 주변 지점(직영점·대리점). 실제 운영 시 교체 대상 샘플이다. */
-var UPLUS_SAMPLE =  {
+var UPLUS_SAMPLE =   {
   "c01": [
    {
     "name": "LG유플러스 수완점",
@@ -1923,7 +1923,7 @@ var UPLUS_SAMPLE =  {
     "lng": 126.845749,
     "hours": "09:30-19:30",
     "note": "기업 인터넷 상담",
-    "address": "광주 북구 Road"
+    "address": "광주 북구 첨단과기로"
    },
    {
     "name": "LG유플러스 용두점",
@@ -2296,7 +2296,7 @@ var UPLUS_SAMPLE =  {
     "lng": 129.35198,
     "hours": "10:00-19:30",
     "note": "기업 인터넷 상담",
-    "address": "울산 남구 Underpass"
+    "address": "울산 남구 염포로"
    },
    {
     "name": "LG유플러스 신정역점",
