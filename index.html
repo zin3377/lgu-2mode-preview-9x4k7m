@@ -56,7 +56,7 @@
     </button>
     <button type="button" id="tabMode2" class="mode-tab" data-mode="2" role="tab" aria-selected="false">
       <b>② 법인 SEG 대시보드</b>
-      <span>업체 목록 · 경쟁매장 지도 · 현장활동 · 엑셀</span>
+      <span>업체 목록 · 경쟁매장 지도 · 영업활동 · 엑셀</span>
     </button>
   </nav>
 
@@ -194,7 +194,7 @@
       </div>
       <div class="kpi-grid">
         <div class="kpi"><span>담당 업체</span><strong id="kpiTotal">–</strong><small id="kpiTotalNote">상태별 분포</small></div>
-        <div class="kpi"><span>현장활동 완료</span><strong id="kpiDone">–</strong><small id="kpiDoneNote">–</small></div>
+        <div class="kpi"><span>영업활동 완료</span><strong id="kpiDone">–</strong><small id="kpiDoneNote">–</small></div>
         <div class="kpi"><span>전체 완료율</span><strong id="kpiRate">–</strong><small>업체 × 활동 5종</small></div>
         <div class="kpi"><span id="kpiGoalLabel">주간 목표 대비</span><strong id="kpiGoalDiff">–</strong><small id="kpiGoalNote">–</small></div>
         <div class="kpi"><span>신규 업체</span><strong id="kpiNew">–</strong><small>이번 주 배정 기준</small></div>
@@ -204,7 +204,7 @@
     <nav class="sub-tabs" role="tablist" aria-label="대시보드 탭">
       <button type="button" class="sub-tab active" data-sub="list" role="tab" aria-selected="true">업체 목록</button>
       <button type="button" class="sub-tab" data-sub="map" role="tab" aria-selected="false">지도 비교</button>
-      <button type="button" class="sub-tab" data-sub="team" role="tab" aria-selected="false">팀 · 현장활동</button>
+      <button type="button" class="sub-tab" data-sub="team" role="tab" aria-selected="false">팀 · 영업활동</button>
       <button type="button" class="sub-tab" data-sub="data" role="tab" aria-selected="false">데이터 관리</button>
     </nav>
 
@@ -225,7 +225,7 @@
           <thead>
             <tr>
               <th>업체명</th><th>업종 · 지역</th><th>규모</th><th>담당팀</th><th>상태</th>
-              <th>현재 통신사</th><th>약정 만료</th><th>회선 수</th><th>영업 단계</th><th>현장활동</th>
+              <th>현재 통신사</th><th>약정 만료</th><th>회선 수</th><th>영업 단계</th><th>영업활동</th>
             </tr>
           </thead>
           <tbody id="companyTbody"><tr><td colspan="10" class="muted">불러오는 중…</td></tr></tbody>
@@ -294,10 +294,10 @@
       </div>
     </section>
 
-    <!-- 팀 · 현장활동 -->
+    <!-- 팀 · 영업활동 -->
     <section id="subTeam" class="card sub-panel" hidden>
-      <h2>팀별 현장활동</h2>
-      <p class="muted">업체별 현장활동 5종 체크를 팀 단위로 집계합니다. 체크는 이 브라우저에 즉시 저장됩니다.</p>
+      <h2>팀별 영업활동</h2>
+      <p class="muted">업체별 영업활동 5종 체크를 팀 단위로 집계합니다. 체크는 이 브라우저에 즉시 저장됩니다.</p>
       <div id="teamCharts" class="team-charts"></div>
       <div class="table-scroll">
         <table class="data-table mini">
@@ -306,7 +306,7 @@
         </table>
       </div>
 
-      <h3>현장활동 체크</h3>
+      <h3>영업활동 체크</h3>
       <div class="field-row">
         <label>업체 선택
           <select id="activityCompany"><option value="">업체를 선택하세요</option></select>
@@ -334,7 +334,7 @@
       <div id="uploadResult" class="upload-result" hidden></div>
 
       <h3>백업 · 복원</h3>
-      <p class="muted">업체 목록, 현장활동 체크, 즐겨찾기, 생성 이력, 설정을 JSON 한 파일로 백업합니다. 다른 PC로 옮기거나 초기화 전에 백업해 두세요.</p>
+      <p class="muted">업체 목록, 영업활동 체크, 즐겨찾기, 생성 이력, 설정을 JSON 한 파일로 백업합니다. 다른 PC로 옮기거나 초기화 전에 백업해 두세요.</p>
       <div class="btn-row">
         <button type="button" id="backupBtn" class="btn">JSON 백업 다운로드</button>
         <label class="file-btn">JSON 복원<input type="file" id="restoreFile" accept=".json,application/json"></label>
@@ -346,7 +346,7 @@
       <ul class="plain-list">
         <li>처음 상태는 <b>샘플 업체 18곳</b>입니다. 실제 담당 업체 목록은 위 <b>CSV · XLSX 업로드</b> 또는 <b>JSON 복원</b>으로 교체하세요.</li>
         <li>업로드 파일의 첫 줄은 머리글이어야 하며, <b>업체명</b> 열은 필수입니다. 엑셀 기본 저장(CP949) CSV도 자동으로 인식합니다.</li>
-        <li>모든 입력값(현장활동 체크, 즐겨찾기, 매장 정보, AI 키)은 서버가 아닌 <b>이 브라우저의 저장소</b>에만 남습니다. PC를 바꾸면 JSON 백업으로 옮기세요.</li>
+        <li>모든 입력값(영업활동 체크, 즐겨찾기, 매장 정보, AI 키)은 서버가 아닌 <b>이 브라우저의 저장소</b>에만 남습니다. PC를 바꾸면 JSON 백업으로 옮기세요.</li>
         <li>자세한 교체 절차와 열 이름은 함께 전달된 <b>README.md</b>를 참고하세요.</li>
       </ul>
     </section>

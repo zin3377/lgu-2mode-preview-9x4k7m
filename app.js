@@ -24,10 +24,10 @@ var SAMPLE =   {
     "lng": 126.829466,
     "activities": {
      "visit": true,
-     "place": true,
-     "photo": true,
-     "blog": false,
-     "review": true
+     "proposal": true,
+     "quote": true,
+     "contract": false,
+     "activation": true
     },
     "competitors": [
      {
@@ -57,7 +57,7 @@ var SAMPLE =   {
       "rating": 4.2,
       "reviews": 128,
       "hours": "10:00-19:00",
-      "recent": "방문 리뷰 이벤트 진행",
+      "recent": "법인 회선 견적 안내 중",
       "address": "광주 광산구 하남대로261번길"
      },
      {
@@ -115,10 +115,10 @@ var SAMPLE =   {
     "lng": 126.844729,
     "activities": {
      "visit": true,
-     "place": true,
-     "photo": true,
-     "blog": false,
-     "review": false
+     "proposal": true,
+     "quote": true,
+     "contract": false,
+     "activation": false
     },
     "competitors": [
      {
@@ -158,7 +158,7 @@ var SAMPLE =   {
       "rating": 3.9,
       "reviews": 96,
       "hours": "10:00-21:00",
-      "recent": "리뷰 이벤트 종료",
+      "recent": "법인 견적 상담 진행",
       "address": "광주 북구 상완길"
      },
      {
@@ -196,10 +196,10 @@ var SAMPLE =   {
     "lng": 127.03696,
     "activities": {
      "visit": true,
-     "place": true,
-     "photo": false,
-     "blog": true,
-     "review": false
+     "proposal": true,
+     "quote": false,
+     "contract": true,
+     "activation": false
     },
     "competitors": [
      {
@@ -209,7 +209,7 @@ var SAMPLE =   {
       "rating": 3.7,
       "reviews": 28,
       "hours": "10:00-21:00",
-      "recent": "리뷰 이벤트 종료",
+      "recent": "법인 견적 상담 진행",
       "address": "서울 강남구 강남대로 376, 지상7층"
      },
      {
@@ -249,7 +249,7 @@ var SAMPLE =   {
       "rating": 3.6,
       "reviews": 54,
       "hours": "10:00-19:30",
-      "recent": "방문 리뷰 이벤트 진행",
+      "recent": "법인 회선 견적 안내 중",
       "address": "서울 강남구 삼성로 14"
      },
      {
@@ -287,10 +287,10 @@ var SAMPLE =   {
     "lng": 126.922767,
     "activities": {
      "visit": true,
-     "place": true,
-     "photo": true,
-     "blog": true,
-     "review": true
+     "proposal": true,
+     "quote": true,
+     "contract": true,
+     "activation": true
     },
     "competitors": [
      {
@@ -310,7 +310,7 @@ var SAMPLE =   {
       "rating": 4.7,
       "reviews": 210,
       "hours": "10:00-19:30",
-      "recent": "방문 리뷰 이벤트 진행",
+      "recent": "법인 회선 견적 안내 중",
       "address": "서울 마포구 와우산로 76-1"
      },
      {
@@ -368,10 +368,10 @@ var SAMPLE =   {
     "lng": 129.162796,
     "activities": {
      "visit": true,
-     "place": true,
-     "photo": true,
-     "blog": false,
-     "review": true
+     "proposal": true,
+     "quote": true,
+     "contract": false,
+     "activation": true
     },
     "competitors": [
      {
@@ -401,7 +401,7 @@ var SAMPLE =   {
       "rating": 4.4,
       "reviews": 128,
       "hours": "10:00-20:00",
-      "recent": "리뷰 이벤트 종료",
+      "recent": "법인 견적 상담 진행",
       "address": "부산 해운대구 우동2로30번길"
      },
      {
@@ -459,10 +459,10 @@ var SAMPLE =   {
     "lng": 129.059812,
     "activities": {
      "visit": true,
-     "place": true,
-     "photo": true,
-     "blog": false,
-     "review": false
+     "proposal": true,
+     "quote": true,
+     "contract": false,
+     "activation": false
     },
     "competitors": [
      {
@@ -502,7 +502,7 @@ var SAMPLE =   {
       "rating": 4.1,
       "reviews": 96,
       "hours": "09:30-19:00",
-      "recent": "방문 리뷰 이벤트 진행",
+      "recent": "법인 회선 견적 안내 중",
       "address": "부산 부산진구 당감로 11"
      },
      {
@@ -540,10 +540,10 @@ var SAMPLE =   {
     "lng": 126.656254,
     "activities": {
      "visit": true,
-     "place": false,
-     "photo": false,
-     "blog": false,
-     "review": false
+     "proposal": false,
+     "quote": false,
+     "contract": false,
+     "activation": false
     },
     "competitors": [
      {
@@ -553,7 +553,7 @@ var SAMPLE =   {
       "rating": 3.9,
       "reviews": 28,
       "hours": "09:30-19:00",
-      "recent": "방문 리뷰 이벤트 진행",
+      "recent": "법인 회선 견적 안내 중",
       "address": "인천 연수구 송도국제대로 123"
      },
      {
@@ -593,7 +593,7 @@ var SAMPLE =   {
       "rating": 3.8,
       "reviews": 54,
       "hours": "10:00-19:00",
-      "recent": "리뷰 이벤트 종료",
+      "recent": "법인 견적 상담 진행",
       "address": "인천 연수구 인천신항대로"
      },
      {
@@ -631,10 +631,10 @@ var SAMPLE =   {
     "lng": 126.719829,
     "activities": {
      "visit": true,
-     "place": true,
-     "photo": true,
-     "blog": false,
-     "review": false
+     "proposal": true,
+     "quote": true,
+     "contract": false,
+     "activation": false
     },
     "competitors": [
      {
@@ -654,7 +654,7 @@ var SAMPLE =   {
       "rating": 3.6,
       "reviews": 210,
       "hours": "10:00-19:00",
-      "recent": "리뷰 이벤트 종료",
+      "recent": "법인 견적 상담 진행",
       "address": "인천 부평구 길주로520"
      },
      {
@@ -712,10 +712,10 @@ var SAMPLE =   {
     "lng": 128.6286,
     "activities": {
      "visit": true,
-     "place": true,
-     "photo": true,
-     "blog": true,
-     "review": false
+     "proposal": true,
+     "quote": true,
+     "contract": true,
+     "activation": false
     },
     "competitors": [
      {
@@ -745,7 +745,7 @@ var SAMPLE =   {
       "rating": 4.6,
       "reviews": 128,
       "hours": "10:00-21:00",
-      "recent": "방문 리뷰 이벤트 진행",
+      "recent": "법인 회선 견적 안내 중",
       "address": "대구 수성구 범어로 133"
      },
      {
@@ -803,10 +803,10 @@ var SAMPLE =   {
     "lng": 128.537173,
     "activities": {
      "visit": true,
-     "place": true,
-     "photo": true,
-     "blog": false,
-     "review": true
+     "proposal": true,
+     "quote": true,
+     "contract": false,
+     "activation": true
     },
     "competitors": [
      {
@@ -846,7 +846,7 @@ var SAMPLE =   {
       "rating": 4.3,
       "reviews": 96,
       "hours": "10:00-19:30",
-      "recent": "리뷰 이벤트 종료",
+      "recent": "법인 견적 상담 진행",
       "address": "대구 달서구 월곡로94길"
      },
      {
@@ -884,10 +884,10 @@ var SAMPLE =   {
     "lng": 127.342605,
     "activities": {
      "visit": true,
-     "place": true,
-     "photo": false,
-     "blog": false,
-     "review": false
+     "proposal": true,
+     "quote": false,
+     "contract": false,
+     "activation": false
     },
     "competitors": [
      {
@@ -897,7 +897,7 @@ var SAMPLE =   {
       "rating": 4.1,
       "reviews": 28,
       "hours": "10:00-19:30",
-      "recent": "리뷰 이벤트 종료",
+      "recent": "법인 견적 상담 진행",
       "address": "대전 유성구 계룡로 127"
      },
      {
@@ -937,7 +937,7 @@ var SAMPLE =   {
       "rating": 4.0,
       "reviews": 54,
       "hours": "10:00-20:00",
-      "recent": "방문 리뷰 이벤트 진행",
+      "recent": "법인 회선 견적 안내 중",
       "address": "대전 유성구 유성대로"
      },
      {
@@ -975,10 +975,10 @@ var SAMPLE =   {
     "lng": 127.384633,
     "activities": {
      "visit": true,
-     "place": false,
-     "photo": false,
-     "blog": false,
-     "review": false
+     "proposal": false,
+     "quote": false,
+     "contract": false,
+     "activation": false
     },
     "competitors": [
      {
@@ -998,7 +998,7 @@ var SAMPLE =   {
       "rating": 3.8,
       "reviews": 210,
       "hours": "10:00-20:00",
-      "recent": "방문 리뷰 이벤트 진행",
+      "recent": "법인 회선 견적 안내 중",
       "address": "대전 서구 둔산로 62"
      },
      {
@@ -1056,10 +1056,10 @@ var SAMPLE =   {
     "lng": 129.336908,
     "activities": {
      "visit": true,
-     "place": true,
-     "photo": true,
-     "blog": true,
-     "review": false
+     "proposal": true,
+     "quote": true,
+     "contract": true,
+     "activation": false
     },
     "competitors": [
      {
@@ -1089,7 +1089,7 @@ var SAMPLE =   {
       "rating": 4.8,
       "reviews": 128,
       "hours": "09:30-19:00",
-      "recent": "리뷰 이벤트 종료",
+      "recent": "법인 견적 상담 진행",
       "address": "울산 남구 정동로"
      },
      {
@@ -1147,10 +1147,10 @@ var SAMPLE =   {
     "lng": 129.3205,
     "activities": {
      "visit": true,
-     "place": true,
-     "photo": true,
-     "blog": false,
-     "review": false
+     "proposal": true,
+     "quote": true,
+     "contract": false,
+     "activation": false
     },
     "competitors": [
      {
@@ -1190,7 +1190,7 @@ var SAMPLE =   {
       "rating": 4.5,
       "reviews": 96,
       "hours": "10:00-19:00",
-      "recent": "방문 리뷰 이벤트 진행",
+      "recent": "법인 회선 견적 안내 중",
       "address": "울산 남구 옥교7길"
      },
      {
@@ -1228,10 +1228,10 @@ var SAMPLE =   {
     "lng": 127.071691,
     "activities": {
      "visit": true,
-     "place": true,
-     "photo": false,
-     "blog": true,
-     "review": false
+     "proposal": true,
+     "quote": false,
+     "contract": true,
+     "activation": false
     },
     "competitors": [
      {
@@ -1241,7 +1241,7 @@ var SAMPLE =   {
       "rating": 4.3,
       "reviews": 28,
       "hours": "10:00-19:00",
-      "recent": "방문 리뷰 이벤트 진행",
+      "recent": "법인 회선 견적 안내 중",
       "address": "수원 영통구 매영로 721"
      },
      {
@@ -1281,7 +1281,7 @@ var SAMPLE =   {
       "rating": 4.2,
       "reviews": 54,
       "hours": "10:00-21:00",
-      "recent": "리뷰 이벤트 종료",
+      "recent": "법인 견적 상담 진행",
       "address": "수원 영통구 세권로 246"
      },
      {
@@ -1319,10 +1319,10 @@ var SAMPLE =   {
     "lng": 127.030205,
     "activities": {
      "visit": true,
-     "place": false,
-     "photo": false,
-     "blog": false,
-     "review": false
+     "proposal": false,
+     "quote": false,
+     "contract": false,
+     "activation": false
     },
     "competitors": [
      {
@@ -1342,7 +1342,7 @@ var SAMPLE =   {
       "rating": 4.0,
       "reviews": 210,
       "hours": "10:00-21:00",
-      "recent": "리뷰 이벤트 종료",
+      "recent": "법인 견적 상담 진행",
       "address": "수원 팔달구 경수대로446번길 56"
      },
      {
@@ -1400,10 +1400,10 @@ var SAMPLE =   {
     "lng": 127.108114,
     "activities": {
      "visit": true,
-     "place": true,
-     "photo": true,
-     "blog": false,
-     "review": true
+     "proposal": true,
+     "quote": true,
+     "contract": false,
+     "activation": true
     },
     "competitors": [
      {
@@ -1433,7 +1433,7 @@ var SAMPLE =   {
       "rating": 3.7,
       "reviews": 128,
       "hours": "10:00-19:30",
-      "recent": "방문 리뷰 이벤트 진행",
+      "recent": "법인 회선 견적 안내 중",
       "address": "성남 분당구 불정로77번길 1"
      },
      {
@@ -1491,10 +1491,10 @@ var SAMPLE =   {
     "lng": 128.677627,
     "activities": {
      "visit": true,
-     "place": false,
-     "photo": false,
-     "blog": false,
-     "review": false
+     "proposal": false,
+     "quote": false,
+     "contract": false,
+     "activation": false
     },
     "competitors": [
      {
@@ -1534,7 +1534,7 @@ var SAMPLE =   {
       "rating": 4.7,
       "reviews": 96,
       "hours": "10:00-20:00",
-      "recent": "리뷰 이벤트 종료",
+      "recent": "법인 견적 상담 진행",
       "address": "창원 성산구 비음로27번길"
      },
      {
@@ -1902,7 +1902,7 @@ var UPLUS_SAMPLE =   {
     "lat": 35.123156,
     "lng": 126.804794,
     "hours": "10:00-20:00",
-    "note": "소상공인 상담",
+    "note": "법인 상담",
     "address": "광주 광산구 서도산길50번길"
    }
   ],
@@ -1931,7 +1931,7 @@ var UPLUS_SAMPLE =   {
     "lat": 35.219875,
     "lng": 126.819415,
     "hours": "10:00-19:30",
-    "note": "소상공인 상담",
+    "note": "법인 상담",
     "address": "광주 북구 비아로62번길 12"
    }
   ],
@@ -1951,7 +1951,7 @@ var UPLUS_SAMPLE =   {
     "lat": 37.507771,
     "lng": 127.036703,
     "hours": "09:30-19:30",
-    "note": "소상공인 상담",
+    "note": "법인 상담",
     "address": "서울 강남구 봉은사로38길 12"
    },
    {
@@ -1980,7 +1980,7 @@ var UPLUS_SAMPLE =   {
     "lat": 37.551789,
     "lng": 126.922855,
     "hours": "10:00-20:00",
-    "note": "소상공인 상담",
+    "note": "법인 상담",
     "address": "서울 마포구 와우산로19길 6-11"
    },
    {
@@ -2036,7 +2036,7 @@ var UPLUS_SAMPLE =   {
     "lat": 35.137585,
     "lng": 129.099928,
     "hours": "10:00-20:00",
-    "note": "소상공인 상담",
+    "note": "법인 상담",
     "address": "부산 해운대구 수영로 311"
    }
   ],
@@ -2065,7 +2065,7 @@ var UPLUS_SAMPLE =   {
     "lat": 35.175809,
     "lng": 129.03725,
     "hours": "10:00-19:30",
-    "note": "소상공인 상담",
+    "note": "법인 상담",
     "address": "부산 부산진구 당감로109번길"
    }
   ],
@@ -2085,7 +2085,7 @@ var UPLUS_SAMPLE =   {
     "lat": 37.387476,
     "lng": 126.663672,
     "hours": "09:30-19:30",
-    "note": "소상공인 상담",
+    "note": "법인 상담",
     "address": "인천 연수구 송도과학로27번길 55"
    },
    {
@@ -2114,7 +2114,7 @@ var UPLUS_SAMPLE =   {
     "lat": 37.507315,
     "lng": 126.719829,
     "hours": "10:00-20:00",
-    "note": "소상공인 상담",
+    "note": "법인 상담",
     "address": "인천 부평구 길주로520"
    },
    {
@@ -2170,7 +2170,7 @@ var UPLUS_SAMPLE =   {
     "lat": 35.875963,
     "lng": 128.561314,
     "hours": "10:00-20:00",
-    "note": "소상공인 상담",
+    "note": "법인 상담",
     "address": "대구 수성구 문화로 261"
    }
   ],
@@ -2199,7 +2199,7 @@ var UPLUS_SAMPLE =   {
     "lat": 35.846048,
     "lng": 128.537421,
     "hours": "10:00-19:30",
-    "note": "소상공인 상담",
+    "note": "법인 상담",
     "address": "대구 달서구 와룡로 150"
    }
   ],
@@ -2219,7 +2219,7 @@ var UPLUS_SAMPLE =   {
     "lat": 36.357459,
     "lng": 127.352347,
     "hours": "09:30-19:30",
-    "note": "소상공인 상담",
+    "note": "법인 상담",
     "address": "대전 유성구 문화원로146번길 7-14"
    },
    {
@@ -2248,7 +2248,7 @@ var UPLUS_SAMPLE =   {
     "lat": 36.351543,
     "lng": 127.380531,
     "hours": "10:00-20:00",
-    "note": "소상공인 상담",
+    "note": "법인 상담",
     "address": "대전 서구 둔산로 59"
    },
    {
@@ -2304,7 +2304,7 @@ var UPLUS_SAMPLE =   {
     "lat": 35.590956,
     "lng": 129.301912,
     "hours": "10:00-20:00",
-    "note": "소상공인 상담",
+    "note": "법인 상담",
     "address": "울산 남구 성동길"
    }
   ],
@@ -2333,7 +2333,7 @@ var UPLUS_SAMPLE =   {
     "lat": 35.556417,
     "lng": 129.34163,
     "hours": "10:00-19:30",
-    "note": "소상공인 상담",
+    "note": "법인 상담",
     "address": "울산 남구 화합로 340"
    }
   ],
@@ -2353,7 +2353,7 @@ var UPLUS_SAMPLE =   {
     "lat": 37.24842,
     "lng": 127.078861,
     "hours": "09:30-19:30",
-    "note": "소상공인 상담",
+    "note": "법인 상담",
     "address": "수원 영통구 청명로 7"
    },
    {
@@ -2382,7 +2382,7 @@ var UPLUS_SAMPLE =   {
     "lat": 37.265068,
     "lng": 127.029484,
     "hours": "10:00-20:00",
-    "note": "소상공인 상담",
+    "note": "법인 상담",
     "address": "수원 팔달구 경수대로446번길 56"
    },
    {
@@ -2438,7 +2438,7 @@ var UPLUS_SAMPLE =   {
     "lat": 37.420094,
     "lng": 127.12661,
     "hours": "10:00-20:00",
-    "note": "소상공인 상담",
+    "note": "법인 상담",
     "address": "성남 분당구 성남대로 997"
    }
   ],
@@ -2467,7 +2467,7 @@ var UPLUS_SAMPLE =   {
     "lat": 35.229116,
     "lng": 128.71175,
     "hours": "10:00-19:30",
-    "note": "소상공인 상담",
+    "note": "법인 상담",
     "address": "창원 성산구 육교"
    }
   ]
@@ -2483,12 +2483,15 @@ var UPLUS_SAMPLE =   {
   var KEY = 'lgu.plan1.v1';
   var KST = 'Asia/Seoul';
   var ACTS = [
-    { key: 'visit', label: '방문 상담', desc: '현장 방문 · 대표 상담' },
-    { key: 'place', label: '플레이스 정보', desc: '등록 · 영업시간 · 메뉴 정비' },
-    { key: 'photo', label: '사진 등록', desc: '매장 · 시공 사진 업로드' },
-    { key: 'blog', label: '블로그 포스팅', desc: '키워드 글 1건 발행' },
-    { key: 'review', label: '리뷰 안내', desc: '방문 고객 리뷰 요청' }
+    { key: 'visit', label: '방문상담', desc: '대표·담당자 방문 상담' },
+    { key: 'proposal', label: '제안서 전달', desc: '법인 요금제·상품 제안서 전달' },
+    { key: 'quote', label: '견적 제출', desc: '회선·단말 견적서 제출' },
+    { key: 'contract', label: '계약 검토', desc: '약정 조건·계약서 검토' },
+    { key: 'activation', label: '개통 완료', desc: '회선 개통 · 서비스 확인' }
   ];
+  // 이전 버전(소상공인 마케팅 활동) 저장값을 법인 영업 활동으로 옮긴다.
+  var LEGACY_ACT = { place: 'proposal', photo: 'quote', blog: 'contract', review: 'activation' };
+  var LEGACY_LABEL = { '방문 상담': '방문상담', '플레이스 정보': '제안서 전달', '사진 등록': '견적 제출', '블로그 포스팅': '계약 검토', '리뷰 안내': '개통 완료' };
   var TONES = { formal: '정중형', concise: '간결형', guide: '안내형' };
 
   /* ---------- 유틸 ---------- */
@@ -2636,7 +2639,10 @@ var UPLUS_SAMPLE =   {
         };
       }) : []
     };
-    ACTS.forEach(function (a) { norm.activities[a.key] = !!acts[a.key]; });
+    ACTS.forEach(function (a) {
+      var oldKey = Object.keys(LEGACY_ACT).filter(function (k) { return LEGACY_ACT[k] === a.key; })[0] || '';
+      norm.activities[a.key] = acts[a.key] != null ? !!acts[a.key] : !!(oldKey && acts[oldKey]);
+    });
     if (!isFinite(norm.lat)) norm.lat = null;
     if (!isFinite(norm.lng)) norm.lng = null;
     return norm;
@@ -3426,7 +3432,7 @@ var UPLUS_SAMPLE =   {
         '<div class="cc-act">' + ACTS.map(function (a) {
           return '<span class="' + (c.activities[a.key] ? 'dot-on' : 'dot-off') + '">' + esc(a.label) + '</span>';
         }).join('') + '</div>' +
-        '<div class="cc-meta" style="margin-top:6px">현장활동 ' + done + '/5 완료</div></article>';
+        '<div class="cc-meta" style="margin-top:6px">영업활동 ' + done + '/5 완료</div></article>';
     }).join('') || '<p class="muted">조건에 맞는 업체가 없습니다.</p>';
 
     setText('listCount', rows.length + '개 업체 표시 · 전체 ' + state.companies.length + '개');
@@ -3905,7 +3911,7 @@ var UPLUS_SAMPLE =   {
     var ul = $('activityLog');
     if (!state.log.length) { ul.innerHTML = '<li class="muted">아직 체크 기록이 없습니다.</li>'; return; }
     ul.innerHTML = state.log.slice(0, 12).map(function (l) {
-      return '<li><time>' + esc(fmtKstShort(l.at)) + '</time><span>' + esc(l.company) + ' · ' + esc(l.label) +
+      return '<li><time>' + esc(fmtKstShort(l.at)) + '</time><span>' + esc(l.company) + ' · ' + esc(LEGACY_LABEL[l.label] || l.label) +
         ' <b style="color:' + (l.on ? 'var(--green)' : 'var(--muted)') + '">' + (l.on ? '완료' : '해제') + '</b></span></li>';
     }).join('');
   }
@@ -3924,7 +3930,7 @@ var UPLUS_SAMPLE =   {
   }
 
   /* ---------- 데이터: CSV ---------- */
-  var CSV_HEAD = ['업체명', '업종', '지역', '주소', '규모(인)', '담당팀', '상태', '현재통신사', '약정만료', '회선수', '영업단계', '방문', '플레이스활동', '사진등록', '블로그활동', '리뷰안내', '위도', '경도', '신규'];
+  var CSV_HEAD = ['업체명', '업종', '지역', '주소', '규모(인)', '담당팀', '상태', '현재통신사', '약정만료', '회선수', '영업단계', '방문상담', '제안서전달', '견적제출', '계약검토', '개통완료', '위도', '경도', '신규'];
 
   function q(v) {
     v = String(v == null ? '' : v);
@@ -3937,10 +3943,10 @@ var UPLUS_SAMPLE =   {
         c.name, c.industry, c.region, c.address || '', c.size, c.team, c.status,
         c.carrier || '', c.contractEnd || '', c.lines || '', c.stage || '',
         c.activities.visit ? '완료' : '미완료',
-        c.activities.place ? '완료' : '미완료',
-        c.activities.photo ? '완료' : '미완료',
-        c.activities.blog ? '완료' : '미완료',
-        c.activities.review ? '완료' : '미완료',
+        c.activities.proposal ? '완료' : '미완료',
+        c.activities.quote ? '완료' : '미완료',
+        c.activities.contract ? '완료' : '미완료',
+        c.activities.activation ? '완료' : '미완료',
         c.lat == null ? '' : c.lat,
         c.lng == null ? '' : c.lng,
         c.isNew ? '예' : ''
@@ -4119,6 +4125,11 @@ var UPLUS_SAMPLE =   {
     '블로그순위': 'blogRank', '블로그': 'blogRank',
     '전주대비': 'rankChange', '순위변동': 'rankChange',
     '방문': 'visit', '방문상담': 'visit',
+    '제안서전달': 'proposal', '제안서': 'proposal',
+    '견적제출': 'quote', '견적서': 'quote',
+    '계약검토': 'contract', '계약서검토': 'contract',
+    '개통완료': 'activation', '개통': 'activation',
+    // 예전 양식(플레이스활동·사진등록·블로그활동·리뷰안내)으로 올린 파일도 계속 읽는다.
     '플레이스활동': 'placeAct', '사진등록': 'photo', '사진': 'photo',
     '블로그활동': 'blogAct', '리뷰안내': 'review', '리뷰': 'review',
     '위도': 'lat', '경도': 'lng',
@@ -4215,16 +4226,20 @@ var UPLUS_SAMPLE =   {
       if (bt != null) c.blogTop = bt;
       var rc = idx.rankChange != null ? numCell('rankChange', '전주대비') : null;
       if (rc != null) c.rankChange = rc;
-      var aVisit = idx.visit != null ? knownCell('visit', '방문') : null;
+      var aVisit = idx.visit != null ? knownCell('visit', '방문상담') : null;
       if (aVisit != null) c.activities.visit = aVisit;
-      var aPlace = idx.placeAct != null ? knownCell('placeAct', '플레이스활동') : null;
-      if (aPlace != null) c.activities.place = aPlace;
-      var aPhoto = idx.photo != null ? knownCell('photo', '사진등록') : null;
-      if (aPhoto != null) c.activities.photo = aPhoto;
-      var aBlog = idx.blogAct != null ? knownCell('blogAct', '블로그활동') : null;
-      if (aBlog != null) c.activities.blog = aBlog;
-      var aReview = idx.review != null ? knownCell('review', '리뷰안내') : null;
-      if (aReview != null) c.activities.review = aReview;
+      var aProposal = idx.proposal != null ? knownCell('proposal', '제안서전달') : null;
+      if (aProposal == null && idx.placeAct != null) aProposal = knownCell('placeAct', '플레이스활동');
+      if (aProposal != null) c.activities.proposal = aProposal;
+      var aQuote = idx.quote != null ? knownCell('quote', '견적제출') : null;
+      if (aQuote == null && idx.photo != null) aQuote = knownCell('photo', '사진등록');
+      if (aQuote != null) c.activities.quote = aQuote;
+      var aContract = idx.contract != null ? knownCell('contract', '계약검토') : null;
+      if (aContract == null && idx.blogAct != null) aContract = knownCell('blogAct', '블로그활동');
+      if (aContract != null) c.activities.contract = aContract;
+      var aActivation = idx.activation != null ? knownCell('activation', '개통완료') : null;
+      if (aActivation == null && idx.review != null) aActivation = knownCell('review', '리뷰안내');
+      if (aActivation != null) c.activities.activation = aActivation;
       // 신규 표시: 파일의 '신규' 열이 있으면 그 값을 따르고, 없으면 새로 추가된 행도 신규로 표시하지 않는다.
       if (idx.isNew != null && cell(r, idx.isNew) !== '') {
         var nv = cell(r, idx.isNew);
@@ -4376,7 +4391,7 @@ var UPLUS_SAMPLE =   {
     var box = $('restorePreview');
     box.hidden = false;
     box.innerHTML = '<b>업체 · 활동 데이터를 샘플 18곳으로 되돌릴까요?</b>' +
-      '<div class="muted" style="margin-top:4px">현재 업체 목록·현장활동 체크·최근 기록이 사라집니다. 즐겨찾기·생성 이력·매장 정보는 유지됩니다. 필요하면 먼저 JSON 백업을 받아 두세요.</div>' +
+      '<div class="muted" style="margin-top:4px">현재 업체 목록·영업활동 체크·최근 기록이 사라집니다. 즐겨찾기·생성 이력·매장 정보는 유지됩니다. 필요하면 먼저 JSON 백업을 받아 두세요.</div>' +
       '<div class="btn-row"><button type="button" class="btn danger" id="applyReset">초기화 실행</button>' +
       '<button type="button" class="btn" id="cancelReset">취소</button></div>';
     $('applyReset').addEventListener('click', function () {
@@ -4521,7 +4536,7 @@ var UPLUS_SAMPLE =   {
     $('ktToggle').addEventListener('click', carrierToggleHandler('KT'));
     $('sktToggle').addEventListener('click', carrierToggleHandler('SKT'));
 
-    // 현장활동
+    // 영업활동
     $('activityCompany').addEventListener('change', renderChecks);
     $('activityChecks').addEventListener('click', function (e) {
       var b = e.target.closest('[data-act]');
