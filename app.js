@@ -7,7 +7,7 @@ var SAMPLE = {
    "industry": "요식업",
    "region": "광주 광산구",
    "size": 12,
-   "team": "광주수완팀",
+   "team": "광주팀",
    "status": "정상",
    "place": true,
    "localRank": 3,
@@ -27,48 +27,57 @@ var SAMPLE = {
    "competitors": [
     {
      "name": "KT 수완점",
-     "lat": 35.17905,
-     "lng": 126.830498,
-     "rating": 4.0,
-     "reviews": 164,
+     "lat": 35.178892,
+     "lng": 126.831572,
+     "rating": 3.6,
+     "reviews": 28,
      "hours": "10:00-19:30",
      "recent": "결합 할인 안내 중"
     },
     {
      "name": "SKT 수완중앙점",
-     "lat": 35.17641,
-     "lng": 126.832276,
+     "lat": 35.175183,
+     "lng": 126.833217,
      "rating": 3.9,
-     "reviews": 96,
-     "hours": "09:30-19:00",
-     "recent": "결합 할인 안내 중"
-    },
-    {
-     "name": "KT 수완역전점",
-     "lat": 35.17835,
-     "lng": 126.833845,
-     "rating": 4.3,
-     "reviews": 164,
-     "hours": "09:30-19:00",
+     "reviews": 72,
+     "hours": "10:00-21:00",
      "recent": "공시지원금 상향 안내"
     },
     {
-     "name": "SKT 수완2호점",
-     "lat": 35.174245,
-     "lng": 126.836479,
-     "rating": 4.1,
-     "reviews": 72,
-     "hours": "10:00-21:00",
+     "name": "KT 수완역전점",
+     "lat": 35.180746,
+     "lng": 126.822879,
+     "rating": 4.2,
+     "reviews": 128,
+     "hours": "10:00-19:00",
      "recent": "방문 리뷰 이벤트 진행"
     },
     {
-     "name": "알뜰폰 수완점",
-     "lat": 35.170207,
-     "lng": 126.825517,
-     "rating": 3.7,
+     "name": "SKT 하남점",
+     "lat": 35.163396,
+     "lng": 126.818041,
+     "rating": 4.5,
+     "reviews": 248,
+     "hours": "09:30-19:00",
+     "recent": "신규 개통 이벤트 진행 중"
+    },
+    {
+     "name": "알뜰폰 하남점",
+     "lat": 35.174559,
+     "lng": 126.869432,
+     "rating": 4.8,
      "reviews": 54,
      "hours": "10:00-20:00",
-     "recent": "리뷰 이벤트 종료"
+     "recent": "기기 변경 프로모션 안내"
+    },
+    {
+     "name": "KT 하남역점",
+     "lat": 35.237624,
+     "lng": 126.864388,
+     "rating": 3.8,
+     "reviews": 118,
+     "hours": "10:00-19:30",
+     "recent": "사은품 증정 이벤트"
     }
    ]
   },
@@ -78,7 +87,7 @@ var SAMPLE = {
    "industry": "헬스장",
    "region": "광주 북구",
    "size": 8,
-   "team": "광주첨단팀",
+   "team": "광주팀",
    "status": "정상",
    "place": true,
    "localRank": 5,
@@ -98,58 +107,138 @@ var SAMPLE = {
    "competitors": [
     {
      "name": "KT 첨단점",
-     "lat": 35.220534,
-     "lng": 126.848792,
-     "rating": 4.4,
-     "reviews": 72,
+     "lat": 35.221778,
+     "lng": 126.849539,
+     "rating": 4.3,
+     "reviews": 118,
      "hours": "09:30-19:00",
-     "recent": "결합 할인 안내 중"
-    },
-    {
-     "name": "SKT 첨단중앙점",
-     "lat": 35.22278,
-     "lng": 126.844996,
-     "rating": 4.6,
-     "reviews": 28,
-     "hours": "10:00-19:00",
      "recent": "신규 개통 이벤트 진행 중"
     },
     {
-     "name": "KT 첨단역전점",
-     "lat": 35.221435,
-     "lng": 126.842879,
-     "rating": 4.8,
-     "reviews": 128,
-     "hours": "10:00-21:00",
-     "recent": "결합 할인 안내 중"
-    },
-    {
-     "name": "SKT 첨단2호점",
-     "lat": 35.218645,
-     "lng": 126.840542,
-     "rating": 3.6,
+     "name": "SKT 첨단중앙점",
+     "lat": 35.217862,
+     "lng": 126.850122,
+     "rating": 4.6,
      "reviews": 210,
-     "hours": "09:30-19:00",
-     "recent": "결합 할인 안내 중"
+     "hours": "10:00-20:00",
+     "recent": "기기 변경 프로모션 안내"
     },
     {
-     "name": "알뜰폰 첨단점",
-     "lat": 35.228493,
-     "lng": 126.851422,
-     "rating": 4.1,
-     "reviews": 118,
+     "name": "KT 첨단역전점",
+     "lat": 35.225183,
+     "lng": 126.841575,
+     "rating": 3.6,
+     "reviews": 41,
+     "hours": "10:00-19:30",
+     "recent": "사은품 증정 이벤트"
+    },
+    {
+     "name": "SKT 용두점",
+     "lat": 35.209168,
+     "lng": 126.832081,
+     "rating": 3.9,
+     "reviews": 96,
      "hours": "10:00-21:00",
+     "recent": "리뷰 이벤트 종료"
+    },
+    {
+     "name": "알뜰폰 용두점",
+     "lat": 35.210595,
+     "lng": 126.885255,
+     "rating": 4.2,
+     "reviews": 164,
+     "hours": "10:00-19:00",
      "recent": "신규 매장 오픈 안내"
     }
    ]
   },
   {
    "id": "c03",
-   "name": "(주)전주한옥베이커리",
+   "name": "(주)강남테크",
+   "industry": "IT서비스",
+   "region": "서울 강남구",
+   "size": 32,
+   "team": "서울팀",
+   "status": "주의",
+   "place": true,
+   "localRank": 18,
+   "blogRank": 12,
+   "blogTop": 1,
+   "rankChange": -3,
+   "isNew": false,
+   "lat": 37.5006,
+   "lng": 127.0364,
+   "activities": {
+    "visit": true,
+    "place": true,
+    "photo": false,
+    "blog": true,
+    "review": false
+   },
+   "competitors": [
+    {
+     "name": "KT 역삼점",
+     "lat": 37.501404,
+     "lng": 127.038676,
+     "rating": 3.7,
+     "reviews": 28,
+     "hours": "10:00-21:00",
+     "recent": "리뷰 이벤트 종료"
+    },
+    {
+     "name": "SKT 역삼중앙점",
+     "lat": 37.497482,
+     "lng": 127.03815,
+     "rating": 4.0,
+     "reviews": 72,
+     "hours": "10:00-19:00",
+     "recent": "신규 매장 오픈 안내"
+    },
+    {
+     "name": "KT 역삼역전점",
+     "lat": 37.506186,
+     "lng": 127.031651,
+     "rating": 4.3,
+     "reviews": 128,
+     "hours": "09:30-19:00",
+     "recent": "결합 할인 안내 중"
+    },
+    {
+     "name": "SKT 선릉점",
+     "lat": 37.492325,
+     "lng": 127.017584,
+     "rating": 4.6,
+     "reviews": 248,
+     "hours": "10:00-20:00",
+     "recent": "공시지원금 상향 안내"
+    },
+    {
+     "name": "알뜰폰 선릉점",
+     "lat": 37.483944,
+     "lng": 127.071341,
+     "rating": 3.6,
+     "reviews": 54,
+     "hours": "10:00-19:30",
+     "recent": "방문 리뷰 이벤트 진행"
+    },
+    {
+     "name": "KT 선릉역점",
+     "lat": 37.542434,
+     "lng": 127.101518,
+     "rating": 3.9,
+     "reviews": 118,
+     "hours": "10:00-21:00",
+     "recent": "신규 개통 이벤트 진행 중"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "name": "(주)홍대베이커리",
    "industry": "베이커리",
-   "region": "전주 완산구",
+   "region": "서울 마포구",
    "size": 15,
-   "team": "전주팀",
+   "team": "서울팀",
    "status": "정상",
    "place": true,
    "localRank": 2,
@@ -157,8 +246,8 @@ var SAMPLE = {
    "blogTop": 8,
    "rankChange": 0,
    "isNew": false,
-   "lat": 35.811467,
-   "lng": 127.113927,
+   "lat": 37.5547,
+   "lng": 126.9227,
    "activities": {
     "visit": true,
     "place": true,
@@ -168,130 +257,59 @@ var SAMPLE = {
    },
    "competitors": [
     {
-     "name": "KT 완산점",
-     "lat": 35.81094,
-     "lng": 127.115788,
-     "rating": 3.9,
-     "reviews": 28,
-     "hours": "10:00-19:00",
+     "name": "KT 서교점",
+     "lat": 37.555239,
+     "lng": 126.924943,
+     "rating": 4.4,
+     "reviews": 118,
+     "hours": "10:00-20:00",
      "recent": "공시지원금 상향 안내"
     },
     {
-     "name": "SKT 완산중앙점",
-     "lat": 35.813779,
-     "lng": 127.112176,
-     "rating": 4.0,
-     "reviews": 128,
-     "hours": "10:00-20:00",
+     "name": "SKT 서교중앙점",
+     "lat": 37.551511,
+     "lng": 126.923318,
+     "rating": 4.7,
+     "reviews": 210,
+     "hours": "10:00-19:30",
      "recent": "방문 리뷰 이벤트 진행"
     },
     {
-     "name": "KT 완산역전점",
-     "lat": 35.814965,
-     "lng": 127.111657,
-     "rating": 4.4,
-     "reviews": 210,
-     "hours": "09:30-19:00",
-     "recent": "사은품 증정 이벤트"
+     "name": "KT 서교역전점",
+     "lat": 37.561152,
+     "lng": 126.91945,
+     "rating": 3.7,
+     "reviews": 41,
+     "hours": "10:00-21:00",
+     "recent": "신규 개통 이벤트 진행 중"
     },
     {
-     "name": "SKT 완산2호점",
-     "lat": 35.812803,
-     "lng": 127.12097,
-     "rating": 4.7,
-     "reviews": 28,
-     "hours": "10:00-19:30",
+     "name": "SKT 합정점",
+     "lat": 37.550157,
+     "lng": 126.901801,
+     "rating": 4.0,
+     "reviews": 96,
+     "hours": "10:00-19:00",
      "recent": "기기 변경 프로모션 안내"
     },
     {
-     "name": "알뜰폰 완산점",
-     "lat": 35.819466,
-     "lng": 127.117659,
-     "rating": 4.2,
-     "reviews": 118,
-     "hours": "09:30-19:00",
-     "recent": "신규 개통 이벤트 진행 중"
-    }
-   ]
-  },
-  {
-   "id": "c04",
-   "name": "(주)안산테크",
-   "industry": "IT서비스",
-   "region": "안산 단원구",
-   "size": 32,
-   "team": "안산팀",
-   "status": "주의",
-   "place": true,
-   "localRank": 18,
-   "blogRank": 12,
-   "blogTop": 1,
-   "rankChange": -3,
-   "isNew": false,
-   "lat": 37.318274,
-   "lng": 126.830617,
-   "activities": {
-    "visit": true,
-    "place": true,
-    "photo": false,
-    "blog": false,
-    "review": false
-   },
-   "competitors": [
-    {
-     "name": "KT 단원점",
-     "lat": 37.31974,
-     "lng": 126.831229,
-     "rating": 4.6,
-     "reviews": 248,
-     "hours": "10:00-19:30",
-     "recent": "사은품 증정 이벤트"
-    },
-    {
-     "name": "SKT 단원중앙점",
-     "lat": 37.315691,
-     "lng": 126.831361,
-     "rating": 3.9,
-     "reviews": 118,
-     "hours": "10:00-19:30",
-     "recent": "신규 매장 오픈 안내"
-    },
-    {
-     "name": "KT 단원역전점",
-     "lat": 37.320757,
-     "lng": 126.826408,
-     "rating": 3.8,
-     "reviews": 248,
-     "hours": "10:00-19:00",
-     "recent": "공시지원금 상향 안내"
-    },
-    {
-     "name": "SKT 단원2호점",
-     "lat": 37.323439,
-     "lng": 126.826048,
-     "rating": 4.6,
-     "reviews": 28,
-     "hours": "10:00-20:00",
-     "recent": "결합 할인 안내 중"
-    },
-    {
-     "name": "알뜰폰 단원점",
-     "lat": 37.316606,
-     "lng": 126.840945,
-     "rating": 4.4,
+     "name": "알뜰폰 합정점",
+     "lat": 37.532397,
+     "lng": 126.95184,
+     "rating": 4.3,
      "reviews": 164,
-     "hours": "10:00-19:30",
-     "recent": "리뷰 이벤트 종료"
+     "hours": "09:30-19:00",
+     "recent": "사은품 증정 이벤트"
     }
    ]
   },
   {
    "id": "c05",
-   "name": "(주)수완카페로스터리",
+   "name": "(주)해운대카페",
    "industry": "카페",
-   "region": "광주 광산구",
+   "region": "부산 해운대구",
    "size": 6,
-   "team": "광주수완팀",
+   "team": "부산팀",
    "status": "정상",
    "place": true,
    "localRank": 4,
@@ -299,70 +317,79 @@ var SAMPLE = {
    "blogTop": 4,
    "rankChange": 1,
    "isNew": true,
-   "lat": 35.176036,
-   "lng": 126.830292,
+   "lat": 35.1631,
+   "lng": 129.1636,
    "activities": {
     "visit": true,
     "place": true,
     "photo": true,
     "blog": false,
-    "review": false
+    "review": true
    },
    "competitors": [
     {
-     "name": "KT 수완점",
-     "lat": 35.176393,
-     "lng": 126.828464,
-     "rating": 4.0,
-     "reviews": 54,
-     "hours": "09:30-19:00",
-     "recent": "방문 리뷰 이벤트 진행"
+     "name": "KT 우동점",
+     "lat": 35.163354,
+     "lng": 129.16562,
+     "rating": 3.8,
+     "reviews": 28,
+     "hours": "10:00-19:00",
+     "recent": "기기 변경 프로모션 안내"
     },
     {
-     "name": "SKT 수완중앙점",
-     "lat": 35.177634,
-     "lng": 126.832987,
+     "name": "SKT 우동중앙점",
+     "lat": 35.160012,
+     "lng": 129.163059,
      "rating": 4.1,
-     "reviews": 164,
-     "hours": "10:00-21:00",
-     "recent": "기기 변경 프로모션 안내"
+     "reviews": 72,
+     "hours": "09:30-19:00",
+     "recent": "사은품 증정 이벤트"
     },
     {
-     "name": "KT 수완역전점",
-     "lat": 35.179625,
-     "lng": 126.827407,
-     "rating": 4.5,
-     "reviews": 248,
-     "hours": "10:00-19:00",
-     "recent": "방문 리뷰 이벤트 진행"
-    },
-    {
-     "name": "SKT 수완2호점",
-     "lat": 35.180275,
-     "lng": 126.836485,
+     "name": "KT 우동역전점",
+     "lat": 35.170095,
+     "lng": 129.162057,
      "rating": 4.4,
-     "reviews": 248,
-     "hours": "10:00-19:00",
-     "recent": "기기 변경 프로모션 안내"
+     "reviews": 128,
+     "hours": "10:00-20:00",
+     "recent": "리뷰 이벤트 종료"
     },
     {
-     "name": "알뜰폰 수완점",
-     "lat": 35.181194,
-     "lng": 126.838374,
+     "name": "SKT 센텀점",
+     "lat": 35.16253,
+     "lng": 129.142355,
+     "rating": 4.7,
+     "reviews": 248,
+     "hours": "10:00-19:30",
+     "recent": "신규 매장 오픈 안내"
+    },
+    {
+     "name": "알뜰폰 센텀점",
+     "lat": 35.136301,
+     "lng": 129.184749,
      "rating": 3.7,
-     "reviews": 164,
+     "reviews": 54,
      "hours": "10:00-21:00",
+     "recent": "결합 할인 안내 중"
+    },
+    {
+     "name": "KT 센텀역점",
+     "lat": 35.178377,
+     "lng": 129.242434,
+     "rating": 4.0,
+     "reviews": 118,
+     "hours": "10:00-19:00",
      "recent": "공시지원금 상향 안내"
     }
    ]
   },
   {
    "id": "c06",
-   "name": "(주)광주뷰티랩",
+   "name": "(주)서면뷰티랩",
    "industry": "미용실",
-   "region": "광주 서구",
+   "region": "부산 부산진구",
    "size": 9,
-   "team": "광주수완팀",
+   "team": "부산팀",
    "status": "정상",
    "place": true,
    "localRank": 6,
@@ -370,58 +397,58 @@ var SAMPLE = {
    "blogTop": 2,
    "rankChange": -1,
    "isNew": false,
-   "lat": 35.153419,
-   "lng": 126.889026,
+   "lat": 35.1577,
+   "lng": 129.0594,
    "activities": {
     "visit": true,
     "place": true,
     "photo": true,
-    "blog": true,
+    "blog": false,
     "review": false
    },
    "competitors": [
     {
-     "name": "KT 상무점",
-     "lat": 35.153738,
-     "lng": 126.887755,
-     "rating": 4.0,
-     "reviews": 248,
-     "hours": "10:00-19:30",
-     "recent": "기기 변경 프로모션 안내"
-    },
-    {
-     "name": "SKT 상무중앙점",
-     "lat": 35.151187,
-     "lng": 126.88933,
+     "name": "KT 부전점",
+     "lat": 35.156865,
+     "lng": 129.06213,
      "rating": 4.5,
-     "reviews": 210,
-     "hours": "10:00-19:00",
-     "recent": "신규 매장 오픈 안내"
-    },
-    {
-     "name": "KT 상무역전점",
-     "lat": 35.152618,
-     "lng": 126.884742,
-     "rating": 3.9,
      "reviews": 118,
-     "hours": "10:00-21:00",
-     "recent": "신규 개통 이벤트 진행 중"
-    },
-    {
-     "name": "SKT 상무2호점",
-     "lat": 35.157125,
-     "lng": 126.883607,
-     "rating": 4.3,
-     "reviews": 248,
      "hours": "10:00-19:30",
      "recent": "신규 매장 오픈 안내"
     },
     {
-     "name": "알뜰폰 상무점",
-     "lat": 35.155428,
-     "lng": 126.879505,
-     "rating": 4.7,
+     "name": "SKT 부전중앙점",
+     "lat": 35.154079,
+     "lng": 129.058715,
+     "rating": 4.8,
+     "reviews": 210,
+     "hours": "10:00-21:00",
+     "recent": "결합 할인 안내 중"
+    },
+    {
+     "name": "KT 부전역전점",
+     "lat": 35.164088,
+     "lng": 129.060514,
+     "rating": 3.8,
      "reviews": 41,
+     "hours": "10:00-19:00",
+     "recent": "공시지원금 상향 안내"
+    },
+    {
+     "name": "SKT 전포점",
+     "lat": 35.16034,
+     "lng": 129.039236,
+     "rating": 4.1,
+     "reviews": 96,
+     "hours": "09:30-19:00",
+     "recent": "방문 리뷰 이벤트 진행"
+    },
+    {
+     "name": "알뜰폰 전포점",
+     "lat": 35.126988,
+     "lng": 129.073324,
+     "rating": 4.4,
+     "reviews": 164,
      "hours": "10:00-20:00",
      "recent": "신규 개통 이벤트 진행 중"
     }
@@ -429,11 +456,11 @@ var SAMPLE = {
   },
   {
    "id": "c07",
-   "name": "(주)전주모터스",
+   "name": "(주)송도모터스",
    "industry": "자동차 정비",
-   "region": "전주 덕진구",
+   "region": "인천 연수구",
    "size": 21,
-   "team": "전주팀",
+   "team": "인천팀",
    "status": "미노출",
    "place": false,
    "localRank": null,
@@ -441,8 +468,8 @@ var SAMPLE = {
    "blogTop": 0,
    "rankChange": 0,
    "isNew": false,
-   "lat": 35.84464,
-   "lng": 127.128967,
+   "lat": 37.3825,
+   "lng": 126.6566,
    "activities": {
     "visit": true,
     "place": false,
@@ -452,59 +479,68 @@ var SAMPLE = {
    },
    "competitors": [
     {
-     "name": "KT 덕진점",
-     "lat": 35.84365,
-     "lng": 127.12882,
-     "rating": 4.2,
-     "reviews": 118,
-     "hours": "10:00-20:00",
-     "recent": "기기 변경 프로모션 안내"
-    },
-    {
-     "name": "SKT 덕진중앙점",
-     "lat": 35.845986,
-     "lng": 127.126074,
-     "rating": 3.8,
-     "reviews": 128,
-     "hours": "10:00-20:00",
-     "recent": "사은품 증정 이벤트"
-    },
-    {
-     "name": "KT 덕진역전점",
-     "lat": 35.846809,
-     "lng": 127.125132,
-     "rating": 4.7,
-     "reviews": 128,
-     "hours": "10:00-20:00",
-     "recent": "사은품 증정 이벤트"
-    },
-    {
-     "name": "SKT 덕진2호점",
-     "lat": 35.849196,
-     "lng": 127.123272,
+     "name": "KT 송도점",
+     "lat": 37.38141,
+     "lng": 126.659,
      "rating": 3.9,
-     "reviews": 54,
-     "hours": "10:00-21:00",
+     "reviews": 28,
+     "hours": "09:30-19:00",
      "recent": "방문 리뷰 이벤트 진행"
     },
     {
-     "name": "알뜰폰 덕진점",
-     "lat": 35.852531,
-     "lng": 127.126648,
-     "rating": 4.6,
-     "reviews": 54,
+     "name": "SKT 송도중앙점",
+     "lat": 37.379324,
+     "lng": 126.654787,
+     "rating": 4.2,
+     "reviews": 72,
+     "hours": "10:00-20:00",
+     "recent": "신규 개통 이벤트 진행 중"
+    },
+    {
+     "name": "KT 송도역전점",
+     "lat": 37.388746,
+     "lng": 126.659424,
+     "rating": 4.5,
+     "reviews": 128,
      "hours": "10:00-19:30",
-     "recent": "결합 할인 안내 중"
+     "recent": "기기 변경 프로모션 안내"
+    },
+    {
+     "name": "SKT 캠퍼스타운점",
+     "lat": 37.389007,
+     "lng": 126.637031,
+     "rating": 4.8,
+     "reviews": 248,
+     "hours": "10:00-21:00",
+     "recent": "사은품 증정 이벤트"
+    },
+    {
+     "name": "알뜰폰 캠퍼스타운점",
+     "lat": 37.35024,
+     "lng": 126.661763,
+     "rating": 3.8,
+     "reviews": 54,
+     "hours": "10:00-19:00",
+     "recent": "리뷰 이벤트 종료"
+    },
+    {
+     "name": "KT 캠퍼스타운역점",
+     "lat": 37.367385,
+     "lng": 126.738318,
+     "rating": 4.1,
+     "reviews": 118,
+     "hours": "09:30-19:00",
+     "recent": "신규 매장 오픈 안내"
     }
    ]
   },
   {
    "id": "c08",
-   "name": "(주)안산키즈스쿨",
+   "name": "(주)부평키즈스쿨",
    "industry": "교육",
-   "region": "안산 상록구",
+   "region": "인천 부평구",
    "size": 18,
-   "team": "안산팀",
+   "team": "인천팀",
    "status": "주의",
    "place": true,
    "localRank": 14,
@@ -512,8 +548,8 @@ var SAMPLE = {
    "blogTop": 1,
    "rankChange": 2,
    "isNew": false,
-   "lat": 37.297858,
-   "lng": 126.870919,
+   "lat": 37.5071,
+   "lng": 126.7219,
    "activities": {
     "visit": true,
     "place": true,
@@ -523,59 +559,59 @@ var SAMPLE = {
    },
    "competitors": [
     {
-     "name": "KT 상록점",
-     "lat": 37.298643,
-     "lng": 126.87196,
-     "rating": 4.4,
-     "reviews": 41,
-     "hours": "10:00-19:00",
+     "name": "KT 부평점",
+     "lat": 37.505803,
+     "lng": 126.72378,
+     "rating": 4.6,
+     "reviews": 118,
+     "hours": "10:00-21:00",
      "recent": "사은품 증정 이벤트"
     },
     {
-     "name": "SKT 상록중앙점",
-     "lat": 37.299936,
-     "lng": 126.86926,
-     "rating": 4.0,
-     "reviews": 118,
-     "hours": "10:00-21:00",
+     "name": "SKT 부평중앙점",
+     "lat": 37.504524,
+     "lng": 126.719077,
+     "rating": 3.6,
+     "reviews": 210,
+     "hours": "10:00-19:00",
      "recent": "리뷰 이벤트 종료"
     },
     {
-     "name": "KT 상록역전점",
-     "lat": 37.293771,
-     "lng": 126.870821,
-     "rating": 4.3,
-     "reviews": 72,
-     "hours": "09:30-19:00",
-     "recent": "기기 변경 프로모션 안내"
-    },
-    {
-     "name": "SKT 상록2호점",
-     "lat": 37.298527,
-     "lng": 126.87921,
-     "rating": 3.8,
-     "reviews": 96,
-     "hours": "10:00-21:00",
-     "recent": "신규 개통 이벤트 진행 중"
-    },
-    {
-     "name": "알뜰폰 상록점",
-     "lat": 37.302142,
-     "lng": 126.880236,
-     "rating": 4.6,
+     "name": "KT 부평역전점",
+     "lat": 37.512875,
+     "lng": 126.726274,
+     "rating": 3.9,
      "reviews": 41,
+     "hours": "09:30-19:00",
+     "recent": "신규 매장 오픈 안내"
+    },
+    {
+     "name": "SKT 산곡점",
+     "lat": 37.517132,
+     "lng": 126.704493,
+     "rating": 4.2,
+     "reviews": 96,
+     "hours": "10:00-20:00",
+     "recent": "결합 할인 안내 중"
+    },
+    {
+     "name": "알뜰폰 산곡점",
+     "lat": 37.474938,
+     "lng": 126.717639,
+     "rating": 4.5,
+     "reviews": 164,
      "hours": "10:00-19:30",
-     "recent": "신규 개통 이벤트 진행 중"
+     "recent": "공시지원금 상향 안내"
     }
    ]
   },
   {
    "id": "c09",
-   "name": "(주)수완약국",
+   "name": "(주)수성약국",
    "industry": "약국",
-   "region": "광주 광산구",
+   "region": "대구 수성구",
    "size": 5,
-   "team": "광주수완팀",
+   "team": "대구팀",
    "status": "정상",
    "place": true,
    "localRank": 1,
@@ -583,70 +619,79 @@ var SAMPLE = {
    "blogTop": 2,
    "rankChange": 0,
    "isNew": true,
-   "lat": 35.179959,
-   "lng": 126.829451,
+   "lat": 35.8583,
+   "lng": 128.6286,
    "activities": {
     "visit": true,
     "place": true,
-    "photo": false,
-    "blog": false,
+    "photo": true,
+    "blog": true,
     "review": false
    },
    "competitors": [
     {
-     "name": "KT 수완점",
-     "lat": 35.181063,
-     "lng": 126.828274,
-     "rating": 4.5,
-     "reviews": 118,
-     "hours": "10:00-21:00",
+     "name": "KT 범어점",
+     "lat": 35.856863,
+     "lng": 128.629834,
+     "rating": 4.0,
+     "reviews": 28,
+     "hours": "10:00-20:00",
+     "recent": "결합 할인 안내 중"
+    },
+    {
+     "name": "SKT 범어중앙점",
+     "lat": 35.856455,
+     "lng": 128.624993,
+     "rating": 4.3,
+     "reviews": 72,
+     "hours": "10:00-19:30",
      "recent": "공시지원금 상향 안내"
     },
     {
-     "name": "SKT 수완중앙점",
-     "lat": 35.178452,
-     "lng": 126.831547,
-     "rating": 3.9,
+     "name": "KT 범어역전점",
+     "lat": 35.863308,
+     "lng": 128.634175,
+     "rating": 4.6,
      "reviews": 128,
-     "hours": "09:30-19:00",
-     "recent": "리뷰 이벤트 종료"
-    },
-    {
-     "name": "KT 수완역전점",
-     "lat": 35.184235,
-     "lng": 126.828861,
-     "rating": 3.7,
-     "reviews": 210,
-     "hours": "10:00-19:30",
+     "hours": "10:00-21:00",
      "recent": "방문 리뷰 이벤트 진행"
     },
     {
-     "name": "SKT 수완2호점",
-     "lat": 35.173647,
-     "lng": 126.830315,
-     "rating": 4.2,
-     "reviews": 72,
-     "hours": "10:00-20:00",
+     "name": "SKT 만촌점",
+     "lat": 35.871343,
+     "lng": 128.614584,
+     "rating": 3.6,
+     "reviews": 248,
+     "hours": "10:00-19:00",
      "recent": "신규 개통 이벤트 진행 중"
     },
     {
-     "name": "알뜰폰 수완점",
-     "lat": 35.175325,
-     "lng": 126.83831,
-     "rating": 4.8,
-     "reviews": 164,
+     "name": "알뜰폰 만촌점",
+     "lat": 35.827884,
+     "lng": 128.61541,
+     "rating": 3.9,
+     "reviews": 54,
+     "hours": "09:30-19:00",
+     "recent": "기기 변경 프로모션 안내"
+    },
+    {
+     "name": "KT 만촌역점",
+     "lat": 35.816628,
+     "lng": 128.692142,
+     "rating": 4.2,
+     "reviews": 118,
      "hours": "10:00-20:00",
-     "recent": "방문 리뷰 이벤트 진행"
+     "recent": "사은품 증정 이벤트"
     }
    ]
   },
   {
    "id": "c10",
-   "name": "(주)첨단치과",
+   "name": "(주)상인치과",
    "industry": "치과",
-   "region": "광주 북구",
+   "region": "대구 달서구",
    "size": 14,
-   "team": "광주첨단팀",
+   "team": "대구팀",
    "status": "정상",
    "place": true,
    "localRank": 3,
@@ -654,70 +699,70 @@ var SAMPLE = {
    "blogTop": 6,
    "rankChange": 3,
    "isNew": false,
-   "lat": 35.220584,
-   "lng": 126.849724,
+   "lat": 35.819,
+   "lng": 128.5377,
    "activities": {
     "visit": true,
     "place": true,
     "photo": true,
-    "blog": true,
-    "review": false
+    "blog": false,
+    "review": true
    },
    "competitors": [
     {
-     "name": "KT 첨단점",
-     "lat": 35.22202,
-     "lng": 126.850358,
-     "rating": 3.8,
-     "reviews": 28,
+     "name": "KT 상인점",
+     "lat": 35.817504,
+     "lng": 128.538253,
+     "rating": 4.7,
+     "reviews": 118,
      "hours": "10:00-19:00",
-     "recent": "공시지원금 상향 안내"
-    },
-    {
-     "name": "SKT 첨단중앙점",
-     "lat": 35.222806,
-     "lng": 126.851472,
-     "rating": 4.0,
-     "reviews": 54,
-     "hours": "10:00-21:00",
-     "recent": "리뷰 이벤트 종료"
-    },
-    {
-     "name": "KT 첨단역전점",
-     "lat": 35.223281,
-     "lng": 126.846247,
-     "rating": 4.0,
-     "reviews": 54,
-     "hours": "10:00-19:30",
      "recent": "신규 개통 이벤트 진행 중"
     },
     {
-     "name": "SKT 첨단2호점",
-     "lat": 35.226426,
-     "lng": 126.852227,
+     "name": "SKT 상인중앙점",
+     "lat": 35.81799,
+     "lng": 128.533426,
      "rating": 3.7,
-     "reviews": 118,
+     "reviews": 210,
      "hours": "09:30-19:00",
-     "recent": "방문 리뷰 이벤트 진행"
+     "recent": "기기 변경 프로모션 안내"
     },
     {
-     "name": "알뜰폰 첨단점",
-     "lat": 35.225995,
-     "lng": 126.856504,
-     "rating": 4.6,
-     "reviews": 72,
-     "hours": "10:00-19:30",
+     "name": "KT 상인역전점",
+     "lat": 35.822993,
+     "lng": 128.54427,
+     "rating": 4.0,
+     "reviews": 41,
+     "hours": "10:00-20:00",
      "recent": "사은품 증정 이벤트"
+    },
+    {
+     "name": "SKT 월배점",
+     "lat": 35.834393,
+     "lng": 128.527419,
+     "rating": 4.3,
+     "reviews": 96,
+     "hours": "10:00-19:30",
+     "recent": "리뷰 이벤트 종료"
+    },
+    {
+     "name": "알뜰폰 월배점",
+     "lat": 35.791898,
+     "lng": 128.516167,
+     "rating": 4.6,
+     "reviews": 164,
+     "hours": "10:00-21:00",
+     "recent": "신규 매장 오픈 안내"
     }
    ]
   },
   {
    "id": "c11",
-   "name": "(주)전주꽃집",
+   "name": "(주)유성플라워",
    "industry": "플라워",
-   "region": "전주 완산구",
+   "region": "대전 유성구",
    "size": 7,
-   "team": "전주팀",
+   "team": "대전팀",
    "status": "주의",
    "place": true,
    "localRank": 11,
@@ -725,70 +770,79 @@ var SAMPLE = {
    "blogTop": 1,
    "rankChange": -2,
    "isNew": false,
-   "lat": 35.813852,
-   "lng": 127.109284,
+   "lat": 36.3554,
+   "lng": 127.3435,
    "activities": {
     "visit": true,
     "place": true,
-    "photo": true,
+    "photo": false,
     "blog": false,
     "review": false
    },
    "competitors": [
     {
-     "name": "KT 완산점",
-     "lat": 35.81448,
-     "lng": 127.108057,
-     "rating": 4.6,
-     "reviews": 96,
+     "name": "KT 봉명점",
+     "lat": 36.35313,
+     "lng": 127.344328,
+     "rating": 4.1,
+     "reviews": 28,
+     "hours": "10:00-19:30",
+     "recent": "리뷰 이벤트 종료"
+    },
+    {
+     "name": "SKT 봉명중앙점",
+     "lat": 36.354484,
+     "lng": 127.339727,
+     "rating": 4.4,
+     "reviews": 72,
+     "hours": "10:00-21:00",
+     "recent": "신규 매장 오픈 안내"
+    },
+    {
+     "name": "KT 봉명역전점",
+     "lat": 36.357381,
+     "lng": 127.351763,
+     "rating": 4.7,
+     "reviews": 128,
      "hours": "10:00-19:00",
      "recent": "결합 할인 안내 중"
     },
     {
-     "name": "SKT 완산중앙점",
-     "lat": 35.81271,
-     "lng": 127.111797,
-     "rating": 4.1,
-     "reviews": 41,
-     "hours": "10:00-20:00",
-     "recent": "신규 개통 이벤트 진행 중"
-    },
-    {
-     "name": "KT 완산역전점",
-     "lat": 35.810189,
-     "lng": 127.109149,
-     "rating": 4.3,
-     "reviews": 41,
-     "hours": "10:00-21:00",
-     "recent": "기기 변경 프로모션 안내"
-    },
-    {
-     "name": "SKT 완산2호점",
-     "lat": 35.816709,
-     "lng": 127.102228,
-     "rating": 4.0,
+     "name": "SKT 구암점",
+     "lat": 36.371563,
+     "lng": 127.338416,
+     "rating": 3.7,
      "reviews": 248,
-     "hours": "10:00-19:00",
+     "hours": "09:30-19:00",
+     "recent": "공시지원금 상향 안내"
+    },
+    {
+     "name": "알뜰폰 구암점",
+     "lat": 36.332209,
+     "lng": 127.315508,
+     "rating": 4.0,
+     "reviews": 54,
+     "hours": "10:00-20:00",
      "recent": "방문 리뷰 이벤트 진행"
     },
     {
-     "name": "알뜰폰 완산점",
-     "lat": 35.817491,
-     "lng": 127.118212,
-     "rating": 3.7,
-     "reviews": 54,
-     "hours": "10:00-20:00",
-     "recent": "기기 변경 프로모션 안내"
+     "name": "KT 구암역점",
+     "lat": 36.29483,
+     "lng": 127.378785,
+     "rating": 4.3,
+     "reviews": 118,
+     "hours": "10:00-19:30",
+     "recent": "신규 개통 이벤트 진행 중"
     }
    ]
   },
   {
    "id": "c12",
-   "name": "(주)안산마트",
+   "name": "(주)둔산마트",
    "industry": "마트",
-   "region": "안산 단원구",
+   "region": "대전 서구",
    "size": 42,
-   "team": "안산팀",
+   "team": "대전팀",
    "status": "미노출",
    "place": false,
    "localRank": null,
@@ -796,292 +850,8 @@ var SAMPLE = {
    "blogTop": 0,
    "rankChange": 0,
    "isNew": false,
-   "lat": 37.318562,
-   "lng": 126.831868,
-   "activities": {
-    "visit": true,
-    "place": true,
-    "photo": false,
-    "blog": false,
-    "review": false
-   },
-   "competitors": [
-    {
-     "name": "KT 단원점",
-     "lat": 37.318511,
-     "lng": 126.833267,
-     "rating": 4.4,
-     "reviews": 118,
-     "hours": "10:00-19:30",
-     "recent": "사은품 증정 이벤트"
-    },
-    {
-     "name": "SKT 단원중앙점",
-     "lat": 37.318704,
-     "lng": 126.829084,
-     "rating": 3.8,
-     "reviews": 72,
-     "hours": "10:00-19:30",
-     "recent": "기기 변경 프로모션 안내"
-    },
-    {
-     "name": "KT 단원역전점",
-     "lat": 37.320604,
-     "lng": 126.835517,
-     "rating": 4.4,
-     "reviews": 28,
-     "hours": "10:00-21:00",
-     "recent": "리뷰 이벤트 종료"
-    },
-    {
-     "name": "SKT 단원2호점",
-     "lat": 37.312429,
-     "lng": 126.833213,
-     "rating": 3.8,
-     "reviews": 210,
-     "hours": "10:00-20:00",
-     "recent": "신규 매장 오픈 안내"
-    },
-    {
-     "name": "알뜰폰 단원점",
-     "lat": 37.324578,
-     "lng": 126.824825,
-     "rating": 3.6,
-     "reviews": 72,
-     "hours": "10:00-19:30",
-     "recent": "공시지원금 상향 안내"
-    }
-   ]
-  },
-  {
-   "id": "c13",
-   "name": "(주)광주인테리어",
-   "industry": "인테리어",
-   "region": "광주 동구",
-   "size": 11,
-   "team": "광주수완팀",
-   "status": "정상",
-   "place": true,
-   "localRank": 7,
-   "blogRank": 4,
-   "blogTop": 3,
-   "rankChange": 1,
-   "isNew": true,
-   "lat": 35.147372,
-   "lng": 126.925648,
-   "activities": {
-    "visit": true,
-    "place": true,
-    "photo": true,
-    "blog": false,
-    "review": false
-   },
-   "competitors": [
-    {
-     "name": "KT 충장로점",
-     "lat": 35.147623,
-     "lng": 126.923717,
-     "rating": 3.7,
-     "reviews": 54,
-     "hours": "09:30-19:00",
-     "recent": "기기 변경 프로모션 안내"
-    },
-    {
-     "name": "SKT 충장로중앙점",
-     "lat": 35.145481,
-     "lng": 126.924744,
-     "rating": 4.3,
-     "reviews": 248,
-     "hours": "10:00-19:30",
-     "recent": "신규 개통 이벤트 진행 중"
-    },
-    {
-     "name": "KT 충장로역전점",
-     "lat": 35.151563,
-     "lng": 126.924789,
-     "rating": 4.5,
-     "reviews": 54,
-     "hours": "10:00-19:00",
-     "recent": "신규 매장 오픈 안내"
-    },
-    {
-     "name": "SKT 충장로2호점",
-     "lat": 35.141151,
-     "lng": 126.925145,
-     "rating": 4.2,
-     "reviews": 248,
-     "hours": "10:00-21:00",
-     "recent": "기기 변경 프로모션 안내"
-    },
-    {
-     "name": "알뜰폰 충장로점",
-     "lat": 35.151651,
-     "lng": 126.917104,
-     "rating": 4.5,
-     "reviews": 118,
-     "hours": "10:00-21:00",
-     "recent": "사은품 증정 이벤트"
-    }
-   ]
-  },
-  {
-   "id": "c14",
-   "name": "(주)수완동물병원",
-   "industry": "동물병원",
-   "region": "광주 광산구",
-   "size": 10,
-   "team": "광주수완팀",
-   "status": "주의",
-   "place": true,
-   "localRank": 16,
-   "blogRank": null,
-   "blogTop": 0,
-   "rankChange": -1,
-   "isNew": false,
-   "lat": 35.175651,
-   "lng": 126.832835,
-   "activities": {
-    "visit": true,
-    "place": true,
-    "photo": false,
-    "blog": false,
-    "review": false
-   },
-   "competitors": [
-    {
-     "name": "KT 수완점",
-     "lat": 35.175003,
-     "lng": 126.834037,
-     "rating": 3.9,
-     "reviews": 164,
-     "hours": "10:00-21:00",
-     "recent": "사은품 증정 이벤트"
-    },
-    {
-     "name": "SKT 수완중앙점",
-     "lat": 35.17466,
-     "lng": 126.835091,
-     "rating": 4.1,
-     "reviews": 210,
-     "hours": "10:00-21:00",
-     "recent": "신규 매장 오픈 안내"
-    },
-    {
-     "name": "KT 수완역전점",
-     "lat": 35.175798,
-     "lng": 126.827684,
-     "rating": 4.6,
-     "reviews": 54,
-     "hours": "10:00-19:30",
-     "recent": "사은품 증정 이벤트"
-    },
-    {
-     "name": "SKT 수완2호점",
-     "lat": 35.176868,
-     "lng": 126.840035,
-     "rating": 4.3,
-     "reviews": 28,
-     "hours": "09:30-19:00",
-     "recent": "방문 리뷰 이벤트 진행"
-    },
-    {
-     "name": "알뜰폰 수완점",
-     "lat": 35.177041,
-     "lng": 126.823516,
-     "rating": 4.1,
-     "reviews": 41,
-     "hours": "10:00-20:00",
-     "recent": "방문 리뷰 이벤트 진행"
-    }
-   ]
-  },
-  {
-   "id": "c15",
-   "name": "(주)전주한의원",
-   "industry": "한의원",
-   "region": "전주 덕진구",
-   "size": 8,
-   "team": "전주팀",
-   "status": "정상",
-   "place": true,
-   "localRank": 2,
-   "blogRank": 3,
-   "blogTop": 4,
-   "rankChange": 2,
-   "isNew": false,
-   "lat": 35.839972,
-   "lng": 127.128928,
-   "activities": {
-    "visit": true,
-    "place": true,
-    "photo": true,
-    "blog": true,
-    "review": false
-   },
-   "competitors": [
-    {
-     "name": "KT 덕진점",
-     "lat": 35.8403,
-     "lng": 127.130426,
-     "rating": 4.4,
-     "reviews": 41,
-     "hours": "09:30-19:00",
-     "recent": "신규 매장 오픈 안내"
-    },
-    {
-     "name": "SKT 덕진중앙점",
-     "lat": 35.841918,
-     "lng": 127.129603,
-     "rating": 4.3,
-     "reviews": 96,
-     "hours": "09:30-19:00",
-     "recent": "리뷰 이벤트 종료"
-    },
-    {
-     "name": "KT 덕진역전점",
-     "lat": 35.836874,
-     "lng": 127.131546,
-     "rating": 4.4,
-     "reviews": 128,
-     "hours": "10:00-19:30",
-     "recent": "방문 리뷰 이벤트 진행"
-    },
-    {
-     "name": "SKT 덕진2호점",
-     "lat": 35.838299,
-     "lng": 127.121969,
-     "rating": 3.9,
-     "reviews": 128,
-     "hours": "09:30-19:00",
-     "recent": "사은품 증정 이벤트"
-    },
-    {
-     "name": "알뜰폰 덕진점",
-     "lat": 35.833023,
-     "lng": 127.133118,
-     "rating": 4.3,
-     "reviews": 54,
-     "hours": "10:00-19:30",
-     "recent": "결합 할인 안내 중"
-    }
-   ]
-  },
-  {
-   "id": "c16",
-   "name": "(주)안산세탁소",
-   "industry": "세탁",
-   "region": "안산 상록구",
-   "size": 5,
-   "team": "안산팀",
-   "status": "미노출",
-   "place": false,
-   "localRank": null,
-   "blogRank": null,
-   "blogTop": 0,
-   "rankChange": 0,
-   "isNew": false,
-   "lat": 37.299848,
-   "lng": 126.871461,
+   "lat": 36.3511,
+   "lng": 127.3848,
    "activities": {
     "visit": true,
     "place": false,
@@ -1091,68 +861,148 @@ var SAMPLE = {
    },
    "competitors": [
     {
-     "name": "KT 상록점",
-     "lat": 37.300144,
-     "lng": 126.869704,
-     "rating": 4.1,
+     "name": "KT 둔산점",
+     "lat": 36.348965,
+     "lng": 127.384872,
+     "rating": 4.8,
      "reviews": 118,
      "hours": "09:30-19:00",
-     "recent": "사은품 증정 이벤트"
+     "recent": "공시지원금 상향 안내"
     },
     {
-     "name": "SKT 상록중앙점",
-     "lat": 37.301176,
-     "lng": 126.874093,
-     "rating": 3.6,
-     "reviews": 248,
-     "hours": "10:00-19:30",
+     "name": "SKT 둔산중앙점",
+     "lat": 36.351117,
+     "lng": 127.380768,
+     "rating": 3.8,
+     "reviews": 210,
+     "hours": "10:00-20:00",
      "recent": "방문 리뷰 이벤트 진행"
     },
     {
-     "name": "KT 상록역전점",
-     "lat": 37.303022,
-     "lng": 126.873505,
-     "rating": 4.2,
-     "reviews": 54,
-     "hours": "10:00-21:00",
-     "recent": "결합 할인 안내 중"
-    },
-    {
-     "name": "SKT 상록2호점",
-     "lat": 37.295907,
-     "lng": 126.876999,
+     "name": "KT 둔산역전점",
+     "lat": 36.351759,
+     "lng": 127.393304,
      "rating": 4.1,
-     "reviews": 118,
-     "hours": "10:00-19:00",
-     "recent": "신규 매장 오픈 안내"
+     "reviews": 41,
+     "hours": "10:00-19:30",
+     "recent": "신규 개통 이벤트 진행 중"
     },
     {
-     "name": "알뜰폰 상록점",
-     "lat": 37.298737,
-     "lng": 126.88203,
-     "rating": 4.2,
-     "reviews": 54,
+     "name": "SKT 탄방점",
+     "lat": 36.367996,
+     "lng": 127.384261,
+     "rating": 4.4,
+     "reviews": 96,
+     "hours": "10:00-21:00",
+     "recent": "기기 변경 프로모션 안내"
+    },
+    {
+     "name": "알뜰폰 탄방점",
+     "lat": 36.333801,
+     "lng": 127.350949,
+     "rating": 4.7,
+     "reviews": 164,
      "hours": "10:00-19:00",
-     "recent": "결합 할인 안내 중"
+     "recent": "사은품 증정 이벤트"
     }
    ]
   },
   {
-   "id": "c17",
-   "name": "(주)광주학원",
-   "industry": "학원",
-   "region": "광주 서구",
-   "size": 25,
-   "team": "광주수완팀",
-   "status": "주의",
+   "id": "c13",
+   "name": "(주)삼산인테리어",
+   "industry": "인테리어",
+   "region": "울산 남구",
+   "size": 11,
+   "team": "울산팀",
+   "status": "정상",
    "place": true,
-   "localRank": 9,
-   "blogRank": 6,
-   "blogTop": 2,
+   "localRank": 7,
+   "blogRank": 4,
+   "blogTop": 3,
    "rankChange": 1,
    "isNew": true,
-   "lat": 35.151621,
-   "lng": 126.892465,
+   "lat": 35.5394,
+   "lng": 129.3356,
+   "activities": {
+    "visit": true,
+    "place": true,
+    "photo": true,
+    "blog": true,
+    "review": false
+   },
+   "competitors": [
+    {
+     "name": "KT 삼산점",
+     "lat": 35.5375,
+     "lng": 129.334931,
+     "rating": 4.2,
+     "reviews": 28,
+     "hours": "10:00-21:00",
+     "recent": "기기 변경 프로모션 안내"
+    },
+    {
+     "name": "SKT 삼산중앙점",
+     "lat": 35.540341,
+     "lng": 129.331567,
+     "rating": 4.5,
+     "reviews": 72,
+     "hours": "10:00-19:00",
+     "recent": "사은품 증정 이벤트"
+    },
+    {
+     "name": "KT 삼산역전점",
+     "lat": 35.538696,
+     "lng": 129.343834,
+     "rating": 4.8,
+     "reviews": 128,
+     "hours": "09:30-19:00",
+     "recent": "리뷰 이벤트 종료"
+    },
+    {
+     "name": "SKT 신정점",
+     "lat": 35.556154,
+     "lng": 129.339602,
+     "rating": 3.8,
+     "reviews": 248,
+     "hours": "10:00-20:00",
+     "recent": "신규 매장 오픈 안내"
+    },
+    {
+     "name": "알뜰폰 신정점",
+     "lat": 35.528871,
+     "lng": 129.298023,
+     "rating": 4.1,
+     "reviews": 54,
+     "hours": "10:00-19:30",
+     "recent": "결합 할인 안내 중"
+    },
+    {
+     "name": "KT 신정역점",
+     "lat": 35.472935,
+     "lng": 129.334174,
+     "rating": 4.4,
+     "reviews": 118,
+     "hours": "10:00-21:00",
+     "recent": "공시지원금 상향 안내"
+    }
+   ]
+  },
+  {
+   "id": "c14",
+   "name": "(주)달동동물병원",
+   "industry": "동물병원",
+   "region": "울산 남구",
+   "size": 10,
+   "team": "울산팀",
+   "status": "주의",
+   "place": true,
+   "localRank": 16,
+   "blogRank": null,
+   "blogTop": 0,
+   "rankChange": -1,
+   "isNew": false,
+   "lat": 35.5355,
+   "lng": 129.3205,
    "activities": {
     "visit": true,
     "place": true,
@@ -1162,59 +1012,139 @@ var SAMPLE = {
    },
    "competitors": [
     {
-     "name": "KT 상무점",
-     "lat": 35.150312,
-     "lng": 126.893011,
-     "rating": 4.3,
-     "reviews": 28,
-     "hours": "10:00-21:00",
-     "recent": "결합 할인 안내 중"
-    },
-    {
-     "name": "SKT 상무중앙점",
-     "lat": 35.153478,
-     "lng": 126.895105,
-     "rating": 4.1,
-     "reviews": 164,
+     "name": "KT 달동점",
+     "lat": 35.533933,
+     "lng": 129.319124,
+     "rating": 3.6,
+     "reviews": 118,
      "hours": "10:00-20:00",
-     "recent": "사은품 증정 이벤트"
+     "recent": "신규 매장 오픈 안내"
     },
     {
-     "name": "KT 상무역전점",
-     "lat": 35.155442,
-     "lng": 126.895092,
-     "rating": 3.7,
-     "reviews": 54,
-     "hours": "09:30-19:00",
-     "recent": "리뷰 이벤트 종료"
-    },
-    {
-     "name": "SKT 상무2호점",
-     "lat": 35.156215,
-     "lng": 126.888165,
-     "rating": 4.0,
-     "reviews": 164,
-     "hours": "10:00-19:00",
+     "name": "SKT 달동중앙점",
+     "lat": 35.537317,
+     "lng": 129.316632,
+     "rating": 3.9,
+     "reviews": 210,
+     "hours": "10:00-19:30",
      "recent": "결합 할인 안내 중"
     },
     {
-     "name": "알뜰폰 상무점",
-     "lat": 35.151633,
-     "lng": 126.901936,
-     "rating": 4.3,
+     "name": "KT 달동역전점",
+     "lat": 35.533468,
+     "lng": 129.32813,
+     "rating": 4.2,
+     "reviews": 41,
+     "hours": "10:00-21:00",
+     "recent": "공시지원금 상향 안내"
+    },
+    {
+     "name": "SKT 신정점",
+     "lat": 35.551254,
+     "lng": 129.328832,
+     "rating": 4.5,
+     "reviews": 96,
+     "hours": "10:00-19:00",
+     "recent": "방문 리뷰 이벤트 진행"
+    },
+    {
+     "name": "알뜰폰 신정점",
+     "lat": 35.532281,
+     "lng": 129.280778,
+     "rating": 4.8,
      "reviews": 164,
      "hours": "09:30-19:00",
-     "recent": "사은품 증정 이벤트"
+     "recent": "신규 개통 이벤트 진행 중"
     }
    ]
   },
   {
-   "id": "c18",
-   "name": "(주)수완주유소",
-   "industry": "주유소",
-   "region": "광주 광산구",
-   "size": 16,
-   "team": "광주수완팀",
+   "id": "c15",
+   "name": "(주)영통한의원",
+   "industry": "한의원",
+   "region": "수원 영통구",
+   "size": 8,
+   "team": "수원팀",
+   "status": "정상",
+   "place": true,
+   "localRank": 2,
+   "blogRank": 3,
+   "blogTop": 4,
+   "rankChange": 2,
+   "isNew": false,
+   "lat": 37.2515,
+   "lng": 127.071,
+   "activities": {
+    "visit": true,
+    "place": true,
+    "photo": false,
+    "blog": true,
+    "review": false
+   },
+   "competitors": [
+    {
+     "name": "KT 영통점",
+     "lat": 37.250355,
+     "lng": 127.068932,
+     "rating": 4.3,
+     "reviews": 28,
+     "hours": "10:00-19:00",
+     "recent": "방문 리뷰 이벤트 진행"
+    },
+    {
+     "name": "SKT 영통중앙점",
+     "lat": 37.254108,
+     "lng": 127.067407,
+     "rating": 4.6,
+     "reviews": 72,
+     "hours": "09:30-19:00",
+     "recent": "신규 개통 이벤트 진행 중"
+    },
+    {
+     "name": "KT 영통역전점",
+     "lat": 37.248253,
+     "lng": 127.077772,
+     "rating": 3.6,
+     "reviews": 128,
+     "hours": "10:00-20:00",
+     "recent": "기기 변경 프로모션 안내"
+    },
+    {
+     "name": "SKT 매탄점",
+     "lat": 37.265454,
+     "lng": 127.083498,
+     "rating": 3.9,
+     "reviews": 248,
+     "hours": "10:00-19:30",
+     "recent": "사은품 증정 이벤트"
+    },
+    {
+     "name": "알뜰폰 매탄점",
+     "lat": 37.255765,
+     "lng": 127.030269,
+     "rating": 4.2,
+     "reviews": 54,
+     "hours": "10:00-21:00",
+     "recent": "리뷰 이벤트 종료"
+    },
+    {
+     "name": "KT 매탄역점",
+     "lat": 37.192594,
+     "lng": 127.03268,
+     "rating": 4.5,
+     "reviews": 118,
+     "hours": "10:00-19:00",
+     "recent": "신규 매장 오픈 안내"
+    }
+   ]
+  },
+  {
+   "id": "c16",
+   "name": "(주)인계세탁소",
+   "industry": "세탁",
+   "region": "수원 팔달구",
+   "size": 5,
+   "team": "수원팀",
    "status": "미노출",
    "place": false,
    "localRank": null,
@@ -1222,60 +1152,211 @@ var SAMPLE = {
    "blogTop": 0,
    "rankChange": 0,
    "isNew": false,
-   "lat": 35.176061,
-   "lng": 126.830993,
+   "lat": 37.2636,
+   "lng": 127.031,
    "activities": {
     "visit": true,
-    "place": true,
+    "place": false,
     "photo": false,
     "blog": false,
     "review": false
    },
    "competitors": [
     {
-     "name": "KT 수완점",
-     "lat": 35.176956,
-     "lng": 126.832654,
-     "rating": 3.8,
-     "reviews": 54,
-     "hours": "10:00-20:00",
-     "recent": "신규 매장 오픈 안내"
+     "name": "KT 인계점",
+     "lat": 37.262143,
+     "lng": 127.029372,
+     "rating": 3.7,
+     "reviews": 118,
+     "hours": "10:00-19:30",
+     "recent": "사은품 증정 이벤트"
     },
     {
-     "name": "SKT 수완중앙점",
-     "lat": 35.177304,
-     "lng": 126.833425,
-     "rating": 3.9,
-     "reviews": 72,
-     "hours": "09:30-19:00",
-     "recent": "공시지원금 상향 안내"
-    },
-    {
-     "name": "KT 수완역전점",
-     "lat": 35.176595,
-     "lng": 126.826046,
-     "rating": 3.9,
-     "reviews": 164,
-     "hours": "09:30-19:00",
-     "recent": "신규 개통 이벤트 진행 중"
-    },
-    {
-     "name": "SKT 수완2호점",
-     "lat": 35.180293,
-     "lng": 126.837251,
+     "name": "SKT 인계중앙점",
+     "lat": 37.266073,
+     "lng": 127.028946,
      "rating": 4.0,
-     "reviews": 128,
-     "hours": "09:30-19:00",
+     "reviews": 210,
+     "hours": "10:00-21:00",
      "recent": "리뷰 이벤트 종료"
     },
     {
-     "name": "알뜰폰 수완점",
-     "lat": 35.176681,
-     "lng": 126.841241,
-     "rating": 4.5,
+     "name": "KT 인계역전점",
+     "lat": 37.258513,
+     "lng": 127.037392,
+     "rating": 4.3,
      "reviews": 41,
+     "hours": "10:00-19:00",
+     "recent": "신규 매장 오픈 안내"
+    },
+    {
+     "name": "SKT 화서점",
+     "lat": 37.274248,
+     "lng": 127.047835,
+     "rating": 4.6,
+     "reviews": 96,
+     "hours": "09:30-19:00",
+     "recent": "결합 할인 안내 중"
+    },
+    {
+     "name": "알뜰폰 화서점",
+     "lat": 37.274337,
+     "lng": 126.993223,
+     "rating": 3.6,
+     "reviews": 164,
      "hours": "10:00-20:00",
+     "recent": "공시지원금 상향 안내"
+    }
+   ]
+  },
+  {
+   "id": "c17",
+   "name": "(주)분당학원",
+   "industry": "학원",
+   "region": "성남 분당구",
+   "size": 25,
+   "team": "성남팀",
+   "status": "주의",
+   "place": true,
+   "localRank": 9,
+   "blogRank": 6,
+   "blogTop": 2,
+   "rankChange": 1,
+   "isNew": true,
+   "lat": 37.3663,
+   "lng": 127.108,
+   "activities": {
+    "visit": true,
+    "place": true,
+    "photo": true,
+    "blog": false,
+    "review": true
+   },
+   "competitors": [
+    {
+     "name": "KT 정자점",
+     "lat": 37.365398,
+     "lng": 127.105898,
+     "rating": 4.4,
+     "reviews": 28,
+     "hours": "09:30-19:00",
+     "recent": "결합 할인 안내 중"
+    },
+    {
+     "name": "SKT 정자중앙점",
+     "lat": 37.369303,
+     "lng": 127.106594,
+     "rating": 4.7,
+     "reviews": 72,
+     "hours": "10:00-20:00",
+     "recent": "공시지원금 상향 안내"
+    },
+    {
+     "name": "KT 정자역전점",
+     "lat": 37.360425,
+     "lng": 127.112696,
+     "rating": 3.7,
+     "reviews": 128,
+     "hours": "10:00-19:30",
+     "recent": "방문 리뷰 이벤트 진행"
+    },
+    {
+     "name": "SKT 서현점",
+     "lat": 37.373887,
+     "lng": 127.127338,
+     "rating": 4.0,
+     "reviews": 248,
+     "hours": "10:00-21:00",
+     "recent": "신규 개통 이벤트 진행 중"
+    },
+    {
+     "name": "알뜰폰 서현점",
+     "lat": 37.383751,
+     "lng": 127.074078,
+     "rating": 4.3,
+     "reviews": 54,
+     "hours": "10:00-19:00",
+     "recent": "기기 변경 프로모션 안내"
+    },
+    {
+     "name": "KT 서현역점",
+     "lat": 37.326133,
+     "lng": 127.041405,
+     "rating": 4.6,
+     "reviews": 118,
+     "hours": "09:30-19:00",
      "recent": "사은품 증정 이벤트"
+    }
+   ]
+  },
+  {
+   "id": "c18",
+   "name": "(주)상남주유소",
+   "industry": "주유소",
+   "region": "창원 성산구",
+   "size": 16,
+   "team": "창원팀",
+   "status": "미노출",
+   "place": false,
+   "localRank": null,
+   "blogRank": null,
+   "blogTop": 0,
+   "rankChange": 0,
+   "isNew": false,
+   "lat": 35.2278,
+   "lng": 128.681,
+   "activities": {
+    "visit": true,
+    "place": false,
+    "photo": false,
+    "blog": false,
+    "review": false
+   },
+   "competitors": [
+    {
+     "name": "KT 상남점",
+     "lat": 35.227491,
+     "lng": 128.67861,
+     "rating": 3.8,
+     "reviews": 118,
+     "hours": "10:00-21:00",
+     "recent": "신규 개통 이벤트 진행 중"
+    },
+    {
+     "name": "SKT 상남중앙점",
+     "lat": 35.231172,
+     "lng": 128.680346,
+     "rating": 4.1,
+     "reviews": 210,
+     "hours": "10:00-19:00",
+     "recent": "기기 변경 프로모션 안내"
+    },
+    {
+     "name": "KT 상남역전점",
+     "lat": 35.22143,
+     "lng": 128.683685,
+     "rating": 4.4,
+     "reviews": 41,
+     "hours": "09:30-19:00",
+     "recent": "사은품 증정 이벤트"
+    },
+    {
+     "name": "SKT 가음정점",
+     "lat": 35.231929,
+     "lng": 128.701274,
+     "rating": 4.7,
+     "reviews": 96,
+     "hours": "10:00-20:00",
+     "recent": "리뷰 이벤트 종료"
+    },
+    {
+     "name": "알뜰폰 가음정점",
+     "lat": 35.251063,
+     "lng": 128.653499,
+     "rating": 3.7,
+     "reviews": 164,
+     "hours": "10:00-19:30",
+     "recent": "신규 매장 오픈 안내"
     }
    ]
   }
@@ -1602,466 +1683,538 @@ var UPLUS_SAMPLE = {
   {
    "name": "LG유플러스 수완점",
    "type": "직영점",
-   "lat": 35.178982,
-   "lng": 126.829139,
+   "lat": 35.175691,
+   "lng": 126.830875,
    "hours": "10:00-20:00",
    "note": "결합·인터넷 상담"
   },
   {
-   "name": "LG유플러스 수완중앙대리점",
+   "name": "LG유플러스 수완대리점",
    "type": "대리점",
-   "lat": 35.172082,
-   "lng": 126.836439,
+   "lat": 35.1852,
+   "lng": 126.826031,
    "hours": "09:30-19:30",
    "note": "U+ 가입·기변"
   },
   {
    "name": "LG유플러스 하남점",
    "type": "직영점",
-   "lat": 35.188282,
-   "lng": 126.841239,
+   "lat": 35.173657,
+   "lng": 126.798921,
    "hours": "10:00-19:30",
    "note": "기업 인터넷 상담"
-  }
- ],
- "c05": [
+  },
   {
-   "name": "LG유플러스 수완점",
+   "name": "LG유플러스 하남역점",
    "type": "직영점",
-   "lat": 35.178982,
-   "lng": 126.829139,
+   "lat": 35.123156,
+   "lng": 126.804794,
    "hours": "10:00-20:00",
-   "note": "결합·인터넷 상담"
-  },
-  {
-   "name": "LG유플러스 수완중앙대리점",
-   "type": "대리점",
-   "lat": 35.172082,
-   "lng": 126.836439,
-   "hours": "09:30-19:30",
-   "note": "U+ 가입·기변"
-  },
-  {
-   "name": "LG유플러스 하남점",
-   "type": "직영점",
-   "lat": 35.188282,
-   "lng": 126.841239,
-   "hours": "10:00-19:30",
-   "note": "기업 인터넷 상담"
-  }
- ],
- "c09": [
-  {
-   "name": "LG유플러스 수완점",
-   "type": "직영점",
-   "lat": 35.178982,
-   "lng": 126.829139,
-   "hours": "10:00-20:00",
-   "note": "결합·인터넷 상담"
-  },
-  {
-   "name": "LG유플러스 수완중앙대리점",
-   "type": "대리점",
-   "lat": 35.172082,
-   "lng": 126.836439,
-   "hours": "09:30-19:30",
-   "note": "U+ 가입·기변"
-  },
-  {
-   "name": "LG유플러스 하남점",
-   "type": "직영점",
-   "lat": 35.188282,
-   "lng": 126.841239,
-   "hours": "10:00-19:30",
-   "note": "기업 인터넷 상담"
-  }
- ],
- "c14": [
-  {
-   "name": "LG유플러스 수완점",
-   "type": "직영점",
-   "lat": 35.178982,
-   "lng": 126.829139,
-   "hours": "10:00-20:00",
-   "note": "결합·인터넷 상담"
-  },
-  {
-   "name": "LG유플러스 수완중앙대리점",
-   "type": "대리점",
-   "lat": 35.172082,
-   "lng": 126.836439,
-   "hours": "09:30-19:30",
-   "note": "U+ 가입·기변"
-  },
-  {
-   "name": "LG유플러스 하남점",
-   "type": "직영점",
-   "lat": 35.188282,
-   "lng": 126.841239,
-   "hours": "10:00-19:30",
-   "note": "기업 인터넷 상담"
-  }
- ],
- "c18": [
-  {
-   "name": "LG유플러스 수완점",
-   "type": "직영점",
-   "lat": 35.178982,
-   "lng": 126.829139,
-   "hours": "10:00-20:00",
-   "note": "결합·인터넷 상담"
-  },
-  {
-   "name": "LG유플러스 수완중앙대리점",
-   "type": "대리점",
-   "lat": 35.172082,
-   "lng": 126.836439,
-   "hours": "09:30-19:30",
-   "note": "U+ 가입·기변"
-  },
-  {
-   "name": "LG유플러스 하남점",
-   "type": "직영점",
-   "lat": 35.188282,
-   "lng": 126.841239,
-   "hours": "10:00-19:30",
-   "note": "기업 인터넷 상담"
+   "note": "소상공인 상담"
   }
  ],
  "c02": [
   {
    "name": "LG유플러스 첨단점",
    "type": "직영점",
-   "lat": 35.222567,
-   "lng": 126.847067,
+   "lat": 35.218364,
+   "lng": 126.848285,
    "hours": "10:00-20:00",
-   "note": "결합·인터넷 상담"
+   "note": "U+ 가입·기변"
   },
   {
-   "name": "LG유플러스 첨단과학대리점",
+   "name": "LG유플러스 첨단대리점",
    "type": "대리점",
-   "lat": 35.215667,
-   "lng": 126.854366,
+   "lat": 35.228453,
+   "lng": 126.845749,
    "hours": "09:30-19:30",
-   "note": "U+ 가입·기변"
+   "note": "기업 인터넷 상담"
   },
   {
    "name": "LG유플러스 용두점",
    "type": "직영점",
-   "lat": 35.231867,
-   "lng": 126.859167,
-   "hours": "10:00-19:30",
-   "note": "소상공인 상담"
-  }
- ],
- "c10": [
-  {
-   "name": "LG유플러스 첨단점",
-   "type": "직영점",
-   "lat": 35.222567,
-   "lng": 126.847067,
-   "hours": "10:00-20:00",
-   "note": "결합·인터넷 상담"
-  },
-  {
-   "name": "LG유플러스 첨단과학대리점",
-   "type": "대리점",
-   "lat": 35.215667,
-   "lng": 126.854366,
-   "hours": "09:30-19:30",
-   "note": "U+ 가입·기변"
-  },
-  {
-   "name": "LG유플러스 용두점",
-   "type": "직영점",
-   "lat": 35.231867,
-   "lng": 126.859167,
+   "lat": 35.221351,
+   "lng": 126.816427,
    "hours": "10:00-19:30",
    "note": "소상공인 상담"
   }
  ],
  "c03": [
   {
-   "name": "LG유플러스 전주한옥점",
+   "name": "LG유플러스 강남점",
    "type": "직영점",
-   "lat": 35.814559,
-   "lng": 127.110106,
+   "lat": 37.497931,
+   "lng": 127.036873,
    "hours": "10:00-20:00",
+   "note": "기업 인터넷 상담"
+  },
+  {
+   "name": "LG유플러스 강남대리점",
+   "type": "대리점",
+   "lat": 37.508231,
+   "lng": 127.036736,
+   "hours": "09:30-19:30",
+   "note": "소상공인 상담"
+  },
+  {
+   "name": "LG유플러스 선릉점",
+   "type": "직영점",
+   "lat": 37.50583,
+   "lng": 127.005388,
+   "hours": "10:00-19:30",
    "note": "결합·인터넷 상담"
   },
   {
-   "name": "LG유플러스 완산대리점",
-   "type": "대리점",
-   "lat": 35.807659,
-   "lng": 127.117405,
-   "hours": "09:30-19:30",
-   "note": "U+ 가입·기변"
-  },
-  {
-   "name": "LG유플러스 서신점",
+   "name": "LG유플러스 선릉역점",
    "type": "직영점",
-   "lat": 35.823859,
-   "lng": 127.122205,
-   "hours": "10:00-19:30",
-   "note": "기업 인터넷 상담"
+   "lat": 37.457208,
+   "lng": 126.987152,
+   "hours": "10:00-20:00",
+   "note": "U+ 가입·기변"
   }
  ],
- "c11": [
+ "c04": [
   {
-   "name": "LG유플러스 전주한옥점",
+   "name": "LG유플러스 홍대점",
    "type": "직영점",
-   "lat": 35.814559,
-   "lng": 127.110106,
+   "lat": 37.551847,
+   "lng": 126.922726,
+   "hours": "10:00-20:00",
+   "note": "소상공인 상담"
+  },
+  {
+   "name": "LG유플러스 홍대대리점",
+   "type": "대리점",
+   "lat": 37.561978,
+   "lng": 126.925071,
+   "hours": "09:30-19:30",
+   "note": "결합·인터넷 상담"
+  },
+  {
+   "name": "LG유플러스 합정점",
+   "type": "직영점",
+   "lat": 37.564366,
+   "lng": 126.893699,
+   "hours": "10:00-19:30",
+   "note": "U+ 가입·기변"
+  }
+ ],
+ "c05": [
+  {
+   "name": "LG유플러스 해운대점",
+   "type": "직영점",
+   "lat": 35.160162,
+   "lng": 129.163198,
    "hours": "10:00-20:00",
    "note": "결합·인터넷 상담"
   },
   {
-   "name": "LG유플러스 완산대리점",
+   "name": "LG유플러스 해운대대리점",
    "type": "대리점",
-   "lat": 35.807659,
-   "lng": 127.117405,
+   "lat": 35.169752,
+   "lng": 129.167795,
    "hours": "09:30-19:30",
    "note": "U+ 가입·기변"
   },
   {
-   "name": "LG유플러스 서신점",
+   "name": "LG유플러스 센텀점",
    "type": "직영점",
-   "lat": 35.823859,
-   "lng": 127.122205,
+   "lat": 35.176842,
+   "lng": 129.138488,
    "hours": "10:00-19:30",
    "note": "기업 인터넷 상담"
+  },
+  {
+   "name": "LG유플러스 센텀역점",
+   "type": "직영점",
+   "lat": 35.13718,
+   "lng": 129.0998,
+   "hours": "10:00-20:00",
+   "note": "소상공인 상담"
+  }
+ ],
+ "c06": [
+  {
+   "name": "LG유플러스 서면점",
+   "type": "직영점",
+   "lat": 35.155581,
+   "lng": 129.057611,
+   "hours": "10:00-20:00",
+   "note": "U+ 가입·기변"
+  },
+  {
+   "name": "LG유플러스 서면대리점",
+   "type": "대리점",
+   "lat": 35.164278,
+   "lng": 129.064361,
+   "hours": "09:30-19:30",
+   "note": "기업 인터넷 상담"
+  },
+  {
+   "name": "LG유플러스 전포점",
+   "type": "직영점",
+   "lat": 35.175809,
+   "lng": 129.03725,
+   "hours": "10:00-19:30",
+   "note": "소상공인 상담"
   }
  ],
  "c07": [
   {
-   "name": "LG유플러스 덕진점",
+   "name": "LG유플러스 송도점",
    "type": "직영점",
-   "lat": 35.844206,
-   "lng": 127.127448,
+   "lat": 37.380481,
+   "lng": 126.654403,
+   "hours": "10:00-20:00",
+   "note": "기업 인터넷 상담"
+  },
+  {
+   "name": "LG유플러스 송도대리점",
+   "type": "대리점",
+   "lat": 37.387966,
+   "lng": 126.663309,
+   "hours": "09:30-19:30",
+   "note": "소상공인 상담"
+  },
+  {
+   "name": "LG유플러스 캠퍼스타운점",
+   "type": "직영점",
+   "lat": 37.403514,
+   "lng": 126.638696,
+   "hours": "10:00-19:30",
+   "note": "결합·인터넷 상담"
+  },
+  {
+   "name": "LG유플러스 캠퍼스타운역점",
+   "type": "직영점",
+   "lat": 37.378589,
+   "lng": 126.583092,
+   "hours": "10:00-20:00",
+   "note": "U+ 가입·기변"
+  }
+ ],
+ "c08": [
+  {
+   "name": "LG유플러스 부평점",
+   "type": "직영점",
+   "lat": 37.505262,
+   "lng": 126.719415,
+   "hours": "10:00-20:00",
+   "note": "소상공인 상담"
+  },
+  {
+   "name": "LG유플러스 부평대리점",
+   "type": "대리점",
+   "lat": 37.511259,
+   "lng": 126.729973,
+   "hours": "09:30-19:30",
+   "note": "결합·인터넷 상담"
+  },
+  {
+   "name": "LG유플러스 산곡점",
+   "type": "직영점",
+   "lat": 37.530253,
+   "lng": 126.709511,
+   "hours": "10:00-19:30",
+   "note": "U+ 가입·기변"
+  }
+ ],
+ "c09": [
+  {
+   "name": "LG유플러스 범어점",
+   "type": "직영점",
+   "lat": 35.85671,
+   "lng": 128.62598,
    "hours": "10:00-20:00",
    "note": "결합·인터넷 상담"
   },
   {
-   "name": "LG유플러스 전주중앙대리점",
+   "name": "LG유플러스 범어대리점",
    "type": "대리점",
-   "lat": 35.837306,
-   "lng": 127.134748,
+   "lat": 35.860999,
+   "lng": 128.637535,
    "hours": "09:30-19:30",
    "note": "U+ 가입·기변"
   },
   {
-   "name": "LG유플러스 송천점",
+   "name": "LG유플러스 만촌점",
    "type": "직영점",
-   "lat": 35.853506,
-   "lng": 127.139548,
+   "lat": 35.882741,
+   "lng": 128.622347,
+   "hours": "10:00-19:30",
+   "note": "기업 인터넷 상담"
+  },
+  {
+   "name": "LG유플러스 만촌역점",
+   "type": "직영점",
+   "lat": 35.876182,
+   "lng": 128.560281,
+   "hours": "10:00-20:00",
+   "note": "소상공인 상담"
+  }
+ ],
+ "c10": [
+  {
+   "name": "LG유플러스 상인점",
+   "type": "직영점",
+   "lat": 35.817711,
+   "lng": 128.534996,
+   "hours": "10:00-20:00",
+   "note": "U+ 가입·기변"
+  },
+  {
+   "name": "LG유플러스 상인대리점",
+   "type": "대리점",
+   "lat": 35.820134,
+   "lng": 128.547342,
+   "hours": "09:30-19:30",
+   "note": "기업 인터넷 상담"
+  },
+  {
+   "name": "LG유플러스 월배점",
+   "type": "직영점",
+   "lat": 35.843825,
+   "lng": 128.537557,
+   "hours": "10:00-19:30",
+   "note": "소상공인 상담"
+  }
+ ],
+ "c11": [
+  {
+   "name": "LG유플러스 유성점",
+   "type": "직영점",
+   "lat": 36.355255,
+   "lng": 127.339803,
+   "hours": "10:00-20:00",
+   "note": "기업 인터넷 상담"
+  },
+  {
+   "name": "LG유플러스 유성대리점",
+   "type": "대리점",
+   "lat": 36.355723,
+   "lng": 127.35258,
+   "hours": "09:30-19:30",
+   "note": "소상공인 상담"
+  },
+  {
+   "name": "LG유플러스 구암점",
+   "type": "직영점",
+   "lat": 36.380494,
+   "lng": 127.348522,
+   "hours": "10:00-19:30",
+   "note": "결합·인터넷 상담"
+  },
+  {
+   "name": "LG유플러스 구암역점",
+   "type": "직영점",
+   "lat": 36.393256,
+   "lng": 127.287558,
+   "hours": "10:00-20:00",
+   "note": "U+ 가입·기변"
+  }
+ ],
+ "c12": [
+  {
+   "name": "LG유플러스 둔산점",
+   "type": "직영점",
+   "lat": 36.351309,
+   "lng": 127.381254,
+   "hours": "10:00-20:00",
+   "note": "소상공인 상담"
+  },
+  {
+   "name": "LG유플러스 둔산대리점",
+   "type": "대리점",
+   "lat": 36.349805,
+   "lng": 127.393906,
+   "hours": "09:30-19:30",
+   "note": "결합·인터넷 상담"
+  },
+  {
+   "name": "LG유플러스 탄방점",
+   "type": "직영점",
+   "lat": 36.374744,
+   "lng": 127.395791,
+   "hours": "10:00-19:30",
+   "note": "U+ 가입·기변"
+  }
+ ],
+ "c13": [
+  {
+   "name": "LG유플러스 삼산점",
+   "type": "직영점",
+   "lat": 35.53996,
+   "lng": 129.33236,
+   "hours": "10:00-20:00",
+   "note": "결합·인터넷 상담"
+  },
+  {
+   "name": "LG유플러스 삼산대리점",
+   "type": "대리점",
+   "lat": 35.53654,
+   "lng": 129.3443,
+   "hours": "09:30-19:30",
+   "note": "U+ 가입·기변"
+  },
+  {
+   "name": "LG유플러스 신정점",
+   "type": "직영점",
+   "lat": 35.560731,
+   "lng": 129.35198,
+   "hours": "10:00-19:30",
+   "note": "기업 인터넷 상담"
+  },
+  {
+   "name": "LG유플러스 신정역점",
+   "type": "직영점",
+   "lat": 35.590956,
+   "lng": 129.301912,
+   "hours": "10:00-20:00",
+   "note": "소상공인 상담"
+  }
+ ],
+ "c14": [
+  {
+   "name": "LG유플러스 옥동점",
+   "type": "직영점",
+   "lat": 35.536391,
+   "lng": 129.31765,
+   "hours": "10:00-20:00",
+   "note": "U+ 가입·기변"
+  },
+  {
+   "name": "LG유플러스 옥동대리점",
+   "type": "대리점",
+   "lat": 35.53118,
+   "lng": 129.328568,
+   "hours": "09:30-19:30",
+   "note": "기업 인터넷 상담"
+  },
+  {
+   "name": "LG유플러스 신정점",
+   "type": "직영점",
+   "lat": 35.553734,
+   "lng": 129.341779,
    "hours": "10:00-19:30",
    "note": "소상공인 상담"
   }
  ],
  "c15": [
   {
-   "name": "LG유플러스 덕진점",
+   "name": "LG유플러스 영통점",
    "type": "직영점",
-   "lat": 35.844206,
-   "lng": 127.127448,
+   "lat": 37.252684,
+   "lng": 127.068599,
    "hours": "10:00-20:00",
-   "note": "결합·인터넷 상담"
-  },
-  {
-   "name": "LG유플러스 전주중앙대리점",
-   "type": "대리점",
-   "lat": 35.837306,
-   "lng": 127.134748,
-   "hours": "09:30-19:30",
-   "note": "U+ 가입·기변"
-  },
-  {
-   "name": "LG유플러스 송천점",
-   "type": "직영점",
-   "lat": 35.853506,
-   "lng": 127.139548,
-   "hours": "10:00-19:30",
-   "note": "소상공인 상담"
-  }
- ],
- "c04": [
-  {
-   "name": "LG유플러스 안산중앙점",
-   "type": "직영점",
-   "lat": 37.320318,
-   "lng": 126.829743,
-   "hours": "10:00-20:00",
-   "note": "결합·인터넷 상담"
-  },
-  {
-   "name": "LG유플러스 단원대리점",
-   "type": "대리점",
-   "lat": 37.313418,
-   "lng": 126.837042,
-   "hours": "09:30-19:30",
-   "note": "U+ 가입·기변"
-  },
-  {
-   "name": "LG유플러스 고잔점",
-   "type": "직영점",
-   "lat": 37.329618,
-   "lng": 126.841842,
-   "hours": "10:00-19:30",
    "note": "기업 인터넷 상담"
-  }
- ],
- "c12": [
-  {
-   "name": "LG유플러스 안산중앙점",
-   "type": "직영점",
-   "lat": 37.320318,
-   "lng": 126.829743,
-   "hours": "10:00-20:00",
-   "note": "결합·인터넷 상담"
   },
   {
-   "name": "LG유플러스 단원대리점",
+   "name": "LG유플러스 영통대리점",
    "type": "대리점",
-   "lat": 37.313418,
-   "lng": 126.837042,
+   "lat": 37.245872,
+   "lng": 127.078307,
    "hours": "09:30-19:30",
-   "note": "U+ 가입·기변"
-  },
-  {
-   "name": "LG유플러스 고잔점",
-   "type": "직영점",
-   "lat": 37.329618,
-   "lng": 126.841842,
-   "hours": "10:00-19:30",
-   "note": "기업 인터넷 상담"
-  }
- ],
- "c08": [
-  {
-   "name": "LG유플러스 상록점",
-   "type": "직영점",
-   "lat": 37.300753,
-   "lng": 126.86969,
-   "hours": "10:00-20:00",
-   "note": "결합·인터넷 상담"
-  },
-  {
-   "name": "LG유플러스 일동대리점",
-   "type": "대리점",
-   "lat": 37.293853,
-   "lng": 126.87699,
-   "hours": "09:30-19:30",
-   "note": "U+ 가입·기변"
-  },
-  {
-   "name": "LG유플러스 사동점",
-   "type": "직영점",
-   "lat": 37.310053,
-   "lng": 126.88179,
-   "hours": "10:00-19:30",
    "note": "소상공인 상담"
+  },
+  {
+   "name": "LG유플러스 매탄점",
+   "type": "직영점",
+   "lat": 37.265961,
+   "lng": 127.096971,
+   "hours": "10:00-19:30",
+   "note": "결합·인터넷 상담"
+  },
+  {
+   "name": "LG유플러스 매탄역점",
+   "type": "직영점",
+   "lat": 37.309247,
+   "lng": 127.063739,
+   "hours": "10:00-20:00",
+   "note": "U+ 가입·기변"
   }
  ],
  "c16": [
   {
-   "name": "LG유플러스 상록점",
+   "name": "LG유플러스 인계점",
    "type": "직영점",
-   "lat": 37.300753,
-   "lng": 126.86969,
+   "lat": 37.265829,
+   "lng": 127.028199,
    "hours": "10:00-20:00",
-   "note": "결합·인터넷 상담"
-  },
-  {
-   "name": "LG유플러스 일동대리점",
-   "type": "대리점",
-   "lat": 37.293853,
-   "lng": 126.87699,
-   "hours": "09:30-19:30",
-   "note": "U+ 가입·기변"
-  },
-  {
-   "name": "LG유플러스 사동점",
-   "type": "직영점",
-   "lat": 37.310053,
-   "lng": 126.88179,
-   "hours": "10:00-19:30",
    "note": "소상공인 상담"
-  }
- ],
- "c06": [
+  },
   {
-   "name": "LG유플러스 상무점",
-   "type": "직영점",
-   "lat": 35.15442,
-   "lng": 126.889246,
-   "hours": "10:00-20:00",
+   "name": "LG유플러스 인계대리점",
+   "type": "대리점",
+   "lat": 37.257669,
+   "lng": 127.036097,
+   "hours": "09:30-19:30",
    "note": "결합·인터넷 상담"
   },
   {
-   "name": "LG유플러스 서구대리점",
-   "type": "대리점",
-   "lat": 35.14752,
-   "lng": 126.896546,
-   "hours": "09:30-19:30",
-   "note": "U+ 가입·기변"
-  },
-  {
-   "name": "LG유플러스 치평점",
+   "name": "LG유플러스 화서점",
    "type": "직영점",
-   "lat": 35.16372,
-   "lng": 126.901346,
+   "lat": 37.274553,
+   "lng": 127.059237,
    "hours": "10:00-19:30",
-   "note": "기업 인터넷 상담"
+   "note": "U+ 가입·기변"
   }
  ],
  "c17": [
   {
-   "name": "LG유플러스 상무점",
+   "name": "LG유플러스 정자점",
    "type": "직영점",
-   "lat": 35.15442,
-   "lng": 126.889246,
+   "lat": 37.368696,
+   "lng": 127.1059,
    "hours": "10:00-20:00",
    "note": "결합·인터넷 상담"
   },
   {
-   "name": "LG유플러스 서구대리점",
+   "name": "LG유플러스 정자대리점",
    "type": "대리점",
-   "lat": 35.14752,
-   "lng": 126.896546,
+   "lat": 37.359486,
+   "lng": 127.111704,
    "hours": "09:30-19:30",
    "note": "U+ 가입·기변"
   },
   {
-   "name": "LG유플러스 치평점",
+   "name": "LG유플러스 서현점",
    "type": "직영점",
-   "lat": 35.16372,
-   "lng": 126.901346,
+   "lat": 37.372547,
+   "lng": 127.138504,
    "hours": "10:00-19:30",
    "note": "기업 인터넷 상담"
-  }
- ],
- "c13": [
-  {
-   "name": "LG유플러스 충장로점",
-   "type": "직영점",
-   "lat": 35.149272,
-   "lng": 126.924148,
-   "hours": "10:00-20:00",
-   "note": "결합·인터넷 상담"
   },
   {
-   "name": "LG유플러스 동구대리점",
-   "type": "대리점",
-   "lat": 35.142372,
-   "lng": 126.931448,
-   "hours": "09:30-19:30",
+   "name": "LG유플러스 서현역점",
+   "type": "직영점",
+   "lat": 37.42259,
+   "lng": 127.128047,
+   "hours": "10:00-20:00",
+   "note": "소상공인 상담"
+  }
+ ],
+ "c18": [
+  {
+   "name": "LG유플러스 상남점",
+   "type": "직영점",
+   "lat": 35.230281,
+   "lng": 128.679711,
+   "hours": "10:00-20:00",
    "note": "U+ 가입·기변"
   },
   {
-   "name": "LG유플러스 지산점",
+   "name": "LG유플러스 상남대리점",
+   "type": "대리점",
+   "lat": 35.22036,
+   "lng": 128.683103,
+   "hours": "09:30-19:30",
+   "note": "기업 인터넷 상담"
+  },
+  {
+   "name": "LG유플러스 가음정점",
    "type": "직영점",
-   "lat": 35.158572,
-   "lng": 126.936248,
+   "lat": 35.229116,
+   "lng": 128.71175,
    "hours": "10:00-19:30",
    "note": "소상공인 상담"
   }
@@ -2170,7 +2323,7 @@ var UPLUS_SAMPLE = {
       favorites: [],
       history: [],
       log: [],
-      map: { companyId: null, radius: 500 },
+      map: { companyId: null, radius: 1000 },
       view: { mode: 1, sub: 'list', hist: 'history' }
     };
   }
@@ -3038,8 +3191,9 @@ var UPLUS_SAMPLE = {
      - 경쟁매장 데이터에는 브랜드 열이 없으므로 이름(또는 brand·carrier 값)으로 통신사를 가른다.
        KT·SKT·LG유플러스 어느 쪽도 아닌 매장(알뜰폰 등)은 이 탭의 비교 대상이 아니어서 그리지 않는다. */
   var COMP_CARRIERS = [
-    { key: 'KT', label: 'KT', setting: 'showKt', color: '#e11d48', soft: 'rgba(225,29,72,.20)' },
-    { key: 'SKT', label: 'SKT', setting: 'showSkt', color: '#f97316', soft: 'rgba(249,115,22,.20)' }
+  // 통신사 색은 styles.css의 변수에서 온다 — KT=녹색, SKT=파랑, LG유플러스=마젠타. 밝은/어두운 화면이 같은 이름으로 바뀐다.
+    { key: 'KT', label: 'KT', setting: 'showKt', color: 'var(--carrier-kt)', soft: 'var(--carrier-kt-soft)' },
+    { key: 'SKT', label: 'SKT', setting: 'showSkt', color: 'var(--carrier-skt)', soft: 'var(--carrier-skt-soft)' }
   ];
   // 이름·브랜드 값으로 통신사를 가른다. 'SKT' 안에 'KT'가 들어 있어 SKT를 먼저 본다.
   function carrierOf(store) {
@@ -3103,22 +3257,49 @@ var UPLUS_SAMPLE = {
     var W = Math.max(320, Math.round(box.clientWidth || 900));
     var H = Math.max(260, Math.round(box.clientHeight || 400));
     var PAD = W < 560 ? 38 : 58;
-    var lats = [company.lat].concat(branches.map(function (b) { return b.lat; }), validComps.map(function (x) { return x.c.lat; }));
-    var lngs = [company.lng].concat(branches.map(function (b) { return b.lng; }), validComps.map(function (x) { return x.c.lng; }));
-    var minLat = Math.min.apply(null, lats), maxLat = Math.max.apply(null, lats);
-    var minLng = Math.min.apply(null, lngs), maxLng = Math.max.apply(null, lngs);
-    var span = W < 560 ? 0.011 : 0.014;
-    if (maxLat - minLat < span) { var cLat = (maxLat + minLat) / 2; minLat = cLat - span / 2; maxLat = cLat + span / 2; }
-    if (maxLng - minLng < span) { var cLng = (maxLng + minLng) / 2; minLng = cLng - span / 2; maxLng = cLng + span / 2; }
+    // 화면에 맞출 범위 = 반경 안쪽(약간 여유) 지점 + 반경 원. 반경 밖 지점은 그리되 화면 밖으로 나간다.
+    var cosLat = Math.cos(company.lat * Math.PI / 180) || 1;
+    var rLat = radius / 111320;
+    var rLng = radius / (111320 * cosLat);
+    var near = branches.concat(validComps.map(function (x) { return x.c; }))
+      .filter(function (p) { return haversine(company, p) <= radius * 1.12; });
+    var xs = [company.lng * cosLat], ys = [company.lat];
+    near.forEach(function (p) { xs.push(p.lng * cosLat); ys.push(p.lat); });
+    xs.push((company.lng - rLng) * cosLat, (company.lng + rLng) * cosLat);
+    ys.push(company.lat - rLat, company.lat + rLat);
+    var minX = Math.min.apply(null, xs), maxX = Math.max.apply(null, xs);
+    var minY = Math.min.apply(null, ys), maxY = Math.max.apply(null, ys);
+    // 너무 확대되지 않게 최소 범위(약 1.2km)를 두고, 가로·세로 축척을 같게 해 거리와 반경 원이 어긋나지 않게 한다.
+    var minSpan = W < 560 ? 0.011 : 0.014;
+    if (maxX - minX < minSpan) { var cX = (maxX + minX) / 2; minX = cX - minSpan / 2; maxX = cX + minSpan / 2; }
+    if (maxY - minY < minSpan) { var cY = (maxY + minY) / 2; minY = cY - minSpan / 2; maxY = cY + minSpan / 2; }
+    var scale = Math.min((W - 2 * PAD) / (maxX - minX), (H - 2 * PAD) / (maxY - minY));
+    var midX = (minX + maxX) / 2, midY = (minY + maxY) / 2;
     function toXY(p) {
-      return {
-        x: PAD + (p.lng - minLng) / (maxLng - minLng) * (W - 2 * PAD),
-        y: PAD + (maxLat - p.lat) / (maxLat - minLat) * (H - 2 * PAD)
-      };
+      return { x: W / 2 + (p.lng * cosLat - midX) * scale, y: H / 2 - (p.lat - midY) * scale };
     }
     var own = toXY(company);
-    // 반경 원은 위도 1도=111,320m 기준의 근사값이다. 경도 1도는 위도보다 짧아 고위도에서 원이 실제보다 가로로 넓게 보일 수 있다.
-    var radiusPx = (radius / 111320) / (maxLat - minLat) * (H - 2 * PAD);
+    // 반경 원: 위도 1도=111,320m 기준 근사. 가로·세로 축척이 같아 핀 거리와 원이 일치한다.
+    var radiusPx = rLat * scale;
+
+    // 이름표끼리 겹치면 글자가 뭉쳐 읽기 어려우므로, 이미 붙인 이름표와 자리가 겹치면 건너뛴다.
+    var labelBoxes = [];
+    function labelFits(x, y, text) {
+      var w = Math.max(30, String(text).length * 6.6);
+      var box = { l: x - w / 2, r: x + w / 2, t: y - 12, b: y + 2 };
+      for (var i = 0; i < labelBoxes.length; i++) {
+        var o = labelBoxes[i];
+        if (box.l < o.r && box.r > o.l && box.t < o.b && box.b > o.t) return false;
+      }
+      labelBoxes.push(box);
+      return true;
+    }
+    // 핀 자리도 미리 잡아 두어 이름표가 다른 핀 위에 겹쳐 그려지지 않게 한다.
+    function pinBox(x, y) { labelBoxes.push({ l: x - 9, r: x + 9, t: y - 17, b: y + 2 }); }
+    pinBox(own.x, own.y);
+    branches.forEach(function (b) { var q = toXY(b); pinBox(q.x, q.y); });
+    validComps.forEach(function (x) { var q = toXY(x.c); pinBox(q.x, q.y); });
+    labelFits(own.x, own.y + 36, company.name);
 
     // 배경: 물길 · 공원 · 블록 · 도로 (좌표와 무관한 장식)
     var bg = '<rect x="0" y="0" width="' + W + '" height="' + H + '" class="m-bg"/>';
@@ -3158,8 +3339,8 @@ var UPLUS_SAMPLE = {
       svg += '<path d="M' + (p.x - 5).toFixed(1) + ' ' + (p.y - 3).toFixed(1) + ' L' + (p.x + 5).toFixed(1) + ' ' + (p.y - 3).toFixed(1) + ' L' + p.x.toFixed(1) + ' ' + (p.y + 4).toFixed(1) + ' Z" fill="#e6007e"/>';
       svg += '<rect class="m-pin" x="' + (p.x - 14).toFixed(1) + '" y="' + (p.y - 31).toFixed(1) + '" width="28" height="28" rx="9" fill="#e6007e" stroke-width="2.2"/>';
       svg += '<text x="' + p.x.toFixed(1) + '" y="' + (p.y - 11).toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">U+</text>';
-      if (W >= 560 ? (!outside || on) : on) {
-        var ly = (i % 2 === 0) ? p.y + 19 : p.y + 32;
+      var ly = (i % 2 === 0) ? p.y + 19 : p.y + 32;
+      if ((W >= 560 ? (!outside || on) : on) && labelFits(p.x, ly, b.name)) {
         svg += '<text class="m-label" x="' + p.x.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="middle" font-size="11.5" font-weight="700" paint-order="stroke" stroke-width="3.6">' + esc(b.name) + '</text>';
       }
       svg += '</g>';
@@ -3177,8 +3358,8 @@ var UPLUS_SAMPLE = {
       if (on) svg += '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="19" fill="' + meta.soft + '"/>';
       svg += '<path d="M' + p.x.toFixed(1) + ' ' + (p.y + 12).toFixed(1) + ' c-9 0 -15 -6 -15 -15 a15 15 0 0 1 30 0 c0 9 -6 15 -15 15 z" class="m-pin" fill="' + meta.color + '" stroke-width="2.2"/>';
       svg += '<text x="' + p.x.toFixed(1) + '" y="' + (p.y - 2).toFixed(1) + '" text-anchor="middle" font-size="' + (meta.label.length > 2 ? '8.4' : '9.6') + '" font-weight="900" fill="#fff">' + esc(meta.label) + '</text>';
-      if (W >= 560 ? (!outside || on) : on) {
-        var ly = (n % 2 === 0) ? p.y + 29 : p.y - 22;
+      var ly = (n % 2 === 0) ? p.y + 29 : p.y - 22;
+      if ((W >= 560 ? (!outside || on) : on) && labelFits(p.x, ly, c.name)) {
         svg += '<text class="m-label" x="' + p.x.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="middle" font-size="11.5" font-weight="700" paint-order="stroke" stroke-width="3.6">' + esc(c.name) + '</text>';
       }
       svg += '</g>';
@@ -3332,7 +3513,7 @@ var UPLUS_SAMPLE = {
     var company = mapCompany();
     if (!company) return;
     state.map.sel = { kind: kind, idx: idx };
-    var radius = num(state.map.radius, 500);
+    var radius = num(state.map.radius, 1000);
     drawMap(company, radius, state.map.sel);
     renderNearbyList(company, radius, state.map.sel);
     renderMapInfo(company, state.map.sel);
@@ -3361,7 +3542,7 @@ var UPLUS_SAMPLE = {
     var sel = $('mapCompany');
     var keep = sel.value || state.map.companyId;
     sel.innerHTML = state.companies.map(function (c) {
-      return '<option value="' + esc(c.id) + '">' + esc(c.name) + '</option>';
+      return '<option value="' + esc(c.id) + '">[' + esc(c.region) + '] ' + esc(c.name) + '</option>';
     }).join('');
     if (keep && state.companies.some(function (c) { return c.id === keep; })) sel.value = keep;
     var company = mapCompany();
@@ -3369,7 +3550,7 @@ var UPLUS_SAMPLE = {
       state.map.companyId = company.id;
       sel.value = company.id;
     }
-    var radius = num(state.map.radius, 500);
+    var radius = num(state.map.radius, 1000);
     $$('#radiusRow .radius-btn').forEach(function (b) {
       b.classList.toggle('active', num(b.getAttribute('data-radius')) === radius);
     });
@@ -3418,7 +3599,7 @@ var UPLUS_SAMPLE = {
     var sel = $('activityCompany');
     var cur = sel.value || state.view.activityCompany || (state.companies[0] && state.companies[0].id) || '';
     sel.innerHTML = state.companies.map(function (c) {
-      return '<option value="' + esc(c.id) + '">' + esc(c.name) + ' (' + esc(c.team) + ')</option>';
+      return '<option value="' + esc(c.id) + '">[' + esc(c.region) + '] ' + esc(c.name) + ' (' + esc(c.team) + ')</option>';
     }).join('');
     if (cur) sel.value = cur;
     renderChecks();
@@ -3874,7 +4055,7 @@ var UPLUS_SAMPLE = {
         state.history = Array.isArray(pendingRestore.history) ? pendingRestore.history : [];
         state.log = Array.isArray(pendingRestore.log) ? pendingRestore.log : [];
         state.source = 'restore';
-        state.map = { companyId: null, radius: 500 };
+        state.map = { companyId: null, radius: 1000 };
         save();
         renderAll();
         applySettingsToInputs();
@@ -3900,7 +4081,7 @@ var UPLUS_SAMPLE = {
       state.companies = clone(SAMPLE.companies).map(normalizeCompany);
       state.log = [];
       state.source = 'sample';
-      state.map = { companyId: null, radius: 500 };
+      state.map = { companyId: null, radius: 1000 };
       save(); renderAll();
       box.hidden = true;
       toast('샘플 데이터로 초기화했습니다.');
@@ -3984,7 +4165,7 @@ var UPLUS_SAMPLE = {
     $('radiusRow').addEventListener('click', function (e) {
       var b = e.target.closest('[data-radius]');
       if (!b) return;
-      state.map.radius = num(b.getAttribute('data-radius'), 500);
+      state.map.radius = num(b.getAttribute('data-radius'), 1000);
       state.map.sel = null;
       save(); renderMap();
     });

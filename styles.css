@@ -8,7 +8,8 @@
   /* 브랜드 */
   --pink:#ff2d78; --pink-dark:#df0f5d; --pink-soft:#ffe6ef; --pink-line:#ffc9dc;
   /* 통신사 구분색(지도 핀·범례·토글) */
-  --carrier-lgu:#e6007e; --carrier-kt:#e11d48; --carrier-skt:#f97316;
+  --carrier-lgu:#e6007e; --carrier-kt:#16a34a; --carrier-skt:#2563eb;
+  --carrier-kt-soft:rgba(22,163,74,.20); --carrier-skt-soft:rgba(37,99,235,.22);
   /* 글자·선 */
   --ink:#1b1b26; --ink-2:#3c3c4e; --muted:#787887; --line:#e9e9f0; --line-2:#f1f1f7;
   /* 바탕 */
@@ -46,7 +47,8 @@
 html[data-theme="dark"]{
   color-scheme:dark;
   --pink:#ff2d78; --pink-dark:#ff8ab4; --pink-soft:#3a1626; --pink-line:#5b2138;
-  --carrier-lgu:#e6007e; --carrier-kt:#e11d48; --carrier-skt:#f97316;
+  --carrier-lgu:#e6007e; --carrier-kt:#22c55e; --carrier-skt:#3b82f6;
+  --carrier-kt-soft:rgba(34,197,94,.28); --carrier-skt-soft:rgba(59,130,246,.30);
   --ink:#f1f5f9; --ink-2:#cbd5e1; --muted:#94a3b8; --line:#334155; --line-2:#26364d;
   --bg:#0f172a; --card:#1e293b;
   --surface:#1e293b; --surface-2:#182234; --surface-3:#223146;
@@ -324,7 +326,7 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,va
 /* ---------- 지도 ---------- */
 .map-tools{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap;margin-bottom:10px}
 .map-tools label{flex:0 1 230px}
-.map-tools .radius-row{display:flex;gap:4px;margin-top:6px}
+.map-tools .radius-row{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
 .radius-btn{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;color:var(--ink-2)}
 .radius-btn.active{background:var(--pink);border-color:var(--pink);color:#fff}
 #radiusSummary{font-size:12.5px;font-weight:700;color:var(--ink-2);flex:1 1 260px;line-height:1.5}
