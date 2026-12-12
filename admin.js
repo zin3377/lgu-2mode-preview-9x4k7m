@@ -3405,6 +3405,7 @@
         input.value = f.value != null ? f.value : '';
         input.placeholder = f.placeholder || '예: 서울 강남구 테헤란로 152';
         input.setAttribute('autocomplete', 'off');
+        input._initial = String(f.value || '').trim();
         wrap.appendChild(input);
         if (f.hint) {
           var hintA = document.createElement('span');
@@ -4036,6 +4037,8 @@
       finish(addrInput._resolved.lat, addrInput._resolved.lng);
       return;
     }
+    // 주소를 고치지 않았고 좌표가 이미 있으면 그대로 쓴다(매번 다시 조회해 핀이 움직이지 않게).
+    if (addrInput && addrInput._initial === addr && lat != null && lng != null) { finish(lat, lng); return; }
     if (lat != null && lng != null && (!addrInput || addrInput._manual)) { finish(lat, lng); return; }
     if (addrInput && addrInput._busyPromise) {
       addrInput._busyPromise.then(function (r) { finish(r.lat, r.lng); }, function () { finish(lat, lng); });
