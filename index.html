@@ -245,36 +245,48 @@
             <button type="button" class="radius-btn" data-radius="2000">2km</button>
           </span>
         </label>
-        <button type="button" id="uplusToggle" class="switch-btn on" role="switch" aria-checked="true" title="주변 LG유플러스 지점(직영점·대리점)을 지도와 목록에 표시합니다.">
-          <span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span>
-          <span>LG유플러스 지점</span>
-          <span class="chip chip-soft switch-state" id="uplusToggleState">켜짐</span>
-        </button>
-        <button type="button" id="compToggle" class="switch-btn" role="switch" aria-checked="false" title="주변 KT·SKT 매장을 지도와 목록에 함께 표시합니다.">
-          <span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span>
-          <span>경쟁사(KT·SKT) 비교</span>
-          <span class="chip chip-soft switch-state" id="compToggleState">꺼짐</span>
-        </button>
+        <div class="carrier-toggles" role="group" aria-label="지도에 표시할 통신사">
+          <button type="button" id="uplusToggle" class="switch-btn on" data-carrier="LGU" role="switch" aria-checked="true" title="주변 LG유플러스 지점(직영점·대리점)을 지도와 목록에 표시합니다.">
+            <span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span>
+            <span>LG유플러스</span>
+            <span class="chip chip-soft switch-state" id="uplusToggleState">켜짐</span>
+          </button>
+          <button type="button" id="ktToggle" class="switch-btn" data-carrier="KT" role="switch" aria-checked="false" title="주변 KT 매장을 지도와 목록에 표시합니다.">
+            <span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span>
+            <span>KT</span>
+            <span class="chip chip-soft switch-state" id="ktToggleState">꺼짐</span>
+          </button>
+          <button type="button" id="sktToggle" class="switch-btn" data-carrier="SKT" role="switch" aria-checked="false" title="주변 SKT 매장을 지도와 목록에 표시합니다.">
+            <span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span>
+            <span>SKT</span>
+            <span class="chip chip-soft switch-state" id="sktToggleState">꺼짐</span>
+          </button>
+        </div>
         <span id="radiusSummary"></span>
       </div>
       <div id="mapContainer" class="map-container" aria-label="우리 매장과 주변 LG유플러스 지점 지도"></div>
       <div class="map-legend">
         <span><i style="background:var(--pink)"></i>우리 매장</span>
-        <span id="legendUplus"><i style="background:#e6007e"></i>LG유플러스 지점</span>
-        <span id="legendComp"><i style="background:#3b82f6"></i>경쟁사(KT·SKT)</span>
+        <span id="legendUplus"><i style="background:var(--carrier-lgu)"></i>LG유플러스 지점</span>
+        <span id="legendKt"><i style="background:var(--carrier-kt)"></i>KT 매장</span>
+        <span id="legendSkt"><i style="background:var(--carrier-skt)"></i>SKT 매장</span>
         <span><i style="background:rgba(255,45,120,.14);border:1px dashed var(--pink)"></i>선택 반경</span>
         <span>핀을 누르면 상세가 열립니다</span>
       </div>
-      <p class="map-foot">내장 지도입니다. 외부 지도 키 없이 오프라인에서도 표시되며, 카카오 지도 연동은 2안 범위입니다. 표시된 LG유플러스 지점·경쟁사 정보는 샘플입니다.</p>
+      <p class="map-foot">내장 지도입니다. 외부 지도 키 없이 오프라인에서도 표시되며, 카카오 지도 연동은 2안 범위입니다. 표시된 LG유플러스 지점·경쟁사 정보는 샘플입니다. 경쟁매장은 이름의 통신사 표기(KT·SKT)로 갈라 표시하고, 그 밖의 매장(알뜰폰 등)은 이 탭에서 그리지 않습니다.</p>
       <div id="mapCompanyInfo" class="compare-card" hidden></div>
       <div id="nearbyLists">
         <div class="nearby-block" id="uplusBlock">
           <div class="nearby-head"><b>주변 LG유플러스 지점</b><span class="chip chip-blue" id="uplusCount"></span></div>
           <div id="uplusList" class="competitor-list"></div>
         </div>
-        <div class="nearby-block" id="compBlock" hidden>
-          <div class="nearby-head"><b>경쟁사 (KT · SKT)</b><span class="chip chip-soft" id="compCount"></span></div>
-          <div id="compList" class="competitor-list"></div>
+        <div class="nearby-block" id="ktBlock" hidden>
+          <div class="nearby-head"><b>주변 KT 매장</b><span class="chip chip-soft" id="ktCount"></span></div>
+          <div id="ktList" class="competitor-list"></div>
+        </div>
+        <div class="nearby-block" id="sktBlock" hidden>
+          <div class="nearby-head"><b>주변 SKT 매장</b><span class="chip chip-soft" id="sktCount"></span></div>
+          <div id="sktList" class="competitor-list"></div>
         </div>
       </div>
     </section>
@@ -338,7 +350,7 @@
   </section>
 
   <footer>
-    <b>LG유플러스 2모드 웹앱</b> · 정적 버전 v1.0 (1안)<br>
+    <b>LG유플러스 2모드 웹앱</b> · 정적 버전 v1.1 (1안)<br>
     고객 DB 미수집 · 문자 발송 API 없음 · 표시된 업체·경쟁매장·순위는 교체 전 샘플 데이터입니다.
   </footer>
 </main>
