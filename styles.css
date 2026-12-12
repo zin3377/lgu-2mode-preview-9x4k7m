@@ -455,3 +455,13 @@ html[data-theme="dark"] .uplus-card.active{background:#3a1626}
 }
 footer{color:var(--muted);font-size:11.5px;text-align:center;line-height:1.8;padding:8px 0 10px}
 footer b{color:var(--ink-2)}
+
+/* ---------- 상단바 관리자 화면 링크 (2안 추가) ---------- */
+.topbar-admin-link{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:30px;padding:0 12px;border-radius:999px;border:1px solid var(--pink-line);background:var(--pink-soft);color:var(--pink-dark);font-size:12px;font-weight:800;white-space:nowrap;text-decoration:none;flex:none;transition:background .15s,border-color .15s,color .15s}
+.topbar-admin-link:hover{background:var(--pink);border-color:var(--pink);color:#fff}
+.topbar-admin-link.ghost{border-color:var(--line);background:var(--surface);color:var(--ink-2)}
+.topbar-admin-link.ghost:hover{border-color:var(--pink-line);background:var(--pink-tint);color:var(--pink-dark)}
+@media(max-width:600px){
+  .topbar-admin-link{height:32px;padding:0 10px;font-size:11.5px;gap:4px}
+  .topbar-admin-link .al-label-long{display:none}
+}

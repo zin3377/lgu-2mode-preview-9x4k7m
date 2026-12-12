@@ -1,0 +1,88 @@
+/* admin.css — 관리자 화면(2안) 전용 스타일
+   styles.css의 색 변수만 그대로 쓰므로 밝은 화면·어두운 화면에서 함께 바뀐다.
+   메인 화면(index.html)은 이 파일을 읽지 않는다. */
+
+/* ---------- 상단바 보조 요소 ---------- */
+.user-chip{display:inline-flex;align-items:center;gap:4px;background:var(--pink-soft);color:var(--pink-dark);border:1px solid var(--pink-line);border-radius:999px;padding:4px 11px;font-size:11.5px;font-weight:800;white-space:nowrap;max-width:190px;overflow:hidden;text-overflow:ellipsis}
+.user-chip .chip-sub{font-weight:700;opacity:.85}
+@media(max-width:600px){.user-chip{max-width:96px;padding:4px 9px}.user-chip .chip-sub{display:none}}
+
+/* ---------- 테스트 모드 안내 ---------- */
+.mode-banner{max-width:1180px;margin:12px auto 0;display:flex;gap:10px;align-items:flex-start;padding:11px 14px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--pink);border-radius:12px;font-size:12.5px;line-height:1.55;color:var(--notice-text)}
+.mode-banner b{color:var(--ink)}
+.mode-banner .mb-body{min-width:0}
+.mode-banner .mb-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px}
+@media(max-width:600px){.mode-banner{margin:10px 10px 0;padding:10px 12px;font-size:12px}}
+
+/* ---------- 요약 타일 ---------- */
+.admin-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:10px;margin-bottom:14px}
+.sum-tile{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line-2);border-radius:14px;padding:12px 13px;box-shadow:var(--shadow);transition:border-color .15s,transform .05s}
+.sum-tile:hover{border-color:var(--pink-line)}
+.sum-tile:active{transform:translateY(1px)}
+.sum-tile b{display:block;font-size:23px;line-height:1.15;font-weight:900;color:var(--pink-dark);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.sum-tile span{display:block;margin-top:2px;font-size:11.5px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sum-tile em{display:block;margin-top:4px;font-size:11px;font-style:normal;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- 2단 배치 ---------- */
+.admin-grid{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+.admin-col{display:flex;flex-direction:column;gap:14px;min-width:0}
+@media(min-width:900px){.admin-grid{grid-template-columns:1fr 1fr}}
+.admin-section{margin-bottom:0;min-width:0}
+.sec-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.sec-head h2{font-size:16.5px;display:flex;align-items:center;gap:7px;min-width:0}
+.sec-head h2 .sec-ico{font-size:15px;line-height:1}
+.sec-head .sec-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sec-desc{margin:0 0 10px;font-size:12px;line-height:1.55;color:var(--muted)}
+.count-chip{display:inline-flex;align-items:center;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:800;background:var(--chip-bg);color:var(--ink-2);font-variant-numeric:tabular-nums}
+
+/* ---------- 목록 ---------- */
+.admin-list{list-style:none;margin:0;padding:0}
+.admin-list li{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;border-top:1px solid var(--line-2);padding:10px 0}
+.admin-list li:first-child{border-top:0;padding-top:2px}
+.admin-list li.empty{border-top:0;padding:6px 0}
+.admin-list .item-main{min-width:0;flex:1 1 auto}
+.admin-list .item-title{font-size:13.8px;font-weight:800;line-height:1.45;color:var(--ink);overflow-wrap:anywhere}
+.admin-list .item-sub{font-size:11.8px;line-height:1.5;color:var(--muted);overflow-wrap:anywhere}
+.admin-list .item-actions{display:flex;gap:6px;flex:none;padding-top:1px}
+@media(max-width:420px){.admin-list .item-actions{flex-direction:column;gap:4px}}
+
+/* ---------- 설정 ---------- */
+.settings-form{display:block}
+.set-group{border-top:1px dashed var(--line);padding-top:12px;margin-top:12px}
+.set-group:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.set-group>h3{font-size:12.5px;font-weight:800;color:var(--pink-dark);letter-spacing:.01em;margin:0 0 8px;display:flex;align-items:center;gap:6px}
+.set-grid{display:grid;grid-template-columns:1fr;gap:11px}
+@media(min-width:620px){.set-grid.two{grid-template-columns:1fr 1fr}}
+.set-grid label{font-size:12px}
+.set-note{margin:6px 0 0;font-size:11.5px;line-height:1.55;color:var(--muted)}
+.link-state{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800}
+.link-state.ok{color:var(--green)}
+.link-state.wait{color:var(--amber)}
+.set-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
+
+/* ---------- 통계 · 로그 ---------- */
+.stat-bars{display:flex;flex-direction:column;gap:9px}
+.stat-row{display:flex;align-items:center;gap:9px;font-size:12.5px}
+.stat-row .sr-name{flex:none;width:112px;font-weight:800;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat-row .sr-bar{flex:1 1 auto;height:8px;border-radius:999px;background:var(--bar-bg);overflow:hidden;min-width:40px}
+.stat-row .sr-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#ff4d8d,#e6007e)}
+.stat-row .sr-val{flex:none;font-size:11.5px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
+.stat-sep{margin:14px 0 8px;font-size:12px;font-weight:800;color:var(--ink-2)}
+
+/* ---------- 서버 연결 경고 ---------- */
+.server-alert{max-width:1180px;margin:12px auto 0;padding:10px 14px;border-radius:12px;background:var(--red-soft);color:var(--red);border:1px solid var(--danger-line);font-size:12.5px;font-weight:700}
+
+/* ---------- 모달 ---------- */
+.modal-backdrop{position:fixed;inset:0;background:rgba(12,12,24,.48);display:flex;align-items:flex-end;justify-content:center;z-index:80}
+@media(min-width:640px){.modal-backdrop{align-items:center}}
+.modal{background:var(--card);color:var(--ink);border-radius:18px 18px 0 0;padding:18px;width:100%;max-width:560px;max-height:88vh;overflow:auto;box-shadow:var(--shadow-lg)}
+@media(min-width:640px){.modal{border-radius:18px}}
+.modal h2{font-size:16.5px;margin:0 0 12px}
+.modal p{margin:0 0 10px;font-size:13px;color:var(--ink-2);line-height:1.55}
+.modal form>label{display:block;margin-bottom:11px;font-size:12px}
+.modal .btn-row{margin-top:14px}
+.modal .field-hint{display:block;margin-top:3px;font-size:11px;font-weight:500;color:var(--muted)}
+
+/* ---------- 바닥 ---------- */
+.admin-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;padding:12px 2px 4px;border-top:1px solid var(--line);font-size:11.5px;line-height:1.6;color:var(--muted)}
+.admin-foot .foot-actions{display:flex;gap:8px;flex-wrap:wrap}
