@@ -357,7 +357,7 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,va
 .switch-btn.on .switch-knob{transform:translateX(14px);background:#fff}
 .switch-btn .switch-state{margin-left:2px}
 @media(max-width:600px){.switch-btn{flex:1 1 100%;justify-content:flex-start}}
-#legendComp.off{opacity:.45}
+#legendComp.off,#legendUplus.off{opacity:.45}
 /* 주변 매장 목록 */
 .nearby-block{margin-top:14px}
 .nearby-block+.nearby-block{margin-top:16px;padding-top:14px;border-top:1px solid var(--line-2)}

@@ -2162,6 +2162,7 @@ var UPLUS_SAMPLE = {
         goal: 85,
         aiKey: '',
         aiModel: 'gemini-3.5-flash-lite',
+        showUplus: true,
         showComp: false
       },
       companies: seedCompanies(),
@@ -3023,8 +3024,10 @@ var UPLUS_SAMPLE = {
   }
 
   /* 지도 표시 규칙
-     - 기본: 우리 매장(기준점) + 주변 LG유플러스 지점(직영점·대리점)
+     - 우리 매장(기준점)은 항상 그린다.
+     - 주변 LG유플러스 지점(직영점·대리점)은 [LG유플러스 지점] 토글을 켤 때만 그린다(기본 ON).
      - 경쟁사(KT·SKT)는 [경쟁사 비교] 토글을 켤 때만 그린다(기본 OFF). */
+  function showBranches() { return state.settings.showUplus !== false; }
   function showCompetitors() { return !!state.settings.showComp; }
   function branchList(company) {
     return (company.uplus || []).filter(function (b) { return b.lat != null && b.lng != null; });
@@ -3044,7 +3047,7 @@ var UPLUS_SAMPLE = {
       box.innerHTML = '<div style="padding:18px"><p class="muted" style="margin:0">이 업체는 좌표가 없어 지도를 표시할 수 없습니다. 엑셀 업로드 시 <b>위도·경도</b> 열을 채우면 지도가 표시됩니다.</p></div>';
       return;
     }
-    var branches = branchList(company);
+    var branches = showBranches() ? branchList(company) : [];
     var comps = showCompetitors() ? (company.competitors || []) : [];
     // 좌표가 없는 매장은 지도에 그릴 수 없어 건너뛴다(원본 인덱스는 유지해 핀·카드 선택이 어긋나지 않게 한다).
     var validComps = comps.map(function (c, i) { return { c: c, i: i }; })
@@ -3090,7 +3093,10 @@ var UPLUS_SAMPLE = {
       bg += '<line class="m-road-dash" x1="' + r[0].toFixed(1) + '" y1="' + r[1].toFixed(1) + '" x2="' + r[2].toFixed(1) + '" y2="' + r[3].toFixed(1) + '" stroke-width="1.3" stroke-dasharray="8 7"/>';
     });
 
-    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(company.name) + ' 기준 주변 LG유플러스 지점' + (showCompetitors() ? '과 경쟁매장' : '') + ' 지도">';
+    var layerText = [];
+    if (showBranches()) layerText.push('주변 LG유플러스 지점');
+    if (showCompetitors()) layerText.push('경쟁매장');
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(company.name) + ' 기준 ' + (layerText.length ? layerText.join('과 ') : '우리 매장만') + ' 지도">';
     svg += bg;
     svg += '<circle class="m-radius" cx="' + own.x.toFixed(1) + '" cy="' + own.y.toFixed(1) + '" r="' + radiusPx.toFixed(1) + '" fill="rgba(255,45,120,.09)" stroke-width="1.6" stroke-dasharray="7 5"/>';
 
@@ -3150,15 +3156,22 @@ var UPLUS_SAMPLE = {
     if (!company) { box.textContent = ''; return; }
     if (company.lat == null || company.lng == null) { box.textContent = '좌표 없음 — 엑셀의 위도·경도 열을 채워 주세요.'; return; }
     var label = radiusLabel(radius);
+    var uOn = showBranches(), cOn = showCompetitors();
+    if (!uOn && !cOn) { box.innerHTML = '지점·경쟁사 표시 꺼짐 · 우리 매장 기준점만 표시합니다'; return; }
     var branches = branchList(company).map(function (b) { return { c: b, d: haversine(company, b) }; })
       .sort(function (a, b) { return a.d - b.d; });
     var bWithin = branches.filter(function (x) { return x.d <= radius; });
     var comps = (company.competitors || []).filter(function (c) { return c.lat != null && c.lng != null; })
       .map(function (c) { return { c: c, d: haversine(company, c) }; });
     var cWithin = comps.filter(function (x) { return x.d <= radius; });
-    var html = '반경 ' + label + ' 내 LG유플러스 지점 <b>' + bWithin.length + '곳</b>';
-    if (bWithin.length) html += ' · 최근접 ' + esc(bWithin[0].c.name) + ' ' + fmtDist(bWithin[0].d);
-    if (showCompetitors()) {
+    var html;
+    if (uOn) {
+      html = '반경 ' + label + ' 내 LG유플러스 지점 <b>' + bWithin.length + '곳</b>';
+      if (bWithin.length) html += ' · 최근접 ' + esc(bWithin[0].c.name) + ' ' + fmtDist(bWithin[0].d);
+    } else {
+      html = 'LG유플러스 지점 숨김';
+    }
+    if (cOn) {
       var rated = cWithin.filter(function (x) { return isFinite(num(x.c.rating)); });
       var avg = rated.length ? (rated.reduce(function (t, x) { return t + num(x.c.rating); }, 0) / rated.length).toFixed(1) : null;
       html += ' · 경쟁사 <b>' + cWithin.length + '곳</b>' + (avg ? ' (평균 평점 ' + avg + ')' : '');
@@ -3169,14 +3182,22 @@ var UPLUS_SAMPLE = {
   }
 
   function renderNearbyList(company, radius, sel) {
-    var uBox = $('uplusList'), cBox = $('compList'), cBlock = $('compBlock');
+    var uBox = $('uplusList'), cBox = $('compList'), cBlock = $('compBlock'), uBlock = $('uplusBlock');
     if (!company || company.lat == null) {
-      uBox.innerHTML = ''; cBox.innerHTML = ''; if (cBlock) cBlock.hidden = true;
+      uBox.innerHTML = ''; cBox.innerHTML = '';
+      if (cBlock) cBlock.hidden = true;
+      if (uBlock) uBlock.hidden = true;
       setText('uplusCount', ''); setText('compCount', ''); return;
     }
     var branches = branchList(company).map(function (b) { return { c: b, d: haversine(company, b) }; })
       .sort(function (a, b) { return a.d - b.d; });
     var bWithin = branches.filter(function (x) { return x.d <= radius; });
+    if (!showBranches()) {
+      if (uBlock) uBlock.hidden = true;
+      uBox.innerHTML = '';
+      setText('uplusCount', '');
+    } else {
+    if (uBlock) uBlock.hidden = false;
     setText('uplusCount', '반경 ' + radiusLabel(radius) + ' 내 ' + bWithin.length + '곳 · 전체 ' + branches.length + '곳');
     uBox.innerHTML = branches.map(function (x, i) {
       var out = x.d > radius;
@@ -3185,6 +3206,7 @@ var UPLUS_SAMPLE = {
         '<b>' + esc(x.c.name) + ' <span class="pill info">' + esc(x.c.type || '지점') + '</span>' + (out ? ' <span class="pill warn">반경 밖</span>' : '') + '</b>' +
         '<small><span class="dist">' + fmtDist(x.d) + '</span> · ' + esc(x.c.hours || '영업시간 미등록') + '<br>' + esc(x.c.note || '') + '</small></button>';
     }).join('') || '<p class="muted">이 업체 주변 LG유플러스 지점 정보가 없습니다. 샘플 업체를 고르거나, 등록된 지점이 있는 업체를 선택해 보세요.</p>';
+    }
 
     if (showCompetitors()) {
       var comps = (company.competitors || []).filter(function (c) { return c.lat != null && c.lng != null; })
@@ -3255,6 +3277,18 @@ var UPLUS_SAMPLE = {
     save();
   }
 
+  function syncUplusToggle() {
+    var on = showBranches();
+    var btn = $('uplusToggle');
+    if (!btn) return;
+    btn.setAttribute('aria-checked', on ? 'true' : 'false');
+    btn.classList.toggle('on', on);
+    var chip = $('uplusToggleState');
+    if (chip) chip.textContent = on ? '켜짐' : '꺼짐';
+    var legend = $('legendUplus');
+    if (legend) legend.classList.toggle('off', !on);
+  }
+
   function syncCompToggle() {
     var on = showCompetitors();
     var btn = $('compToggle');
@@ -3283,6 +3317,7 @@ var UPLUS_SAMPLE = {
     $$('#radiusRow .radius-btn').forEach(function (b) {
       b.classList.toggle('active', num(b.getAttribute('data-radius')) === radius);
     });
+    syncUplusToggle();
     syncCompToggle();
     var mSel = currentSel();
     drawMap(company, radius, mSel);
@@ -3918,6 +3953,15 @@ var UPLUS_SAMPLE = {
     $('compList').addEventListener('click', function (e) {
       var b = e.target.closest('[data-comp-card]');
       if (b) selectPin('comp', num(b.getAttribute('data-comp-card')));
+    });
+    // LG유플러스 지점 토글 — 기본 ON
+    $('uplusToggle').addEventListener('click', function () {
+      state.settings.showUplus = !showBranches();
+      var s = currentSel();
+      if (!state.settings.showUplus && s && s.kind === 'uplus') state.map.sel = null;
+      save();
+      renderMap();
+      toast(state.settings.showUplus ? 'LG유플러스 지점을 지도에 표시합니다.' : 'LG유플러스 지점을 지도에서 숨겼습니다.');
     });
     // 경쟁사(KT·SKT) 비교 토글 — 기본 OFF
     $('compToggle').addEventListener('click', function () {

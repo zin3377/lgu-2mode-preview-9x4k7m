@@ -245,6 +245,11 @@
             <button type="button" class="radius-btn" data-radius="2000">2km</button>
           </span>
         </label>
+        <button type="button" id="uplusToggle" class="switch-btn on" role="switch" aria-checked="true" title="주변 LG유플러스 지점(직영점·대리점)을 지도와 목록에 표시합니다.">
+          <span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span>
+          <span>LG유플러스 지점</span>
+          <span class="chip chip-soft switch-state" id="uplusToggleState">켜짐</span>
+        </button>
         <button type="button" id="compToggle" class="switch-btn" role="switch" aria-checked="false" title="주변 KT·SKT 매장을 지도와 목록에 함께 표시합니다.">
           <span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span>
           <span>경쟁사(KT·SKT) 비교</span>
@@ -255,7 +260,7 @@
       <div id="mapContainer" class="map-container" aria-label="우리 매장과 주변 LG유플러스 지점 지도"></div>
       <div class="map-legend">
         <span><i style="background:var(--pink)"></i>우리 매장</span>
-        <span><i style="background:#e6007e"></i>LG유플러스 지점</span>
+        <span id="legendUplus"><i style="background:#e6007e"></i>LG유플러스 지점</span>
         <span id="legendComp"><i style="background:#3b82f6"></i>경쟁사(KT·SKT)</span>
         <span><i style="background:rgba(255,45,120,.14);border:1px dashed var(--pink)"></i>선택 반경</span>
         <span>핀을 누르면 상세가 열립니다</span>
@@ -263,7 +268,7 @@
       <p class="map-foot">내장 지도입니다. 외부 지도 키 없이 오프라인에서도 표시되며, 카카오 지도 연동은 2안 범위입니다. 표시된 LG유플러스 지점·경쟁사 정보는 샘플입니다.</p>
       <div id="mapCompanyInfo" class="compare-card" hidden></div>
       <div id="nearbyLists">
-        <div class="nearby-block">
+        <div class="nearby-block" id="uplusBlock">
           <div class="nearby-head"><b>주변 LG유플러스 지점</b><span class="chip chip-blue" id="uplusCount"></span></div>
           <div id="uplusList" class="competitor-list"></div>
         </div>
