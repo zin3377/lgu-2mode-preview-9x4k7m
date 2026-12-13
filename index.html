@@ -89,8 +89,9 @@ ul{margin:0;padding:0;list-style:none}
 .view-title{margin:4px 0 12px}
 
 /* 반경·필터 */
-.radius-row{display:flex;gap:8px;margin-bottom:14px}
-.radius-btn{flex:1;padding:11px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font-weight:800}
+.radius-row{display:flex;gap:6px;margin-bottom:14px}
+.radius-btn{flex:1 1 0;min-width:0;padding:11px 4px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font-weight:800;font-size:14px;letter-spacing:-.02em;white-space:nowrap}
+@media(max-width:380px){.radius-row{gap:5px}.radius-btn{padding:10px 2px;font-size:13px}}
 .radius-btn.is-on{background:var(--pink-soft);border-color:var(--pink-line);color:var(--pink-dark)}
 .filter-row{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0 10px}
 .chip{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--chip-bg);color:var(--ink-2);font-size:13px;font-weight:700}
@@ -182,7 +183,7 @@ ul{margin:0;padding:0;list-style:none}
   .topbar-inner{max-width:1180px}
   #viewStatus,#viewBoard{max-width:820px;margin:0 auto}
   #viewDash{display:grid;grid-template-columns:390px minmax(0,1fr);column-gap:24px;align-items:start}
-  #viewDash>.radius-row{grid-column:1/-1}
+  #viewDash>.radius-row{grid-column:1/-1;max-width:620px}
   #viewDash>#summaryCards{grid-column:1/-1;margin-bottom:2px}
   #viewDash>.map-card{margin-top:0;grid-column:1;grid-row:3/span 3;position:sticky;top:96px}
   #viewDash>#categoryFilter{grid-column:2;grid-row:3;margin:0 0 10px}
@@ -247,9 +248,11 @@ ul{margin:0;padding:0;list-style:none}
     <!-- 2. 인근 밀도 대시보드 -->
     <section id="viewDash" class="view" aria-label="인근 업체 대시보드">
       <div class="radius-row" role="group" aria-label="반경 선택">
-        <button type="button" class="radius-btn" data-radius="500">500m</button>
-        <button type="button" class="radius-btn is-on" data-radius="1000">1km</button>
-        <button type="button" class="radius-btn" data-radius="3000">3km</button>
+        <button type="button" class="radius-btn" data-radius="500" aria-pressed="false">500m</button>
+        <button type="button" class="radius-btn is-on" data-radius="1000" aria-pressed="true">1km</button>
+        <button type="button" class="radius-btn" data-radius="3000" aria-pressed="false">3km</button>
+        <button type="button" class="radius-btn" data-radius="5000" aria-pressed="false">5km</button>
+        <button type="button" class="radius-btn" data-radius="10000" aria-pressed="false">10km</button>
       </div>
 
       <div id="summaryCards" class="summary-grid" aria-label="업종별 업체 수"></div>
@@ -332,6 +335,8 @@ ul{margin:0;padding:0;list-style:none}
  *
  *   SegData.getStore()                  -> Promise<{id,name,address,lat,lng}>
  *   SegData.getBusinesses(radiusM)      -> Promise<Business[]>  // 반경 내 업체
+ *   SegData.RADIUS_STEPS               -> [500,1000,3000,5000,10000] (화면 반경 버튼)
+ *   SegData.MAX_RADIUS                 -> 10000 (전체 업체 = 반경 10km)
  *   SegData.getBoard()                  -> Promise<Post[]>      // 교육·정책 자료
  *   SegData.saveStatus(bizId, status, memo) -> Promise<void>    // 공략 상태 저장
  *   SegData.loadStatuses()              -> Promise<{[bizId]:{status,memo,updatedAt}}>
@@ -371,7 +376,11 @@ ul{margin:0;padding:0;list-style:none}
     lng: 126.9780
   };
 
-  /* 샘플 업체: 이름·주소는 전부 가상의 예시다. dx/dy는 판매점 기준 미터 오프셋. */
+  /* 반경 5단계: 500m · 1km · 3km · 5km · 10km */
+  var RADIUS_STEPS = [500, 1000, 3000, 5000, 10000];
+
+  /* 샘플 업체: 이름·주소는 전부 가상의 예시다. dx/dy는 판매점 기준 미터 오프셋.
+     위쪽은 반경 3km 이내, 아래쪽 두 묶음은 3~5km 구간과 5~10km 구간 샘플이다. */
   var SAMPLE_BUSINESSES = [
     ['맛나분식', 'food', 120, 40], ['행복한밥상', 'food', -210, 90],
     ['청춘치킨', 'food', 260, -140], ['바다횟집', 'food', -80, -320],
@@ -390,7 +399,31 @@ ul{margin:0;padding:0;list-style:none}
     ['미래로지스', 'corp', 540, -420], ['(주)청운건설', 'corp', -680, -190],
     ['스마트솔루션', 'corp', 1120, 210], ['(주)정우식품', 'corp', -1380, -640],
     ['먼동네식당', 'food', 2100, 900], ['외곽카페', 'cafe', -2400, 1100],
-    ['(주)한강유통', 'corp', 2600, -1300], ['큰길마트', 'retail', -1950, -1600]
+    ['(주)한강유통', 'corp', 2600, -1300], ['큰길마트', 'retail', -1950, -1600],
+    /* 3km~5km 구간 */
+    ['삼거리순대국', 'food', 3200, 900], ['옥상포차', 'food', -2800, 1900],
+    ['주말농장식당', 'food', 1500, -3900], ['바람난곱창', 'food', 4400, -1200],
+    ['카페모먼트', 'cafe', -3300, -1100], ['빵굽는오후', 'cafe', 2900, 2500],
+    ['필름카메라카페', 'cafe', -4300, 1600],
+    ['우리동네철물', 'retail', 3600, 2200], ['패션아울렛온', 'retail', -3700, -2200],
+    ['반려동물용품', 'retail', 4700, 800],
+    ['미용실라온', 'service', 3400, -1500], ['자동차정비한길', 'service', -2600, 3300],
+    ['키즈어학원', 'service', 3900, 2900],
+    ['(주)금호물류', 'corp', 3100, -2600], ['(주)다온이엔지', 'corp', -3900, 700],
+    ['세진정밀', 'corp', 4300, -2400], ['(주)라온테크놀로지', 'corp', -4500, -2100],
+    /* 5km~10km 구간 */
+    ['구도심갈비집', 'food', 6200, 2800], ['황토숯불닭갈비', 'food', -5400, 3600],
+    ['장어마을', 'food', 7100, -3900], ['버스터미널분식', 'food', -8200, -2800],
+    ['한우명가', 'food', 8800, 4200],
+    ['강변뷰카페', 'cafe', 5600, -4400], ['로컬베이커리광장', 'cafe', -6700, 2900],
+    ['무인카페24', 'cafe', 7900, 5100], ['북카페책갈피', 'cafe', -8800, -1400],
+    ['대형생활마트', 'retail', 6100, 5200], ['골프용품샵', 'retail', -5900, -5600],
+    ['가구할인매장', 'retail', 9400, -2500], ['화훼도매시장', 'retail', -7700, 4700],
+    ['프리미엄세차장', 'service', 5800, 6100], ['사진관스튜디오', 'service', -6400, -4300],
+    ['학원가입시센터', 'service', 8300, 3200], ['한의원광장점', 'service', 8900, -3300],
+    ['(주)서부물류센터', 'corp', 6500, -5900], ['(주)광명산업', 'corp', -7200, 5600],
+    ['태강건설', 'corp', 8400, 4900], ['(주)누리소프트', 'corp', -9300, -2500],
+    ['대한정공', 'corp', 5400, 7300], ['(주)씨엘테크', 'corp', -6800, -6300]
   ].map(function (row, i) {
     var dx = row[2], dy = row[3];
     return {
@@ -439,6 +472,8 @@ ul{margin:0;padding:0;list-style:none}
   var SegData = {
     CATEGORIES: CATEGORIES,
     STATUSES: STATUSES,
+    RADIUS_STEPS: RADIUS_STEPS,
+    MAX_RADIUS: RADIUS_STEPS[RADIUS_STEPS.length - 1],
     isSample: true,
 
     getStore: function () { return Promise.resolve(STORE); },
@@ -582,7 +617,11 @@ ul{margin:0;padding:0;list-style:none}
   /* ---------- 대시보드 ---------- */
   document.querySelectorAll('.radius-btn').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      document.querySelectorAll('.radius-btn').forEach(function (b) { b.classList.toggle('is-on', b === btn); });
+      document.querySelectorAll('.radius-btn').forEach(function (b) {
+        var on = b === btn;
+        b.classList.toggle('is-on', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
       state.radius = Number(btn.dataset.radius);
       loadBusinesses();
     });
@@ -649,32 +688,41 @@ ul{margin:0;padding:0;list-style:none}
     bindBizItems($('bizList'));
   }
 
-  /* 지도: 내장 SVG. 실연동 시 피클이 카카오 지도로 교체할 자리다. */
+  /* 지도: 내장 SVG. 실연동 시 피클이 카카오 지도로 교체할 자리다.
+     선택한 반경(500m~10km)에 맞춰 배율·동심원(반경의 1/5 간격)·거리 라벨을 다시 그린다. */
   function renderMap() {
     var list = visibleBusinesses();
     var R = state.radius;
     var size = 360, cx = size / 2, cy = size / 2;
     var scale = (size / 2 - 18) / R;
+    /* 넓은 반경에서는 핀이 겹치지 않게 조금 작게 그린다 */
+    var dense = list.length > 40 || R >= 5000;
+    var pinR = dense ? 4.4 : 6.5;
+    var pinRopen = dense ? 5.6 : 8;
+    var haloW = dense ? 1.6 : 2.2;
     var parts = [];
-    parts.push('<svg viewBox="0 0 ' + size + ' ' + size + '" role="img" aria-label="판매점 반경 ' + fmtDist(R) + ' 업체 지도">');
+    parts.push('<svg viewBox="0 0 ' + size + ' ' + size + '" role="img" aria-label="판매점 반경 ' + fmtDist(R) + ', 업체 ' + list.length + '곳 지도">');
     parts.push('<rect width="' + size + '" height="' + size + '" fill="var(--map-bg)"/>');
-    for (var i = 1; i <= 3; i++) {
-      var rr = (R * i / 3) * scale;
-      parts.push('<circle cx="' + cx + '" cy="' + cy + '" r="' + rr.toFixed(1) +
-        '" fill="none" stroke="var(--line)" stroke-dasharray="4 5"/>');
-    }
-    parts.push('<circle cx="' + cx + '" cy="' + cy + '" r="' + (R * scale).toFixed(1) +
-      '" fill="rgba(230,0,126,.05)" stroke="#e6007e" stroke-opacity=".45"/>');
     parts.push('<line x1="0" y1="' + cy + '" x2="' + size + '" y2="' + cy + '" stroke="var(--map-road)" stroke-width="14"/>');
     parts.push('<line x1="' + cx + '" y1="0" x2="' + cx + '" y2="' + size + '" stroke="var(--map-road)" stroke-width="14"/>');
+    parts.push('<circle cx="' + cx + '" cy="' + cy + '" r="' + (R * scale).toFixed(1) +
+      '" fill="rgba(230,0,126,.05)" stroke="#e6007e" stroke-opacity=".45"/>');
+    for (var i = 1; i <= 4; i++) {
+      var rr = (R * i / 5) * scale;
+      parts.push('<circle cx="' + cx + '" cy="' + cy + '" r="' + rr.toFixed(1) +
+        '" fill="none" stroke="var(--line)" stroke-dasharray="4 5"/>');
+      parts.push('<text x="' + (cx + 5).toFixed(1) + '" y="' + (cy - rr + 9).toFixed(1) +
+        '" font-size="9" font-weight="700" fill="var(--muted)" stroke="var(--map-halo)" stroke-width="2.5" paint-order="stroke">' +
+        fmtDist(Math.round(R * i / 5)) + '</text>');
+    }
     list.forEach(function (b) {
       var x = cx + b.dx * scale, y = cy - b.dy * scale;
       var c = catOf(b.category);
       var st = statusOf(b.id);
       parts.push('<g class="pin" data-biz="' + b.id + '" tabindex="0" role="button" aria-label="' + esc(b.name) + '">' +
         '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="15" fill="transparent"/>' +
-        '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (st === 'open' ? 8 : 6.5) +
-        '" fill="' + c.color + '" stroke="var(--map-halo)" stroke-width="2.2"/>' +
+        '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (st === 'open' ? pinRopen : pinR) +
+        '" fill="' + c.color + '" stroke="var(--map-halo)" stroke-width="' + haloW + '"/>' +
         (st !== 'none'
           ? '<text x="' + x.toFixed(1) + '" y="' + (y - 11).toFixed(1) + '" font-size="9.5" font-weight="800" text-anchor="middle" fill="var(--map-label)" stroke="var(--map-halo)" stroke-width="3" paint-order="stroke">' + esc(statusLabel(st)) + '</text>'
           : '') +
@@ -715,7 +763,7 @@ ul{margin:0;padding:0;list-style:none}
   }
 
   function exportCsv() {
-    SegData.getBusinesses(3000).then(function (all) {
+    SegData.getBusinesses(SegData.MAX_RADIUS).then(function (all) {
       var rows = [['업체명', '업종', '거리(m)', '공략상태', '메모', '최종수정']];
       all.forEach(function (b) {
         var s = state.statuses[b.id];
@@ -742,7 +790,7 @@ ul{margin:0;padding:0;list-style:none}
   $('csvBtn').addEventListener('click', exportCsv);
 
   function renderStatusView() {
-    SegData.getBusinesses(3000).then(function (all) {
+    SegData.getBusinesses(SegData.MAX_RADIUS).then(function (all) {
       var counts = { none: 0, visit: 0, propose: 0, open: 0 };
       all.forEach(function (b) { counts[statusOf(b.id)]++; });
       $('statusSummary').innerHTML = SegData.STATUSES.map(function (s) {
@@ -791,7 +839,7 @@ ul{margin:0;padding:0;list-style:none}
 
   /* ---------- 업체 상세 시트 ---------- */
   function openSheet(bizId) {
-    SegData.getBusinesses(3000).then(function (all) {
+    SegData.getBusinesses(SegData.MAX_RADIUS).then(function (all) {
       var b = all.filter(function (x) { return x.id === bizId; })[0];
       if (!b) return;
       state.sheetBiz = b;
