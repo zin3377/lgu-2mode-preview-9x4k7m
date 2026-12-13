@@ -20,6 +20,9 @@
     businesses: [],      // 현재 반경 내 전체
     statuses: {},        // bizId -> {status, memo}
     boardKind: '',
+    boardQuery: '',
+    query: '',
+    onlyNone: false,
     posts: [],
     sheetBiz: null,
     sheetStatus: 'none'
@@ -54,32 +57,54 @@
   }
 
   /* ---------- 로그인 게이트 ---------- */
-  function enterApp() {
+  var SESSION_KEY = 'lguSeg.session.v1';
+  function enterApp(session) {
+    try { localStorage.setItem(SESSION_KEY, JSON.stringify(session || { mode: 'prototype' })); } catch (e) {}
     $('loginGate').hidden = true;
     $('app').hidden = false;
     initApp();
+  }
+  function restoreSession() {
+    try {
+      var raw = localStorage.getItem(SESSION_KEY);
+      if (raw) { enterApp(JSON.parse(raw)); return true; }
+    } catch (e) {}
+    return false;
   }
   $('loginForm').addEventListener('submit', function (e) {
     e.preventDefault();
     var id = $('loginId').value.trim();
     var pw = $('loginPw').value;
-    SegAuth.login(id, pw).then(enterApp).catch(function (err) {
+    SegAuth.login(id, pw).then(function (sess) { enterApp(sess); }).catch(function (err) {
       var el = $('loginError');
       el.textContent = err.message;
       el.hidden = false;
     });
   });
-  $('demoBtn').addEventListener('click', function () { SegAuth.demo().then(enterApp); });
+  $('demoBtn').addEventListener('click', function () { SegAuth.demo().then(function (sess) { enterApp(sess); }); });
+  $('pwToggle').addEventListener('click', function () {
+    var pw = $('loginPw'); var show = pw.type === 'password';
+    pw.type = show ? 'text' : 'password';
+    $('pwToggle').setAttribute('aria-label', show ? '비밀번호 숨기기' : '비밀번호 보기');
+    $('pwToggle').title = show ? '비밀번호 숨기기' : '비밀번호 보기';
+  });
   $('logoutBtn').addEventListener('click', function () {
+    try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
     $('app').hidden = true;
     $('loginGate').hidden = false;
     $('loginPw').value = '';
   });
+  function syncThemeBtn() {
+    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    $('themeBtn').textContent = dark ? '◐ 밝게' : '◐ 어둡게';
+  }
   $('themeBtn').addEventListener('click', function () {
     var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', next);
     try { localStorage.setItem('lgu2mode.theme', next); } catch (e) {}
+    syncThemeBtn();
   });
+  syncThemeBtn();
 
   /* ---------- 탭 전환 ---------- */
   document.querySelectorAll('.tab').forEach(function (tab) {
@@ -113,6 +138,7 @@
     box.querySelectorAll('.chip').forEach(function (chip) {
       chip.addEventListener('click', function () {
         state.category = chip.dataset.cat;
+        renderSummary();
         renderCategoryFilter();
         renderBizList();
         renderMap();
@@ -123,24 +149,39 @@
   function renderSummary() {
     var counts = SegData._countByCategory(state.businesses);
     $('summaryCards').innerHTML = SegData.CATEGORIES.map(function (c) {
-      return '<div class="summary-card"><div class="num">' + counts[c.key] + '</div>' +
-        '<div class="lbl"><span class="dot" style="background:' + c.color + '"></span>' + esc(c.label) + '</div></div>';
+      return '<button type="button" class="summary-card' + (state.category === c.key ? ' is-on' : '') +
+        '" data-summary-cat="' + c.key + '" aria-pressed="' + (state.category === c.key) + '">' +
+        '<div class="num">' + counts[c.key] + '</div>' +
+        '<div class="lbl"><span class="dot" style="background:' + c.color + '"></span>' + esc(c.label) + '</div></button>';
     }).join('');
+    $('summaryCards').querySelectorAll('[data-summary-cat]').forEach(function (card) {
+      card.addEventListener('click', function () {
+        state.category = state.category === card.dataset.summaryCat ? '' : card.dataset.summaryCat;
+        renderSummary(); renderCategoryFilter(); renderBizList(); renderMap();
+      });
+    });
   }
 
   function visibleBusinesses() {
-    return SegData._filter(state.businesses, state.radius, state.category || null);
+    var q = state.query.trim().toLowerCase();
+    return SegData._filter(state.businesses, state.radius, state.category || null).filter(function (b) {
+      if (state.onlyNone && statusOf(b.id) !== 'none') return false;
+      if (q && (b.name + ' ' + b.address).toLowerCase().indexOf(q) === -1) return false;
+      return true;
+    });
   }
 
-  function bizItemHtml(b) {
+  function bizItemHtml(b, showUpdated) {
     var c = catOf(b.category);
     var st = statusOf(b.id);
-    var memo = state.statuses[b.id] && state.statuses[b.id].memo;
-    return '<li><button type="button" class="biz-item" data-biz="' + b.id + '">' +
+    var rec = state.statuses[b.id] || {};
+    var updated = showUpdated && rec.updatedAt ? ' · 수정 ' + esc(String(rec.updatedAt).slice(0, 10)) : '';
+    return '<li><button type="button" class="biz-item" data-biz="' + b.id + '" data-biz-id="' + b.id + '">' +
       '<span class="biz-dot" style="background:' + c.color + '"></span>' +
       '<span class="biz-main"><span class="biz-name">' + esc(b.name) + '</span>' +
-      '<span class="biz-meta" style="display:block">' + esc(c.label) + ' · ' + fmtDist(b.distanceM) +
-      (memo ? ' · ' + esc(memo) : '') + '</span></span>' +
+      '<span class="biz-meta" style="display:block">' + esc(c.label) + ' · ' + fmtDist(b.distanceM) + updated +
+      (rec.memo ? ' · ' + esc(rec.memo) : '') + '</span>' +
+      '<span class="biz-addr" style="display:block">' + esc(b.address) + '</span></span>' +
       '<span class="status-pill ' + st + '">' + esc(statusLabel(st)) + '</span>' +
       '</button></li>';
   }
@@ -176,6 +217,8 @@
       '" fill="rgba(230,0,126,.05)" stroke="#e6007e" stroke-opacity=".45"/>');
     parts.push('<line x1="0" y1="' + cy + '" x2="' + size + '" y2="' + cy + '" stroke="var(--map-road)" stroke-width="14"/>');
     parts.push('<line x1="' + cx + '" y1="0" x2="' + cx + '" y2="' + size + '" stroke="var(--map-road)" stroke-width="14"/>');
+    var labelIds = {};
+    list.slice(0, 5).forEach(function (b) { labelIds[b.id] = true; });
     list.forEach(function (b) {
       var x = cx + b.dx * scale, y = cy - b.dy * scale;
       var c = catOf(b.category);
@@ -184,9 +227,11 @@
         '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="15" fill="transparent"/>' +
         '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (st === 'open' ? 8 : 6.5) +
         '" fill="' + c.color + '" stroke="var(--map-halo)" stroke-width="2.2"/>' +
-        (st !== 'none'
-          ? '<text x="' + x.toFixed(1) + '" y="' + (y - 11).toFixed(1) + '" font-size="9.5" font-weight="800" text-anchor="middle" fill="var(--map-label)" stroke="var(--map-halo)" stroke-width="3" paint-order="stroke">' + esc(statusLabel(st)) + '</text>'
-          : '') +
+        (labelIds[b.id]
+          ? '<text x="' + x.toFixed(1) + '" y="' + (y - 11).toFixed(1) + '" font-size="9.5" font-weight="800" text-anchor="middle" fill="var(--map-label)" stroke="var(--map-halo)" stroke-width="3" paint-order="stroke">' + esc(b.name) + (st !== 'none' ? ' · ' + esc(statusLabel(st)) : '') + '</text>'
+          : (st !== 'none'
+            ? '<text x="' + x.toFixed(1) + '" y="' + (y - 11).toFixed(1) + '" font-size="9.5" font-weight="800" text-anchor="middle" fill="var(--map-label)" stroke="var(--map-halo)" stroke-width="3" paint-order="stroke">' + esc(statusLabel(st)) + '</text>'
+            : '')) +
         '</g>');
     });
     parts.push('<circle cx="' + cx + '" cy="' + cy + '" r="9" fill="#e6007e" stroke="var(--map-halo)" stroke-width="3"/>');
@@ -197,7 +242,17 @@
     $('mapLegend').innerHTML = SegData.CATEGORIES.map(function (c) {
       return '<span><span class="dot" style="background:' + c.color + '"></span>' + esc(c.label) + '</span>';
     }).join('');
-    bindBizItems($('mapBox'));
+    $('mapBox').querySelectorAll('[data-biz]').forEach(function (pin) {
+      pin.addEventListener('click', function () { highlightBiz(pin.dataset.biz); });
+    });
+  }
+  function highlightBiz(bizId) {
+    var el = $('bizList').querySelector('[data-biz-id="' + bizId + '"]');
+    document.querySelectorAll('.biz-item.is-highlight').forEach(function (x) { x.classList.remove('is-highlight'); });
+    if (!el) { openSheet(bizId); return; }
+    el.classList.add('is-highlight');
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    el.focus({ preventScroll: true });
   }
 
   function loadBusinesses() {
@@ -211,21 +266,46 @@
 
   /* ---------- 공략 현황 ---------- */
   function renderStatusView() {
-    SegData.getBusinesses(3000).then(function (all) {
+    SegData.getBusinesses(state.radius).then(function (all) {
       var counts = { none: 0, visit: 0, propose: 0, open: 0 };
       all.forEach(function (b) { counts[statusOf(b.id)]++; });
-      $('statusSummary').innerHTML = SegData.STATUSES.map(function (s) {
-        return '<div class="summary-card"><div class="num">' + counts[s.key] + '</div>' +
-          '<div class="lbl">' + esc(s.label) + '</div></div>';
+      var touchedCount = all.length - counts.none;
+      var pct = all.length ? Math.round(touchedCount / all.length * 100) : 0;
+      $('statusRadius').textContent = '기준 반경 ' + fmtDist(state.radius) + ' · 전체 ' + all.length + '곳 (대시보드 반경 선택과 연동)';
+      $('progressBar').style.width = pct + '%';
+      $('progressText').textContent = '공략 진행률 ' + pct + '% (' + touchedCount + '/' + all.length + '곳 접촉)';
+      $('statusSummary').innerHTML = SegData.STATUSES.map(function (st) {
+        return '<div class="summary-card"><div class="num">' + counts[st.key] + '</div>' +
+          '<div class="lbl">' + esc(st.label) + '</div></div>';
       }).join('');
       var touched = all.filter(function (b) { return statusOf(b.id) !== 'none'; });
       var rest = all.filter(function (b) { return statusOf(b.id) === 'none'; });
       $('statusList').innerHTML =
-        (touched.length ? touched.map(bizItemHtml).join('') : '') +
-        rest.map(bizItemHtml).join('');
+        (touched.length ? '<li class="list-section">진행 중 (' + touched.length + ')</li>' +
+          touched.map(function (b) { return bizItemHtml(b, true); }).join('') : '') +
+        (rest.length ? '<li class="list-section">미접촉 (' + rest.length + ')</li>' +
+          rest.map(function (b) { return bizItemHtml(b, true); }).join('') : '');
       bindBizItems($('statusList'));
     });
   }
+  $('csvBtn').addEventListener('click', function () {
+    SegData.getBusinesses(state.radius).then(function (all) {
+      var cell = function (v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; };
+      var rows = [['업체명', '업종', '주소', '거리(m)', '상태', '메모', '마지막 수정']];
+      all.forEach(function (b) {
+        var rec = state.statuses[b.id] || {};
+        rows.push([b.name, catOf(b.category).label, b.address, b.distanceM,
+          statusLabel(statusOf(b.id)), rec.memo || '', rec.updatedAt ? String(rec.updatedAt).slice(0, 10) : '']);
+      });
+      var csv = '\uFEFF' + rows.map(function (r) { return r.map(cell).join(','); }).join('\r\n');
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+      a.download = 'seg-공략현황-' + fmtDist(state.radius) + '.csv';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+      toast('CSV 다운로드 시작');
+    });
+  });
 
   /* ---------- 자료실 ---------- */
   document.querySelectorAll('#boardFilter .chip').forEach(function (chip) {
@@ -238,16 +318,27 @@
     });
   });
 
+  $('boardSearch').addEventListener('input', function () {
+    state.boardQuery = $('boardSearch').value; renderBoard();
+  });
   function renderBoard() {
-    var list = state.posts.filter(function (p) { return !state.boardKind || p.kind === state.boardKind; });
+    var q = state.boardQuery.trim().toLowerCase();
+    var newest = state.posts.reduce(function (m, p) { return p.date > m ? p.date : m; }, '');
+    var list = state.posts.filter(function (p) {
+      if (state.boardKind && p.kind !== state.boardKind) return false;
+      if (q && (p.title + ' ' + p.body).toLowerCase().indexOf(q) === -1) return false;
+      return true;
+    });
     $('boardList').innerHTML = list.map(function (p) {
       return '<li class="board-item">' +
         '<button type="button" class="board-head" data-post="' + p.id + '" aria-expanded="false">' +
         '<span class="kind-pill ' + p.kind + '">' + (p.kind === 'edu' ? '교육' : '정책') + '</span>' +
-        '<span><span class="board-title">' + esc(p.title) + '</span><br>' +
+        '<span><span class="board-title">' + esc(p.title) + '</span>' +
+        ((new Date(newest) - new Date(p.date)) <= 7 * 864e5 ? ' <span class="new-badge">NEW</span>' : '') + '<br>' +
         '<span class="board-date">' + esc(p.date) + '</span></span></button>' +
         '<div class="board-body" hidden>' + esc(p.body) + '</div></li>';
     }).join('');
+    $('boardEmpty').hidden = list.length > 0;
     $('boardList').querySelectorAll('[data-post]').forEach(function (head) {
       head.addEventListener('click', function () {
         var body = head.parentElement.querySelector('.board-body');
@@ -260,7 +351,7 @@
 
   /* ---------- 업체 상세 시트 ---------- */
   function openSheet(bizId) {
-    SegData.getBusinesses(3000).then(function (all) {
+    SegData.getBusinesses(10000).then(function (all) {
       var b = all.filter(function (x) { return x.id === bizId; })[0];
       if (!b) return;
       state.sheetBiz = b;
@@ -268,6 +359,8 @@
       $('sheetName').textContent = b.name;
       $('sheetMeta').textContent = catOf(b.category).label + ' · 판매점에서 ' + fmtDist(b.distanceM) + ' · ' + b.address;
       $('sheetMemo').value = (state.statuses[b.id] && state.statuses[b.id].memo) || '';
+      state.sheetMemoSaved = $('sheetMemo').value;
+      $('directions').href = 'https://map.kakao.com/link/search/' + encodeURIComponent(b.name + ' ' + b.address);
       renderSheetStatuses();
       $('sheetBackdrop').hidden = false;
     });
@@ -281,10 +374,33 @@
       btn.addEventListener('click', function () {
         state.sheetStatus = btn.dataset.status;
         renderSheetStatuses();
+        if (!state.sheetBiz) return;
+        var biz = state.sheetBiz;
+        var memo = (state.statuses[biz.id] && state.statuses[biz.id].memo) || '';
+        SegData.saveStatus(biz.id, state.sheetStatus, memo).then(function () {
+          state.statuses[biz.id] = { status: state.sheetStatus, memo: memo, updatedAt: new Date().toISOString() };
+          renderMap(); renderBizList();
+          if (!$('viewStatus').hidden) renderStatusView();
+          toast(biz.name + ' · ' + statusLabel(state.sheetStatus) + ' 저장됨');
+        });
       });
     });
   }
-  function closeSheet() { $('sheetBackdrop').hidden = true; state.sheetBiz = null; }
+  function memoDirty() {
+    return state.sheetBiz && $('sheetMemo').value !== (state.sheetMemoSaved || '');
+  }
+  function closeSheet() {
+    if (memoDirty() && !window.confirm('저장하지 않은 메모가 있습니다. 닫을까요?')) return;
+    $('sheetBackdrop').hidden = true; state.sheetBiz = null;
+  }
+  $('copyAddr').addEventListener('click', function () {
+    if (!state.sheetBiz) return;
+    var addr = state.sheetBiz.address;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(addr).then(function () { toast('주소 복사됨'); },
+        function () { toast(addr); });
+    } else { toast(addr); }
+  });
   $('sheetClose').addEventListener('click', closeSheet);
   $('sheetBackdrop').addEventListener('click', function (e) {
     if (e.target === $('sheetBackdrop')) closeSheet();
@@ -294,13 +410,20 @@
     var biz = state.sheetBiz;
     var memo = $('sheetMemo').value.trim();
     SegData.saveStatus(biz.id, state.sheetStatus, memo).then(function () {
-      state.statuses[biz.id] = { status: state.sheetStatus, memo: memo };
-      closeSheet();
+      state.statuses[biz.id] = { status: state.sheetStatus, memo: memo, updatedAt: new Date().toISOString() };
+      state.sheetMemoSaved = $('sheetMemo').value;
       renderMap();
       renderBizList();
       if (!$('viewStatus').hidden) renderStatusView();
-      toast(biz.name + ' · ' + statusLabel(state.sheetStatus) + ' 저장됨');
+      toast(biz.name + ' 메모 저장됨');
     });
+  });
+
+  $('bizSearch').addEventListener('input', function () {
+    state.query = $('bizSearch').value; renderBizList(); renderMap();
+  });
+  $('onlyNone').addEventListener('change', function () {
+    state.onlyNone = $('onlyNone').checked; renderBizList(); renderMap();
   });
 
   /* ---------- 초기화 ---------- */
@@ -319,4 +442,5 @@
       renderBoard();
     });
   }
+  restoreSession();
 })();
