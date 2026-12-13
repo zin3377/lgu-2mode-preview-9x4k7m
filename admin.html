@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('lgu2mode.theme');
+    document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+  } catch (e) { document.documentElement.setAttribute('data-theme', 'light'); }
+})();
+</script>
+<title>2안 풀세팅 관리자 콘솔 · LG유플러스 도매·판매점 SEG 공략</title>
+<meta name="description" content="도매·판매점 SEG 공략 2안(풀세팅) 관리자 콘솔 미리보기. 판매점 계정·주변 업체·자료실을 관리하는 프로토타입입니다.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e6007e'/%3E%3Ctext x='32' y='42' font-size='26' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='white'%3EU+%3C/text%3E%3C/svg%3E">
+<style>
+/* 2안 풀세팅 관리자 콘솔 — index.html과 같은 색 변수·톤(Pretendard, 라이트/다크)을 쓴다. */
+:root{
+  --pink:#ff2d78; --pink-dark:#df0f5d; --pink-soft:#ffe6ef; --pink-line:#ffc9dc;
+  --ink:#1b1b26; --ink-2:#3c3c4e; --muted:#787887; --line:#e9e9f0;
+  --bg:#f5f6fa; --card:#ffffff; --surface:#ffffff; --surface-2:#fafafd;
+  --topbar-bg:rgba(255,255,255,.94); --nav-bg:rgba(255,255,255,.96);
+  --chip-bg:#f2f2f8; --input-bg:#ffffff;
+  --green:#128a52; --green-soft:#e2f6ec;
+  --amber:#a1660a; --amber-soft:#fff3df;
+  --blue:#2b62d9; --blue-soft:#e8efff;
+  --gray-soft:#eef0f5; --gray-ink:#6b6b7b;
+  --violet:#6d3bd4; --violet-soft:#f0eaff;
+  --red:#c0263a; --red-soft:#ffe8ec;
+  --radius:16px; --shadow:0 2px 10px rgba(24,24,60,.06);
+  --toast-bg:rgba(27,27,38,.94); --toast-fg:#fff;
+  color-scheme:light;
+}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --pink-dark:#ff8ab4; --pink-soft:#3a1626; --pink-line:#5b2138;
+  --ink:#f1f5f9; --ink-2:#cbd5e1; --muted:#94a3b8; --line:#334155;
+  --bg:#0f172a; --card:#1e293b; --surface:#1e293b; --surface-2:#182234;
+  --topbar-bg:rgba(15,23,42,.92); --nav-bg:rgba(15,23,42,.95);
+  --chip-bg:#28374e; --input-bg:#152037;
+  --green:#4ade80; --green-soft:#123123;
+  --amber:#fbbf24; --amber-soft:#3a2a10;
+  --blue:#7aa7ff; --blue-soft:#17243d;
+  --gray-soft:#26364d; --gray-ink:#a8b6c8;
+  --violet:#b79bff; --violet-soft:#241a40;
+  --red:#ff8fa3; --red-soft:#3a1720;
+  --shadow:0 2px 12px rgba(0,0,0,.38);
+  --toast-bg:rgba(226,232,240,.96); --toast-fg:#0f172a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.55;
+  word-break:keep-all;overflow-wrap:break-word;
+  font-family:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  overflow-x:hidden}
+h1{font-size:22px;margin:10px 0 4px} h2{font-size:17px;margin:0} h3{font-size:15px;margin:0}
+button{font:inherit;cursor:pointer}
+input,textarea,select{font:inherit;color:var(--ink);width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--input-bg)}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+  background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:32px}
+input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--pink);outline-offset:1px}
+label{display:block;font-size:12.5px;font-weight:700;color:var(--ink-2);margin:12px 0 0;text-align:left}
+label input,label textarea,label select{margin-top:6px;font-weight:400;font-size:14px}
+ul{margin:0;padding:0;list-style:none}
+a{color:var(--pink-dark)}
+.muted{color:var(--muted);font-size:13px} .small{font-size:12px}
+[hidden]{display:none!important}
+
+.brand-mark{flex:none;width:34px;height:34px;border-radius:10px;background:linear-gradient(140deg,#ff4d8d,#e6007e 60%,#b80063);color:#fff;font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(230,0,126,.28)}
+.sample-badge{display:inline-block;background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber);border-radius:999px;padding:2px 9px;font-size:11px;font-weight:800;white-space:nowrap}
+.fake-badge{display:inline-block;background:var(--gray-soft);color:var(--gray-ink);border-radius:999px;padding:2px 9px;font-size:11px;font-weight:800;white-space:nowrap}
+
+/* 상단바 */
+.topbar{background:var(--topbar-bg);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 20px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-text{display:flex;flex-direction:column;min-width:0}
+.brand-text b{font-size:14.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-text small{color:var(--muted);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar-right{display:flex;align-items:center;gap:7px;flex:none}
+.theme-toggle{height:30px;padding:0 11px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font-size:12px;font-weight:800;text-decoration:none;display:inline-flex;align-items:center}
+.notice{background:var(--amber-soft);color:var(--amber);font-size:12.5px;font-weight:700;text-align:center;padding:7px 16px;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+.notice b{font-weight:800}
+.notice .reset-btn{border:1px solid currentColor;background:transparent;color:inherit;border-radius:999px;padding:2px 10px;font-size:11.5px;font-weight:800}
+
+/* 탭 내비 */
+.admin-nav{position:sticky;top:0;z-index:35;background:var(--nav-bg);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--line)}
+.admin-nav-inner{max-width:1200px;margin:0 auto;display:flex;gap:6px;padding:8px 20px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.nav-btn{flex:none;padding:9px 15px;border-radius:999px;border:1px solid transparent;background:transparent;color:var(--ink-2);font-weight:800;font-size:13.5px;white-space:nowrap}
+.nav-btn:hover{background:var(--chip-bg)}
+.nav-btn.is-on{background:var(--pink-soft);border-color:var(--pink-line);color:var(--pink-dark)}
+.nav-no{margin-right:3px;font-weight:900}
+
+.wrap{max-width:1200px;margin:0 auto;padding:20px 20px 90px}
+.view{display:block}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:2px 0 14px}
+.sec-head .titles{min-width:0}
+.sec-head h2{font-size:19px}
+.sec-head p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.sec-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.pad{padding:16px}
+
+/* 버튼 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 16px;border:0;border-radius:11px;background:linear-gradient(140deg,#ff4d8d,#e6007e);color:#fff;font-weight:800;font-size:13.5px;white-space:nowrap;text-decoration:none}
+.btn:hover{filter:brightness(1.04)}
+.btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 15px;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--ink-2);font-weight:800;font-size:13px;white-space:nowrap;text-decoration:none}
+.btn-ghost:hover{background:var(--surface-2)}
+.btn-mini{padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font-weight:800;font-size:12px;white-space:nowrap}
+.btn-mini:hover{background:var(--surface-2)}
+.btn-mini.is-accent{border-color:var(--pink-line);background:var(--pink-soft);color:var(--pink-dark)}
+.btn-mini.is-danger{color:var(--red);border-color:var(--red-soft)}
+.btn-mini.is-danger:hover{background:var(--red-soft)}
+
+/* KPI */
+.kpi-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
+@media(min-width:760px){.kpi-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:14px 12px;text-align:center}
+.kpi .lbl{font-size:12px;color:var(--muted);font-weight:700;display:flex;align-items:center;justify-content:center;gap:5px}
+.kpi .num{font-size:26px;font-weight:900;line-height:1.25;letter-spacing:-.02em}
+.kpi .sub{font-size:11.5px;color:var(--muted)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;flex:none}
+.dot.none{background:var(--gray-ink)} .dot.visit{background:var(--blue)}
+.dot.propose{background:var(--amber)} .dot.open{background:var(--green)}
+
+/* 표 */
+.table-card{padding:0;overflow:hidden}
+.table-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 16px 12px;flex-wrap:wrap}
+.table-head h3{font-size:15.5px}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.tbl{width:100%;border-collapse:collapse;font-size:13.5px;min-width:680px}
+table.tbl th:first-child,table.tbl td:first-child{min-width:148px}
+table.tbl tbody tr:hover{background:var(--surface-2)}
+.cell-title{font-weight:800;font-size:13.5px;color:var(--ink);line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px}
+.scroll-hint{display:none;font-size:11.5px;color:var(--muted);font-weight:700;padding:8px 16px 12px;margin:0}
+@media(max-width:700px){.scroll-hint{display:block}.scroll-hint::before{content:"↔ "}}
+table.tbl th,table.tbl td{padding:10px 12px;border-top:1px solid var(--line);text-align:left;vertical-align:middle}
+table.tbl thead th{background:var(--surface-2);border-top:1px solid var(--line);font-size:12px;color:var(--muted);font-weight:800;white-space:nowrap}
+table.tbl td.num,table.tbl th.num{text-align:right;font-variant-numeric:tabular-nums}
+table.tbl tbody tr:hover{background:var(--surface-2)}
+table.tbl tfoot td{background:var(--surface-2);font-weight:900;border-top:2px solid var(--line)}
+.cell-title{font-weight:800;font-size:13.5px;color:var(--ink);line-height:1.4}
+.cell-title{font-weight:800;font-size:13.5px;color:var(--ink);line-height:1.4}
+.cell-sub{font-size:12px;color:var(--muted);line-height:1.4}
+.rate{font-weight:900;font-variant-numeric:tabular-nums}
+
+/* 진행 막대 */
+.bar{display:flex;height:8px;border-radius:99px;overflow:hidden;background:var(--gray-soft);min-width:110px}
+.bar i{display:block;height:100%}
+.bar i.none{background:var(--gray-ink)} .bar i.visit{background:var(--blue)}
+.bar i.propose{background:var(--amber)} .bar i.open{background:var(--green)}
+
+/* 배지 */
+.pill{display:inline-block;font-size:11.5px;font-weight:800;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.pill.ok{background:var(--green-soft);color:var(--green)}
+.pill.paused{background:var(--red-soft);color:var(--red)}
+.pill.none{background:var(--gray-soft);color:var(--gray-ink)}
+.pill.visit{background:var(--blue-soft);color:var(--blue)}
+.pill.propose{background:var(--amber-soft);color:var(--amber)}
+.pill.open{background:var(--green-soft);color:var(--green)}
+.pill.edu{background:var(--blue-soft);color:var(--blue)}
+.pill.policy{background:var(--pink-soft);color:var(--pink-dark)}
+.pill.cat-food{background:var(--pink-soft);color:var(--pink-dark)}
+.pill.cat-cafe{background:var(--amber-soft);color:var(--amber)}
+.pill.cat-retail{background:var(--blue-soft);color:var(--blue)}
+.pill.cat-service{background:var(--green-soft);color:var(--green)}
+.pill.cat-corp{background:var(--violet-soft);color:var(--violet)}
+.code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;font-weight:700;letter-spacing:.02em;background:var(--chip-bg);border-radius:7px;padding:3px 8px;display:inline-block}
+
+/* 판매점 카드 */
+.store-grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:820px){.store-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.store-card{padding:16px;display:flex;flex-direction:column;gap:12px}
+.store-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.store-name{font-size:15.5px;font-weight:900;line-height:1.35}
+.store-meta{font-size:12.5px;color:var(--muted);margin-top:2px}
+.store-rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;font-size:12.5px}
+.store-rows .k{color:var(--muted);font-weight:700;display:block;font-size:11.5px}
+.store-rows .v{font-weight:800}
+.store-foot{display:flex;gap:7px;flex-wrap:wrap;border-top:1px dashed var(--line);padding-top:12px;margin-top:auto}
+.store-counts{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);font-weight:700}
+.store-counts b{color:var(--ink);font-weight:900}
+
+/* 폼 */
+.form-grid{display:grid;grid-template-columns:1fr;gap:0 14px}
+@media(min-width:560px){.form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:880px){.form-grid.cols3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.form-grid .span2{grid-column:1/-1}
+.form-actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.form-actions .btn,.form-actions .btn-ghost{flex:0 1 auto}
+.hint{font-size:12px;color:var(--muted);margin:8px 0 0;line-height:1.6}
+.form-error{color:var(--red);font-size:12.5px;font-weight:700;margin:10px 0 0}
+
+/* 툴바 */
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.toolbar .grow{flex:1 1 180px;min-width:0}
+.toolbar select,.toolbar input{margin:0}
+.search{position:relative;flex:1 1 200px;min-width:0}
+.search input{padding-left:34px}
+.search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:15px;height:15px;stroke:var(--muted);fill:none;stroke-width:2}
+
+/* 자료실 */
+.split{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media(min-width:900px){.split{grid-template-columns:380px minmax(0,1fr)}}
+.form-card{padding:16px;position:sticky;top:74px}
+@media(max-width:899px){.form-card{position:static}}
+.post-list{display:flex;flex-direction:column;gap:10px}
+.post-item{padding:14px 16px}
+.post-head{display:flex;align-items:flex-start;gap:9px}
+.post-title{font-weight:800;font-size:14.5px;line-height:1.45}
+.post-date{font-size:12px;color:var(--muted);margin-top:2px}
+.post-body{margin:9px 0 0;font-size:13.5px;color:var(--ink-2);line-height:1.65;white-space:pre-wrap}
+.post-foot{display:flex;gap:7px;margin-top:11px;justify-content:flex-end}
+.post-actions{display:flex;gap:7px;margin-left:auto;flex:none}
+
+/* 모달 */
+.modal-backdrop{position:fixed;inset:0;z-index:60;background:rgba(15,15,25,.45);display:flex;align-items:flex-end;justify-content:center;padding:0}
+@media(min-width:640px){.modal-backdrop{align-items:center;padding:20px}}
+.modal{width:100%;max-width:480px;background:var(--card);border-radius:20px 20px 0 0;padding:20px;max-height:90dvh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.28)}
+@media(min-width:640px){.modal{border-radius:20px}}
+.modal h2{font-size:17px;margin-bottom:2px}
+.modal .sub{font-size:12.5px;color:var(--muted);margin:2px 0 0}
+.modal-actions{display:flex;gap:8px;margin-top:18px}
+.modal-actions .btn{flex:1.3 1 0}
+.modal-actions .btn-ghost{flex:1 1 0}
+
+.empty{text-align:center;padding:34px 16px;color:var(--muted);font-size:13.5px}
+.foot{margin-top:30px;text-align:center;color:var(--muted);font-size:12px;line-height:1.7}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:80;background:var(--toast-bg);color:var(--toast-fg);font-size:13.5px;font-weight:700;border-radius:999px;padding:10px 18px;box-shadow:var(--shadow);white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+
+@media(max-width:559px){
+  .topbar-inner{padding:9px 12px;gap:8px}
+  .topbar-right .sample-badge{display:none}
+  .brand-mark{width:30px;height:30px;border-radius:9px;font-size:12px}
+  .brand-text b{font-size:13.5px}
+  .theme-toggle{height:28px;padding:0 10px;font-size:11.5px}
+  .admin-nav-inner{padding:7px 12px}
+  .wrap{padding:16px 12px 80px}
+  .kpi .num{font-size:23px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">U+</span>
+      <span class="brand-text">
+        <b>도매·판매점 SEG 공략 · 관리자 콘솔</b>
+        <small>2안 풀세팅 미리보기 · 도매연구소팀</small>
+      </span>
+    </div>
+    <div class="topbar-right">
+      <span class="sample-badge">SAMPLE</span>
+      <button id="themeBtn" class="theme-toggle" type="button" aria-label="밝은/어두운 화면 전환">◐</button>
+      <a class="theme-toggle" href="./index.html">앱 화면</a>
+    </div>
+  </div>
+  <div class="notice">
+    <span><b>2안 풀세팅 관리자 콘솔 미리보기</b> (현재 저장은 이 브라우저 임시 체험용)</span>
+    <button type="button" class="reset-btn" id="resetBtn">샘플로 되돌리기</button>
+  </div>
+</header>
+
+<nav class="admin-nav" aria-label="관리자 화면">
+  <div class="admin-nav-inner">
+    <button type="button" class="nav-btn is-on" data-view="viewAgg"><span class="nav-no">①</span> 전체 공략 현황</button>
+    <button type="button" class="nav-btn" data-view="viewStores"><span class="nav-no">②</span> 판매점 계정</button>
+    <button type="button" class="nav-btn" data-view="viewBiz"><span class="nav-no">③</span> 주변 업체 데이터</button>
+    <button type="button" class="nav-btn" data-view="viewBoard"><span class="nav-no">④</span> 교육·정책 자료실</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- ① 전체 공략 현황 취합 -->
+  <section id="viewAgg" class="view" aria-label="전체 공략 현황 취합">
+    <div class="sec-head">
+      <div class="titles">
+        <h2>전체 공략 현황 취합</h2>
+        <p>판매점이 기록한 미접촉 · 방문 · 제안 · 개통을 한 화면에서 모아 봅니다.</p>
+      </div>
+      <div class="sec-actions">
+        <button type="button" class="btn" id="csvBtn">전체 CSV 취합 다운로드</button>
+      </div>
+    </div>
+
+    <div id="kpiGrid" class="kpi-grid" aria-label="전체 집계"></div>
+
+    <div class="card table-card">
+      <div class="table-head">
+        <h3>판매점별 취합</h3>
+        <span class="muted small" id="aggUpdated"></span>
+      </div>
+      <div class="table-wrap">
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>판매점</th>
+              <th>접속 상태</th>
+              <th class="num"><span class="dot none" aria-hidden="true"></span> 미접촉</th>
+              <th class="num"><span class="dot visit" aria-hidden="true"></span> 방문</th>
+              <th class="num"><span class="dot propose" aria-hidden="true"></span> 제안</th>
+              <th class="num"><span class="dot open" aria-hidden="true"></span> 개통</th>
+              <th class="num">합계</th>
+              <th class="num">개통률</th>
+              <th>진행 분포</th>
+            </tr>
+          </thead>
+          <tbody id="aggBody"></tbody>
+          <tfoot id="aggFoot"></tfoot>
+        </table>
+      </div>
+      <p class="scroll-hint">좁은 화면에서는 표를 좌우로 밀어 전체 항목을 볼 수 있습니다.</p>
+    </div>
+
+    <p class="hint">취합 값은 ③ 주변 업체 데이터에 기록된 업체별 공략 상태에서 바로 계산됩니다.
+      정식 버전에서는 판매점 앱이 서버로 보낸 기록을 실시간으로 모으고, CSV는 직영·대리점·연구소팀 보고용 양식으로 내려받게 됩니다.</p>
+  </section>
+
+  <!-- ② 판매점 계정·로그인 게이트 관리 -->
+  <section id="viewStores" class="view" aria-label="판매점 계정 관리" hidden>
+    <div class="sec-head">
+      <div class="titles">
+        <h2>판매점 계정 · 로그인 게이트 관리</h2>
+        <p>판매점을 추가하고 접속을 승인하거나 중지합니다. 초기 접속코드는 재발급할 수 있습니다.</p>
+      </div>
+    </div>
+
+    <div class="card pad" style="margin-bottom:14px">
+      <h3 style="font-size:15px">판매점 추가</h3>
+      <form id="storeForm" novalidate>
+        <div class="form-grid cols3">
+          <label>판매점명
+            <input id="storeName" type="text" placeholder="예: ○○대리점 ○○점" autocomplete="off">
+          </label>
+          <label>로그인 아이디
+            <input id="storeLoginId" type="text" placeholder="예: seg-sangam" autocomplete="off">
+          </label>
+          <label>지역
+            <input id="storeRegion" type="text" placeholder="예: 광주 광산구" autocomplete="off">
+          </label>
+        </div>
+        <p class="hint">추가하면 초기 접속코드가 자동 발급됩니다. 코드는 판매점주에게 한 번만 전달하고, 재발급하면 이전 코드는 즉시 쓸 수 없게 됩니다.</p>
+        <p id="storeError" class="form-error" hidden></p>
+        <div class="form-actions">
+          <button type="submit" class="btn">판매점 추가</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="store-grid" id="storeGrid"></div>
+  </section>
+
+  <!-- ③ 주변 업체 데이터 관리 -->
+  <section id="viewBiz" class="view" aria-label="주변 업체 데이터 관리" hidden>
+    <div class="sec-head">
+      <div class="titles">
+        <h2>주변 업체 데이터 관리 <span class="fake-badge">가상 데이터</span></h2>
+        <p>판매점 주변 업체의 이름 · 업종 · 주소와 담당 판매점, 공략 상태를 직접 고칩니다. 저장하면 ① 취합에 바로 반영됩니다.</p>
+      </div>
+      <div class="sec-actions">
+        <button type="button" class="btn" id="bizAddBtn">업체 추가</button>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4.2-4.2"></path></svg>
+        <input id="bizSearch" type="search" placeholder="업체명 · 주소 검색" aria-label="업체 검색">
+      </div>
+      <select id="bizStoreFilter" aria-label="판매점 필터" style="flex:0 0 auto;width:auto;min-width:170px"></select>
+      <select id="bizCatFilter" aria-label="업종 필터" style="flex:0 0 auto;width:auto;min-width:130px"></select>
+      <select id="bizStatusFilter" aria-label="상태 필터" style="flex:0 0 auto;width:auto;min-width:120px"></select>
+    </div>
+
+    <div class="card table-card">
+      <div class="table-head">
+        <h3>업체 목록</h3>
+        <span class="muted small" id="bizCount"></span>
+      </div>
+      <div class="table-wrap">
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>업체명</th>
+              <th>업종</th>
+              <th>주소</th>
+              <th>담당 판매점</th>
+              <th>공략 상태</th>
+              <th style="text-align:right">관리</th>
+            </tr>
+          </thead>
+          <tbody id="bizBody"></tbody>
+        </table>
+      </div>
+      <p class="scroll-hint">좁은 화면에서는 표를 좌우로 밀어 전체 항목을 볼 수 있습니다.</p>
+      <p id="bizEmpty" class="empty" hidden>조건에 맞는 업체가 없습니다.</p>
+    </div>
+  </section>
+
+  <!-- ④ 교육·정책 자료실 관리 -->
+  <section id="viewBoard" class="view" aria-label="교육·정책 자료실 관리" hidden>
+    <div class="sec-head">
+      <div class="titles">
+        <h2>교육 · 정책 자료실 관리</h2>
+        <p>판매점 앱 자료실에 노출되는 현장 가이드와 결합 정책 게시글을 등록 · 수정 · 삭제합니다.</p>
+      </div>
+    </div>
+
+    <div class="split">
+      <form class="card form-card" id="postForm" novalidate>
+        <h3 id="postFormTitle">자료 등록</h3>
+        <div class="form-grid">
+          <label>구분
+            <select id="postKind">
+              <option value="edu">교육 · 현장 가이드</option>
+              <option value="policy">정책 · 결합 정책</option>
+            </select>
+          </label>
+          <label>게시일
+            <input id="postDate" type="date">
+          </label>
+          <label class="span2">제목
+            <input id="postTitle" type="text" placeholder="예: [교육] 소규모법인 SEG 공략 첫 방문 체크리스트" autocomplete="off">
+          </label>
+          <label class="span2">내용
+            <textarea id="postBody" rows="7" placeholder="판매점이 그대로 따라 할 수 있게 항목별로 적어 주세요."></textarea>
+          </label>
+        </div>
+        <p id="postError" class="form-error" hidden></p>
+        <div class="form-actions">
+          <button type="submit" class="btn" id="postSubmit">자료 등록</button>
+          <button type="button" class="btn-ghost" id="postCancel" hidden>수정 취소</button>
+        </div>
+        <p class="hint">고객 개인정보는 게시글에 넣지 않습니다. 정책 내용은 도매연구소팀 확정본만 올립니다.</p>
+      </form>
+
+      <div>
+        <div class="toolbar" style="justify-content:flex-end">
+          <span class="muted small" id="postCount"></span>
+        </div>
+        <ul class="post-list" id="postList"></ul>
+        <p id="postEmpty" class="empty" hidden>등록된 자료가 없습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    도매·판매점 SEG 공략 2안(풀세팅) 관리자 콘솔 미리보기 · 가상 데이터 · 실제 서버·인증 연동 전<br>
+    저장은 이 브라우저에만 됩니다. 고객 DB·개인정보는 수집하지 않습니다.
+  </footer>
+</main>
+
+<!-- 업체 추가·수정 -->
+<div id="bizModal" class="modal-backdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="bizModalTitle">
+    <h2 id="bizModalTitle">업체 추가</h2>
+    <p class="sub">가상 데이터입니다. 실제 상권 연동 전까지는 직접 입력해 관리합니다.</p>
+    <form id="bizForm" novalidate>
+      <input type="hidden" id="bizId">
+      <label>업체명
+        <input id="bizName" type="text" autocomplete="off" placeholder="예: 맛나분식">
+      </label>
+      <label>업종
+        <select id="bizCat"></select>
+      </label>
+      <label>주소
+        <input id="bizAddr" type="text" autocomplete="off" placeholder="예: 광산구 ○○로 12">
+      </label>
+      <label>담당 판매점
+        <select id="bizStore"></select>
+      </label>
+      <label>공략 상태
+        <select id="bizStatus"></select>
+      </label>
+      <p id="bizError" class="form-error" hidden></p>
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" data-close="biz">취소</button>
+        <button type="submit" class="btn">저장</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" hidden></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var ADMIN_KEY = 'lguSeg.admin.v1';
+  var STATUS_KEY = 'lguSeg.statuses.v1';
+
+  var CATEGORIES = [
+    { key: 'food', label: '음식' },
+    { key: 'cafe', label: '카페' },
+    { key: 'retail', label: '동네상점' },
+    { key: 'service', label: '서비스' },
+    { key: 'corp', label: '소규모법인' }
+  ];
+  var STATUSES = [
+    { key: 'none', label: '미접촉' },
+    { key: 'visit', label: '방문' },
+    { key: 'propose', label: '제안' },
+    { key: 'open', label: '개통' }
+  ];
+  var STORE_STATES = {
+    approved: { label: '승인', cls: 'ok' },
+    paused: { label: '중지', cls: 'paused' }
+  };
+
+  /* 샘플 판매점 3곳 — 이름·지역·아이디는 전부 가상이다. */
+  var DEFAULT = {
+    stores: [
+      { id: 'store-1', name: '○○대리점 광산점', loginId: 'seg-sangam', region: '광주 광산구', code: 'SEG-4821-9KQ7', state: 'approved', lastLogin: '2026-12-14 06:58', createdAt: '2026-11-24' },
+      { id: 'store-2', name: '△△대리점 북구점', loginId: 'seg-bukgu', region: '광주 북구', code: 'SEG-7730-2MDA', state: 'approved', lastLogin: '2026-12-13 21:14', createdAt: '2026-11-28' },
+      { id: 'store-3', name: '□□대리점 순천점', loginId: 'seg-suncheon', region: '전남 순천시', code: 'SEG-1052-6HTR', state: 'paused', lastLogin: '2026-12-09 11:02', createdAt: '2026-12-02' }
+    ],
+    /* id는 index.html 샘플 업체와 같은 번호를 써서, 앱에서 기록한 공략 상태가 그대로 모이게 했다. */
+    businesses: [
+      ['biz-1', '맛나분식', 'food', '광산구 ○○로 12', 'store-1', 'propose'],
+      ['biz-2', '행복한밥상', 'food', '광산구 ○○로 28', 'store-1', 'visit'],
+      ['biz-3', '청춘치킨', 'food', '광산구 △△로 5', 'store-2', 'none'],
+      ['biz-4', '바다횟집', 'food', '광산구 △△로 41', 'store-1', 'open'],
+      ['biz-5', '골목국수', 'food', '광산구 □□로 7', 'store-2', 'visit'],
+      ['biz-6', '황금족발', 'food', '광산구 □□로 19', 'store-1', 'none'],
+      ['biz-7', '든든한한끼', 'food', '북구 ○○로 33', 'store-3', 'none'],
+      ['biz-8', '참숯갈비', 'food', '북구 ○○로 52', 'store-2', 'propose'],
+      ['biz-9', '오후의카페', 'cafe', '광산구 ○○로 8', 'store-1', 'propose'],
+      ['biz-10', '달콤베이커리', 'cafe', '광산구 △△로 14', 'store-2', 'none'],
+      ['biz-11', '커피향기', 'cafe', '광산구 □□로 26', 'store-1', 'open'],
+      ['biz-12', '브런치하우스', 'cafe', '북구 △△로 3', 'store-3', 'visit'],
+      ['biz-13', '로스터리랩', 'cafe', '광산구 ○○로 77', 'store-2', 'propose'],
+      ['biz-14', '디저트공방', 'cafe', '북구 □□로 9', 'store-3', 'none'],
+      ['biz-15', '동네슈퍼', 'retail', '광산구 ○○로 4', 'store-1', 'visit'],
+      ['biz-16', '문구와책', 'retail', '광산구 △△로 22', 'store-2', 'none'],
+      ['biz-17', '꽃피는집', 'retail', '광산구 □□로 31', 'store-1', 'propose'],
+      ['biz-18', '옷장정리', 'retail', '북구 ○○로 61', 'store-3', 'none'],
+      ['biz-19', '생활용품점', 'retail', '광산구 ○○로 90', 'store-2', 'open'],
+      ['biz-20', '신선마트', 'retail', '북구 △△로 18', 'store-3', 'none'],
+      ['biz-21', '깔끔세탁', 'service', '광산구 △△로 6', 'store-1', 'none'],
+      ['biz-22', '헤어살롱봄', 'service', '광산구 □□로 44', 'store-2', 'visit'],
+      ['biz-23', '튼튼카센터', 'service', '북구 ○○로 25', 'store-3', 'visit'],
+      ['biz-24', '네일아트룸', 'service', '광산구 ○○로 68', 'store-1', 'visit'],
+      ['biz-25', '부동산중개', 'service', '북구 △△로 47', 'store-3', 'none'],
+      ['biz-26', '인쇄·복사', 'service', '광산구 △△로 82', 'store-2', 'none'],
+      ['biz-27', '(주)한빛물산', 'corp', '광산구 ○○로 101', 'store-1', 'propose'],
+      ['biz-28', '(주)대성테크', 'corp', '광산구 △△로 55', 'store-2', 'visit'],
+      ['biz-29', '미래로지스', 'corp', '북구 □□로 72', 'store-3', 'propose'],
+      ['biz-30', '(주)청운건설', 'corp', '북구 ○○로 88', 'store-3', 'none']
+    ].map(function (r) {
+      return { id: r[0], name: r[1], category: r[2], address: r[3], storeId: r[4], status: r[5] };
+    }),
+    posts: [
+      { id: 'post-1', kind: 'edu', date: '2026-12-13', title: '[교육] 소규모법인 SEG 공략 첫 방문 체크리스트', body: '첫 방문 시 확인할 것: 현재 통신사·약정 만료 시점, 회선 수, 인터넷·전화 사용 형태, 담당자 연락처 수령 여부. 고객 개인정보는 이 앱에 입력하지 않습니다.' },
+      { id: 'post-2', kind: 'policy', date: '2026-12-12', title: '[정책] 12월 법인 결합 상품 정책 안내 (샘플)', body: '샘플 게시글입니다. 실제 정책 내용은 도매연구소팀이 등록합니다. 결합 할인 조건과 개통 절차를 이곳에서 공유합니다.' },
+      { id: 'post-3', kind: 'edu', date: '2026-12-10', title: '[교육] 소상공인 업종별 제안 포인트', body: '음식·카페는 주문 전화와 와이파이, 동네상점은 카드 단말 연동, 서비스업은 예약 전화 중심으로 제안하면 반응이 좋습니다. (샘플 내용)' },
+      { id: 'post-4', kind: 'policy', date: '2026-12-08', title: '[정책] 판매점 공략 상태 기록 기준', body: '미접촉 → 방문 → 제안 → 개통 순서로 기록합니다. 같은 업체를 여러 판매점이 중복 공략하지 않도록 상태 공유가 중요합니다. (샘플 내용)' }
+    ]
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  };
+  function readJSON(key) {
+    try { var raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : null; } catch (e) { return null; }
+  }
+  function writeJSON(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); return true; } catch (e) { return false; }
+  }
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function today() {
+    var d = new Date();
+    var m = String(d.getMonth() + 1).padStart(2, '0');
+    var day = String(d.getDate()).padStart(2, '0');
+    return d.getFullYear() + '-' + m + '-' + day;
+  }
+  function stamp() {
+    var d = new Date();
+    var p = function (n) { return String(n).padStart(2, '0'); };
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+  function catLabel(key) {
+    var c = CATEGORIES.filter(function (x) { return x.key === key; })[0];
+    return c ? c.label : key;
+  }
+  function statusLabel(key) {
+    var s = STATUSES.filter(function (x) { return x.key === key; })[0];
+    return s ? s.label : key;
+  }
+  function storeName(id) {
+    var s = db.stores.filter(function (x) { return x.id === id; })[0];
+    return s ? s.name : '미지정';
+  }
+
+  /* ---------- 데이터 ---------- */
+  var db = load();
+
+  function load() {
+    var saved = readJSON(ADMIN_KEY);
+    if (saved && saved.stores && saved.businesses && saved.posts) {
+      return saved;
+    }
+    /* 관리자 데이터가 아직 없을 때만, 판매점 앱(index.html)이 이 브라우저에 저장한
+       공략 상태를 한 번 끌어와 초기 취합값으로 삼는다. 이후에는 관리자 화면이 기준이다. */
+    var base = clone(DEFAULT);
+    var ext = readJSON(STATUS_KEY) || {};
+    base.businesses.forEach(function (b) {
+      if (ext[b.id] && ext[b.id].status) b.status = ext[b.id].status;
+    });
+    return base;
+  }
+
+  function save() {
+    if (!writeJSON(ADMIN_KEY, db)) toast('저장 공간이 부족해 이번 변경은 남지 않습니다');
+  }
+
+  /* ---------- 화면 공통 ---------- */
+  var toastTimer = null;
+  function toast(msg) {
+    var el = $('toast');
+    el.textContent = msg;
+    el.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.hidden = true; }, 2400);
+  }
+
+  $('themeBtn').addEventListener('click', function () {
+    var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('lgu2mode.theme', next); } catch (e) {}
+  });
+
+  /* 탭 전환 + 주소 해시 */
+  var VIEWS = { viewAgg: 'agg', viewStores: 'stores', viewBiz: 'biz', viewBoard: 'board' };
+  function showView(id) {
+    Object.keys(VIEWS).forEach(function (v) { $(v).hidden = v !== id; });
+    document.querySelectorAll('.nav-btn').forEach(function (b) {
+      b.classList.toggle('is-on', b.dataset.view === id);
+    });
+    if (VIEWS[id]) {
+      try { history.replaceState(null, '', '#' + VIEWS[id]); } catch (e) {}
+    }
+    window.scrollTo(0, 0);
+  }
+  document.querySelectorAll('.nav-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () { showView(btn.dataset.view); });
+  });
+  (function initView() {
+    var h = (location.hash || '').replace('#', '');
+    var found = Object.keys(VIEWS).filter(function (v) { return VIEWS[v] === h; })[0];
+    if (found) showView(found);
+  })();
+  window.addEventListener('hashchange', function () {
+    var h = (location.hash || '').replace('#', '');
+    var found = Object.keys(VIEWS).filter(function (v) { return VIEWS[v] === h; })[0];
+    if (found && $(found).hidden) showView(found);
+  });
+
+  /* ---------- ① 집계 ---------- */
+  function countsFor(list) {
+    var c = { none: 0, visit: 0, propose: 0, open: 0 };
+    list.forEach(function (b) { if (b.status in c) c[b.status]++; });
+    c.total = list.length;
+    c.rate = c.total ? Math.round((c.open / c.total) * 100) : 0;
+    return c;
+  }
+  function barHtml(c) {
+    if (!c.total) return '<div class="bar"><i class="none" style="width:100%"></i></div>';
+    var pct = function (n) { return (n / c.total) * 100; };
+    return '<div class="bar" role="img" aria-label="미접촉 ' + c.none + ', 방문 ' + c.visit + ', 제안 ' + c.propose + ', 개통 ' + c.open + '">' +
+      '<i class="none" style="width:' + pct(c.none) + '%"></i>' +
+      '<i class="visit" style="width:' + pct(c.visit) + '%"></i>' +
+      '<i class="propose" style="width:' + pct(c.propose) + '%"></i>' +
+      '<i class="open" style="width:' + pct(c.open) + '%"></i></div>';
+  }
+
+  function renderAgg() {
+    var all = countsFor(db.businesses);
+    var cards = [
+      { lbl: '전체 업체', num: all.total, sub: '등록된 주변 업체' },
+      { lbl: '<span class="dot none"></span> 미접촉', num: all.none, sub: pctText(all.none, all.total) },
+      { lbl: '<span class="dot visit"></span> 방문', num: all.visit, sub: pctText(all.visit, all.total) },
+      { lbl: '<span class="dot propose"></span> 제안', num: all.propose, sub: pctText(all.propose, all.total) },
+      { lbl: '<span class="dot open"></span> 개통', num: all.open, sub: pctText(all.open, all.total) },
+      { lbl: '개통률', num: all.rate + '%', sub: '전체 업체 대비' }
+    ];
+    $('kpiGrid').innerHTML = cards.map(function (c) {
+      return '<div class="kpi"><div class="lbl">' + c.lbl + '</div><div class="num">' + c.num + '</div><div class="sub">' + c.sub + '</div></div>';
+    }).join('');
+
+    var rows = db.stores.map(function (s) {
+      var c = countsFor(db.businesses.filter(function (b) { return b.storeId === s.id; }));
+      var st = STORE_STATES[s.state] || STORE_STATES.approved;
+      return '<tr>' +
+        '<td><div class="cell-title">' + esc(s.name) + '</div><div class="cell-sub">' + esc(s.loginId) + ' · ' + esc(s.region || '') + '</div></td>' +
+        '<td><span class="pill ' + st.cls + '">' + st.label + '</span></td>' +
+        '<td class="num">' + c.none + '</td>' +
+        '<td class="num">' + c.visit + '</td>' +
+        '<td class="num">' + c.propose + '</td>' +
+        '<td class="num">' + c.open + '</td>' +
+        '<td class="num">' + c.total + '</td>' +
+        '<td class="num rate">' + c.rate + '%</td>' +
+        '<td>' + barHtml(c) + '</td>' +
+        '</tr>';
+    }).join('');
+    $('aggBody').innerHTML = rows;
+
+    $('aggFoot').innerHTML = '<tr>' +
+      '<td colspan="2">전체 합계 · 판매점 ' + db.stores.length + '곳</td>' +
+      '<td class="num">' + all.none + '</td>' +
+      '<td class="num">' + all.visit + '</td>' +
+      '<td class="num">' + all.propose + '</td>' +
+      '<td class="num">' + all.open + '</td>' +
+      '<td class="num">' + all.total + '</td>' +
+      '<td class="num">' + all.rate + '%</td>' +
+      '<td></td></tr>';
+
+    $('aggUpdated').textContent = '기준 ' + stamp();
+  }
+  function pctText(n, total) {
+    return total ? Math.round((n / total) * 100) + '%' : '0%';
+  }
+
+  /* ---------- CSV ---------- */
+  function csvCell(v) {
+    var s = String(v == null ? '' : v);
+    return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }
+  function csvLine(arr) { return arr.map(csvCell).join(','); }
+
+  function buildCsv() {
+    var all = countsFor(db.businesses);
+    var lines = [];
+    lines.push(csvLine(['2안 풀세팅 관리자 콘솔 · 전체 공략 현황 취합']));
+    lines.push(csvLine(['기준 시각', stamp(), '판매점', db.stores.length + '곳', '업체', all.total + '건']));
+    lines.push('');
+    lines.push(csvLine(['판매점별 집계']));
+    lines.push(csvLine(['판매점', '로그인 아이디', '지역', '접속 상태', '미접촉', '방문', '제안', '개통', '합계', '개통률(%)']));
+    db.stores.forEach(function (s) {
+      var c = countsFor(db.businesses.filter(function (b) { return b.storeId === s.id; }));
+      var st = STORE_STATES[s.state] || STORE_STATES.approved;
+      lines.push(csvLine([s.name, s.loginId, s.region || '', st.label, c.none, c.visit, c.propose, c.open, c.total, c.rate]));
+    });
+    lines.push(csvLine(['전체 합계', '', '', '', all.none, all.visit, all.propose, all.open, all.total, all.rate]));
+    lines.push('');
+    lines.push(csvLine(['업체별 상세']));
+    lines.push(csvLine(['판매점', '업체명', '업종', '주소', '공략 상태']));
+    db.businesses.slice().sort(function (a, b) {
+      return String(a.storeId).localeCompare(String(b.storeId)) || String(a.name).localeCompare(String(b.name), 'ko');
+    }).forEach(function (b) {
+      lines.push(csvLine([storeName(b.storeId), b.name, catLabel(b.category), b.address, statusLabel(b.status)]));
+    });
+    return '\uFEFF' + lines.join('\r\n') + '\r\n';
+  }
+
+  $('csvBtn').addEventListener('click', function () {
+    try {
+      var blob = new Blob([buildCsv()], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      var d = today().replace(/-/g, '');
+      a.href = url;
+      a.download = 'seg_admin_aggregate_' + d + '.csv';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+      toast('전체 취합 CSV를 내려받았습니다');
+    } catch (e) {
+      toast('CSV를 만들지 못했습니다. 다시 시도해 주세요');
+    }
+  });
+
+  /* ---------- ② 판매점 ---------- */
+  function randomCode() {
+    var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    function block(n) {
+      var s = '';
+      for (var i = 0; i < n; i++) s += chars.charAt(Math.floor(Math.random() * chars.length));
+      return s;
+    }
+    return 'SEG-' + block(4) + '-' + block(4);
+  }
+
+  function renderStores(revealId) {
+    var box = $('storeGrid');
+    if (!db.stores.length) {
+      box.innerHTML = '<p class="empty">등록된 판매점이 없습니다. 위에서 판매점을 추가하세요.</p>';
+      return;
+    }
+    box.innerHTML = db.stores.map(function (s) {
+      var st = STORE_STATES[s.state] || STORE_STATES.approved;
+      var c = countsFor(db.businesses.filter(function (b) { return b.storeId === s.id; }));
+      var show = revealId === s.id;
+      var codeHtml = show
+        ? '<span class="code">' + esc(s.code) + '</span>'
+        : '<span class="code" aria-label="가려진 접속코드">••••-••••</span>';
+      return '<article class="card store-card">' +
+        '<div class="store-top">' +
+          '<div><div class="store-name">' + esc(s.name) + '</div>' +
+          '<div class="store-meta">' + esc(s.loginId) + ' · ' + esc(s.region || '지역 미지정') + '</div></div>' +
+          '<span class="pill ' + st.cls + '">' + st.label + '</span>' +
+        '</div>' +
+        '<div class="store-rows">' +
+          '<div><span class="k">초기 접속코드</span><span class="v" data-code="' + esc(s.id) + '">' + codeHtml + '</span></div>' +
+          '<div><span class="k">최근 접속</span><span class="v">' + esc(s.lastLogin || '—') + '</span></div>' +
+          '<div><span class="k">등록일</span><span class="v">' + esc(s.createdAt || '—') + '</span></div>' +
+          '<div><span class="k">담당 업체</span><span class="v">' + c.total + '곳</span></div>' +
+        '</div>' +
+        '<div class="store-counts" aria-label="공략 집계">' +
+          '<span>미접촉 <b>' + c.none + '</b></span>' +
+          '<span>방문 <b>' + c.visit + '</b></span>' +
+          '<span>제안 <b>' + c.propose + '</b></span>' +
+          '<span>개통 <b>' + c.open + '</b></span>' +
+        '</div>' +
+        '<div class="store-foot">' +
+          '<button type="button" class="btn-mini" data-act="reveal" data-id="' + esc(s.id) + '">' + (show ? '코드 숨기기' : '코드 보기') + '</button>' +
+          '<button type="button" class="btn-mini" data-act="copy" data-id="' + esc(s.id) + '">코드 복사</button>' +
+          '<button type="button" class="btn-mini is-accent" data-act="reissue" data-id="' + esc(s.id) + '">초기 코드 재발급</button>' +
+          '<button type="button" class="btn-mini ' + (s.state === 'approved' ? 'is-danger' : '') + '" data-act="toggle" data-id="' + esc(s.id) + '">' +
+            (s.state === 'approved' ? '접속 중지' : '접속 승인') + '</button>' +
+        '</div>' +
+        '</article>';
+    }).join('');
+  }
+
+  $('storeGrid').addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-act]');
+    if (!btn) return;
+    var s = db.stores.filter(function (x) { return x.id === btn.dataset.id; })[0];
+    if (!s) return;
+    var act = btn.dataset.act;
+
+    if (act === 'reveal') {
+      var showing = btn.textContent === '코드 숨기기';
+      renderStores(showing ? null : s.id);
+      return;
+    }
+    if (act === 'copy') {
+      copyText(s.code).then(function (ok) {
+        toast(ok ? '접속코드를 복사했습니다' : '복사하지 못했습니다. 코드를 직접 확인해 주세요');
+      });
+      return;
+    }
+    if (act === 'reissue') {
+      if (!window.confirm('초기 접속코드를 재발급할까요?\n기존 코드(' + s.code + ')는 즉시 사용할 수 없게 됩니다.')) return;
+      s.code = randomCode();
+      s.lastLogin = s.lastLogin || '—';
+      save();
+      renderStores(s.id);
+      renderAgg();
+      toast('새 접속코드를 발급했습니다: ' + s.code);
+      return;
+    }
+    if (act === 'toggle') {
+      if (s.state === 'approved' && !window.confirm(s.name + '의 접속을 중지할까요?\n중지하면 이 판매점은 로그인 게이트를 통과할 수 없습니다.')) return;
+      s.state = s.state === 'approved' ? 'paused' : 'approved';
+      save();
+      renderStores();
+      renderAgg();
+      toast(s.name + ' → ' + STORE_STATES[s.state].label);
+    }
+  });
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return fallbackCopy(text); });
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand('copy');
+      ta.remove();
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  $('storeForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = $('storeName').value.trim();
+    var loginId = $('storeLoginId').value.trim();
+    var region = $('storeRegion').value.trim();
+    var errEl = $('storeError');
+    var fail = function (msg) { errEl.textContent = msg; errEl.hidden = false; };
+
+    if (!name) return fail('판매점명을 입력해 주세요.');
+    if (!loginId) return fail('로그인 아이디를 입력해 주세요.');
+    if (!/^[a-zA-Z0-9._-]{3,24}$/.test(loginId)) return fail('로그인 아이디는 영문·숫자·-_. 3~24자로 입력해 주세요.');
+    if (db.stores.some(function (s) { return s.loginId.toLowerCase() === loginId.toLowerCase(); })) {
+      return fail('이미 쓰고 있는 로그인 아이디입니다.');
+    }
+    errEl.hidden = true;
+
+    var store = {
+      id: 'store-' + Date.now().toString(36),
+      name: name, loginId: loginId, region: region,
+      code: randomCode(), state: 'approved', lastLogin: '—', createdAt: today()
+    };
+    db.stores.push(store);
+    save();
+    renderStores(store.id);
+    renderAgg();
+    renderBizFilters();
+    renderBizTable();
+    $('storeForm').reset();
+    toast('판매점을 추가했습니다. 초기 접속코드: ' + store.code);
+  });
+
+  /* ---------- ③ 업체 ---------- */
+  function fillSelect(sel, items, valueKey, labelFn, allLabel) {
+    var html = allLabel ? '<option value="">' + esc(allLabel) + '</option>' : '';
+    html += items.map(function (it) {
+      return '<option value="' + esc(it[valueKey]) + '">' + esc(labelFn(it)) + '</option>';
+    }).join('');
+    sel.innerHTML = html;
+  }
+
+  function renderBizFilters() {
+    fillSelect($('bizStoreFilter'), db.stores, 'id', function (s) { return s.name; }, '전체 판매점');
+    fillSelect($('bizCatFilter'), CATEGORIES, 'key', function (c) { return c.label; }, '전체 업종');
+    fillSelect($('bizStatusFilter'), STATUSES, 'key', function (s) { return s.label; }, '전체 상태');
+  }
+
+  function filteredBiz() {
+    var q = $('bizSearch').value.trim().toLowerCase();
+    var storeId = $('bizStoreFilter').value;
+    var cat = $('bizCatFilter').value;
+    var status = $('bizStatusFilter').value;
+    return db.businesses.filter(function (b) {
+      if (storeId && b.storeId !== storeId) return false;
+      if (cat && b.category !== cat) return false;
+      if (status && b.status !== status) return false;
+      if (q && (b.name + ' ' + b.address).toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    });
+  }
+
+  function renderBizTable() {
+    var list = filteredBiz();
+    var body = $('bizBody');
+    body.innerHTML = list.map(function (b) {
+      return '<tr>' +
+        '<td><div class="cell-title">' + esc(b.name) + '</div></td>' +
+        '<td><span class="pill cat-' + esc(b.category) + '">' + esc(catLabel(b.category)) + '</span></td>' +
+        '<td><div class="cell-sub">' + esc(b.address || '—') + '</div></td>' +
+        '<td><div class="cell-sub">' + esc(storeName(b.storeId)) + '</div></td>' +
+        '<td><span class="pill ' + esc(b.status) + '">' + esc(statusLabel(b.status)) + '</span></td>' +
+        '<td style="text-align:right;white-space:nowrap">' +
+          '<button type="button" class="btn-mini" data-biz="edit" data-id="' + esc(b.id) + '">수정</button> ' +
+          '<button type="button" class="btn-mini is-danger" data-biz="del" data-id="' + esc(b.id) + '">삭제</button>' +
+        '</td>' +
+        '</tr>';
+    }).join('');
+    $('bizEmpty').hidden = list.length > 0;
+    $('bizCount').textContent = list.length + ' / ' + db.businesses.length + '곳';
+  }
+
+  ['bizSearch', 'bizStoreFilter', 'bizCatFilter', 'bizStatusFilter'].forEach(function (id) {
+    $(id).addEventListener('input', renderBizTable);
+    $(id).addEventListener('change', renderBizTable);
+  });
+
+  function openBizModal(biz) {
+    fillSelect($('bizCat'), CATEGORIES, 'key', function (c) { return c.label; });
+    fillSelect($('bizStore'), db.stores, 'id', function (s) { return s.name; });
+    fillSelect($('bizStatus'), STATUSES, 'key', function (s) { return s.label; });
+    $('bizId').value = biz ? biz.id : '';
+    $('bizName').value = biz ? biz.name : '';
+    $('bizCat').value = biz ? biz.category : 'food';
+    $('bizAddr').value = biz ? (biz.address || '') : '';
+    $('bizStore').value = biz ? biz.storeId : (db.stores[0] ? db.stores[0].id : '');
+    $('bizStatus').value = biz ? biz.status : 'none';
+    $('bizModalTitle').textContent = biz ? '업체 수정' : '업체 추가';
+    $('bizError').hidden = true;
+    $('bizModal').hidden = false;
+    $('bizName').focus();
+  }
+  function closeBizModal() { $('bizModal').hidden = true; }
+
+  $('bizAddBtn').addEventListener('click', function () {
+    if (!db.stores.length) { toast('먼저 ②에서 판매점을 추가해 주세요'); return; }
+    openBizModal(null);
+  });
+  $('bizModal').addEventListener('click', function (e) {
+    if (e.target === $('bizModal') || e.target.closest('[data-close="biz"]')) closeBizModal();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !$('bizModal').hidden) closeBizModal();
+  });
+
+  $('bizBody').addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-biz]');
+    if (!btn) return;
+    var b = db.businesses.filter(function (x) { return x.id === btn.dataset.id; })[0];
+    if (!b) return;
+    if (btn.dataset.biz === 'edit') { openBizModal(b); return; }
+    if (btn.dataset.biz === 'del') {
+      if (!window.confirm('‘' + b.name + '’ 업체를 목록에서 삭제할까요?\n삭제하면 공략 현황 취합에서도 빠집니다.')) return;
+      db.businesses = db.businesses.filter(function (x) { return x.id !== b.id; });
+      save();
+      renderBizTable();
+      renderAgg();
+      toast('업체를 삭제했습니다');
+    }
+  });
+
+  $('bizForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var id = $('bizId').value;
+    var name = $('bizName').value.trim();
+    var address = $('bizAddr').value.trim();
+    var storeId = $('bizStore').value;
+    var category = $('bizCat').value;
+    var status = $('bizStatus').value;
+    var errEl = $('bizError');
+    if (!name) { errEl.textContent = '업체명을 입력해 주세요.'; errEl.hidden = false; return; }
+    if (!storeId) { errEl.textContent = '담당 판매점을 선택해 주세요.'; errEl.hidden = false; return; }
+    errEl.hidden = true;
+
+    if (id) {
+      var b = db.businesses.filter(function (x) { return x.id === id; })[0];
+      if (!b) return;
+      b.name = name; b.address = address; b.storeId = storeId; b.category = category; b.status = status;
+      toast('업체 정보를 저장했습니다');
+    } else {
+      var nb = {
+        id: 'adm-biz-' + Date.now().toString(36),
+        name: name, address: address, storeId: storeId, category: category, status: status
+      };
+      db.businesses.push(nb);
+      toast('업체를 추가했습니다');
+    }
+    save();
+    closeBizModal();
+    renderBizTable();
+    renderAgg();
+    renderStores();
+  });
+
+  /* ---------- ④ 자료실 ---------- */
+  var editingPostId = null;
+
+  function renderPosts() {
+    var list = db.posts.slice().sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
+    $('postList').innerHTML = list.map(function (p) {
+      return '<li class="card post-item">' +
+        '<div class="post-head">' +
+          '<span class="pill ' + esc(p.kind) + '">' + (p.kind === 'policy' ? '정책' : '교육') + '</span>' +
+          '<div style="min-width:0;flex:1"><div class="post-title">' + esc(p.title) + '</div>' +
+          '<div class="post-date">' + esc(p.date) + '</div></div>' +
+        '</div>' +
+        '<p class="post-body">' + esc(p.body) + '</p>' +
+        '<div class="post-foot">' +
+          '<button type="button" class="btn-mini" data-post="edit" data-id="' + esc(p.id) + '">수정</button>' +
+          '<button type="button" class="btn-mini is-danger" data-post="del" data-id="' + esc(p.id) + '">삭제</button>' +
+        '</div>' +
+        '</li>';
+    }).join('');
+    $('postEmpty').hidden = list.length > 0;
+    $('postCount').textContent = list.length + '건';
+  }
+
+  function resetPostForm() {
+    editingPostId = null;
+    $('postKind').value = 'edu';
+    $('postTitle').value = '';
+    $('postBody').value = '';
+    $('postDate').value = today();
+    $('postFormTitle').textContent = '자료 등록';
+    $('postSubmit').textContent = '자료 등록';
+    $('postCancel').hidden = true;
+    $('postError').hidden = true;
+  }
+
+  $('postDate').value = today();
+
+  $('postCancel').addEventListener('click', resetPostForm);
+
+  $('postForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var kind = $('postKind').value;
+    var title = $('postTitle').value.trim();
+    var date = $('postDate').value || today();
+    var body = $('postBody').value.trim();
+    var errEl = $('postError');
+    if (!title) { errEl.textContent = '제목을 입력해 주세요.'; errEl.hidden = false; return; }
+    if (!body) { errEl.textContent = '내용을 입력해 주세요.'; errEl.hidden = false; return; }
+    errEl.hidden = true;
+
+    if (editingPostId) {
+      var p = db.posts.filter(function (x) { return x.id === editingPostId; })[0];
+      if (p) { p.kind = kind; p.title = title; p.date = date; p.body = body; }
+      toast('게시글을 수정했습니다');
+    } else {
+      db.posts.push({ id: 'post-' + Date.now().toString(36), kind: kind, title: title, date: date, body: body });
+      toast('게시글을 등록했습니다');
+    }
+    save();
+    renderPosts();
+    resetPostForm();
+  });
+
+  $('postList').addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-post]');
+    if (!btn) return;
+    var p = db.posts.filter(function (x) { return x.id === btn.dataset.id; })[0];
+    if (!p) return;
+    if (btn.dataset.post === 'edit') {
+      editingPostId = p.id;
+      $('postKind').value = p.kind;
+      $('postTitle').value = p.title;
+      $('postDate').value = p.date;
+      $('postBody').value = p.body;
+      $('postFormTitle').textContent = '자료 수정';
+      $('postSubmit').textContent = '수정 저장';
+      $('postCancel').hidden = false;
+      $('postForm').scrollIntoView({ block: 'start', behavior: 'smooth' });
+      $('postTitle').focus({ preventScroll: true });
+      return;
+    }
+    if (btn.dataset.post === 'del') {
+      if (!window.confirm('‘' + p.title + '’ 게시글을 삭제할까요?')) return;
+      db.posts = db.posts.filter(function (x) { return x.id !== p.id; });
+      if (editingPostId === p.id) resetPostForm();
+      save();
+      renderPosts();
+      toast('게시글을 삭제했습니다');
+    }
+  });
+
+  /* ---------- 샘플 초기화 ---------- */
+  $('resetBtn').addEventListener('click', function () {
+    if (!window.confirm('이 브라우저에 저장한 판매점·업체·자료 수정을 모두 지우고 샘플 상태로 되돌릴까요?')) return;
+    try { localStorage.removeItem(ADMIN_KEY); } catch (e) {}
+    db = clone(DEFAULT);
+    save();
+    closeBizModal();
+    resetPostForm();
+    renderAll();
+    toast('샘플 상태로 되돌렸습니다');
+  });
+
+  /* ---------- 첫 렌더 ---------- */
+  function renderAll() {
+    renderAgg();
+    renderStores();
+    renderBizFilters();
+    renderBizTable();
+    renderPosts();
+  }
+  renderAll();
+})();
+</script>
+</body>
+</html>
