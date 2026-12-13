@@ -336,13 +336,13 @@ table.tbl tfoot td{background:var(--surface-2);font-weight:900;border-top:2px so
       <form id="storeForm" novalidate>
         <div class="form-grid cols3">
           <label>판매점명
-            <input id="storeName" type="text" placeholder="예: ○○대리점 ○○점" autocomplete="off">
+            <input id="storeName" type="text" placeholder="예: ○○대리점 강남점" autocomplete="off">
           </label>
           <label>로그인 아이디
-            <input id="storeLoginId" type="text" placeholder="예: seg-sangam" autocomplete="off">
+            <input id="storeLoginId" type="text" placeholder="예: seg-gangnam" autocomplete="off">
           </label>
           <label>지역
-            <input id="storeRegion" type="text" placeholder="예: 광주 광산구" autocomplete="off">
+            <input id="storeRegion" type="text" placeholder="예: 서울 강남구" autocomplete="off">
           </label>
         </div>
         <p class="hint">추가하면 초기 접속코드가 자동 발급됩니다. 코드는 판매점주에게 한 번만 전달하고, 재발급하면 이전 코드는 즉시 쓸 수 없게 됩니다.</p>
@@ -464,13 +464,13 @@ table.tbl tfoot td{background:var(--surface-2);font-weight:900;border-top:2px so
     <form id="bizForm" novalidate>
       <input type="hidden" id="bizId">
       <label>업체명
-        <input id="bizName" type="text" autocomplete="off" placeholder="예: 맛나분식">
+        <input id="bizName" type="text" autocomplete="off" placeholder="예: 역삼분식">
       </label>
       <label>업종
         <select id="bizCat"></select>
       </label>
       <label>주소
-        <input id="bizAddr" type="text" autocomplete="off" placeholder="예: 광산구 ○○로 12">
+        <input id="bizAddr" type="text" autocomplete="off" placeholder="예: 강남구 테헤란로 12">
       </label>
       <label>담당 판매점
         <select id="bizStore"></select>
@@ -514,45 +514,47 @@ table.tbl tfoot td{background:var(--surface-2);font-weight:900;border-top:2px so
     paused: { label: '중지', cls: 'paused' }
   };
 
-  /* 샘플 판매점 3곳 — 이름·지역·아이디는 전부 가상이다. */
+  /* 샘플 판매점 3곳 — 서울 강남·서초·마포의 가상 대리점이다.
+     강남점은 seg/ 테스트 페이지(STORE)와 같은 계정(seg-gangnam / 1234)이다. */
   var DEFAULT = {
     stores: [
-      { id: 'store-1', name: '○○대리점 광산점', loginId: 'seg-sangam', region: '광주 광산구', code: 'SEG-4821-9KQ7', state: 'approved', lastLogin: '2026-12-14 06:58', createdAt: '2026-11-24' },
-      { id: 'store-2', name: '△△대리점 북구점', loginId: 'seg-bukgu', region: '광주 북구', code: 'SEG-7730-2MDA', state: 'approved', lastLogin: '2026-12-13 21:14', createdAt: '2026-11-28' },
-      { id: 'store-3', name: '□□대리점 순천점', loginId: 'seg-suncheon', region: '전남 순천시', code: 'SEG-1052-6HTR', state: 'paused', lastLogin: '2026-12-09 11:02', createdAt: '2026-12-02' }
+      { id: 'store-1', name: '○○대리점 강남점', loginId: 'seg-gangnam', region: '서울 강남구', code: '1234', state: 'approved', lastLogin: '2026-12-14 06:58', createdAt: '2026-11-24' },
+      { id: 'store-2', name: '△△대리점 서초점', loginId: 'seg-seocho', region: '서울 서초구', code: '2345', state: 'approved', lastLogin: '2026-12-13 21:14', createdAt: '2026-11-28' },
+      { id: 'store-3', name: '□□대리점 마포점', loginId: 'seg-mapo', region: '서울 마포구', code: '3456', state: 'paused', lastLogin: '2026-12-09 11:02', createdAt: '2026-12-02' }
     ],
-    /* id는 index.html 샘플 업체와 같은 번호를 써서, 앱에서 기록한 공략 상태가 그대로 모이게 했다. */
+    /* id는 index.html·seg/data.js 샘플 업체와 같은 번호를 써서, 앱에서 기록한 공략 상태가 그대로 모이게 했다.
+       주소·업체명은 두 파일의 biz-1~30과 같다(서울 강남·서초·마포). */
     businesses: [
-      ['biz-1', '맛나분식', 'food', '광산구 ○○로 12', 'store-1', 'propose'],
-      ['biz-2', '행복한밥상', 'food', '광산구 ○○로 28', 'store-1', 'visit'],
-      ['biz-3', '청춘치킨', 'food', '광산구 △△로 5', 'store-2', 'none'],
-      ['biz-4', '바다횟집', 'food', '광산구 △△로 41', 'store-1', 'open'],
-      ['biz-5', '골목국수', 'food', '광산구 □□로 7', 'store-2', 'visit'],
-      ['biz-6', '황금족발', 'food', '광산구 □□로 19', 'store-1', 'none'],
-      ['biz-7', '든든한한끼', 'food', '북구 ○○로 33', 'store-3', 'none'],
-      ['biz-8', '참숯갈비', 'food', '북구 ○○로 52', 'store-2', 'propose'],
-      ['biz-9', '오후의카페', 'cafe', '광산구 ○○로 8', 'store-1', 'propose'],
-      ['biz-10', '달콤베이커리', 'cafe', '광산구 △△로 14', 'store-2', 'none'],
-      ['biz-11', '커피향기', 'cafe', '광산구 □□로 26', 'store-1', 'open'],
-      ['biz-12', '브런치하우스', 'cafe', '북구 △△로 3', 'store-3', 'visit'],
-      ['biz-13', '로스터리랩', 'cafe', '광산구 ○○로 77', 'store-2', 'propose'],
-      ['biz-14', '디저트공방', 'cafe', '북구 □□로 9', 'store-3', 'none'],
-      ['biz-15', '동네슈퍼', 'retail', '광산구 ○○로 4', 'store-1', 'visit'],
-      ['biz-16', '문구와책', 'retail', '광산구 △△로 22', 'store-2', 'none'],
-      ['biz-17', '꽃피는집', 'retail', '광산구 □□로 31', 'store-1', 'propose'],
-      ['biz-18', '옷장정리', 'retail', '북구 ○○로 61', 'store-3', 'none'],
-      ['biz-19', '생활용품점', 'retail', '광산구 ○○로 90', 'store-2', 'open'],
-      ['biz-20', '신선마트', 'retail', '북구 △△로 18', 'store-3', 'none'],
-      ['biz-21', '깔끔세탁', 'service', '광산구 △△로 6', 'store-1', 'none'],
-      ['biz-22', '헤어살롱봄', 'service', '광산구 □□로 44', 'store-2', 'visit'],
-      ['biz-23', '튼튼카센터', 'service', '북구 ○○로 25', 'store-3', 'visit'],
-      ['biz-24', '네일아트룸', 'service', '광산구 ○○로 68', 'store-1', 'visit'],
-      ['biz-25', '부동산중개', 'service', '북구 △△로 47', 'store-3', 'none'],
-      ['biz-26', '인쇄·복사', 'service', '광산구 △△로 82', 'store-2', 'none'],
-      ['biz-27', '(주)한빛물산', 'corp', '광산구 ○○로 101', 'store-1', 'propose'],
-      ['biz-28', '(주)대성테크', 'corp', '광산구 △△로 55', 'store-2', 'visit'],
-      ['biz-29', '미래로지스', 'corp', '북구 □□로 72', 'store-3', 'propose'],
-      ['biz-30', '(주)청운건설', 'corp', '북구 ○○로 88', 'store-3', 'none']
+      ['biz-1', '역삼분식', 'food', '서울 강남구 테헤란로2길 14', 'store-1', 'propose'],
+      ['biz-2', '테헤란밥상', 'food', '서울 강남구 테헤란로4길 21', 'store-1', 'visit'],
+      ['biz-3', '역삼치킨', 'food', '서울 강남구 역삼로 158', 'store-1', 'none'],
+      ['biz-4', '강남대로횟집', 'food', '서울 강남구 강남대로 382', 'store-1', 'open'],
+      ['biz-5', '골목국수', 'food', '서울 강남구 테헤란로8길 9', 'store-1', 'visit'],
+      ['biz-6', '논현족발', 'food', '서울 강남구 논현로 421', 'store-1', 'none'],
+      ['biz-7', '역삼국밥', 'food', '서울 강남구 역삼로7길 12', 'store-1', 'none'],
+      ['biz-8', '학동참숯갈비', 'food', '서울 강남구 학동로 210', 'store-1', 'propose'],
+      ['biz-9', '테헤란카페', 'cafe', '서울 강남구 테헤란로 132', 'store-1', 'propose'],
+      ['biz-10', '강남베이커리', 'cafe', '서울 강남구 테헤란로1길 25', 'store-1', 'none'],
+      ['biz-11', '역삼커피', 'cafe', '서울 강남구 역삼로3길 7', 'store-1', 'open'],
+      ['biz-12', '논현브런치', 'cafe', '서울 강남구 논현로85길 18', 'store-1', 'visit'],
+      ['biz-13', '선릉로스터리', 'cafe', '서울 강남구 선릉로 326', 'store-1', 'propose'],
+      ['biz-14', '강남디저트', 'cafe', '서울 강남구 강남대로 458', 'store-1', 'none'],
+      ['biz-15', '역삼동네슈퍼', 'retail', '서울 강남구 테헤란로3길 11', 'store-1', 'visit'],
+      ['biz-16', '테헤란문구', 'retail', '서울 강남구 테헤란로5길 6', 'store-1', 'none'],
+      ['biz-17', '역삼꽃집', 'retail', '서울 강남구 역삼로 204', 'store-1', 'propose'],
+      ['biz-18', '논현세탁', 'service', '서울 강남구 논현로105길 9', 'store-1', 'none'],
+      ['biz-19', '서초생활용품', 'retail', '서울 서초구 서초대로 210', 'store-2', 'open'],
+      ['biz-20', '강남역신선마트', 'retail', '서울 서초구 강남대로 274', 'store-2', 'none'],
+      ['biz-21', '서초세탁', 'service', '서울 서초구 사평대로 12', 'store-2', 'none'],
+      ['biz-22', '서초헤어살롱', 'service', '서울 서초구 서초대로46길 22', 'store-2', 'visit'],
+      ['biz-23', '반포카센터', 'service', '서울 서초구 반포대로 88', 'store-2', 'visit'],
+      ['biz-24', '(주)서초물산', 'corp', '서울 서초구 효령로 210', 'store-2', 'visit'],
+      ['biz-25', '합정네일', 'service', '서울 마포구 양화로 45', 'store-3', 'none'],
+      ['biz-26', '공덕부동산', 'service', '서울 마포구 마포대로 145', 'store-3', 'none'],
+      ['biz-27', '마포문구', 'retail', '서울 마포구 독막로 88', 'store-3', 'propose'],
+      ['biz-28', '(주)합정테크', 'corp', '서울 마포구 동교로 130', 'store-3', 'visit'],
+      ['biz-29', '(주)서교로지스', 'corp', '서울 마포구 월드컵로 210', 'store-3', 'propose'],
+      ['biz-30', '(주)서강건설', 'corp', '서울 마포구 서강로 75', 'store-3', 'none']
     ].map(function (r) {
       return { id: r[0], name: r[1], category: r[2], address: r[3], storeId: r[4], status: r[5] };
     }),
