@@ -695,11 +695,11 @@ ul{margin:0;padding:0;list-style:none}
     var R = state.radius;
     var size = 360, cx = size / 2, cy = size / 2;
     var scale = (size / 2 - 18) / R;
-    /* 넓은 반경에서는 핀이 겹치지 않게 조금 작게 그린다 */
+    /* 넓은 반경에서는 핀이 서로 겹치지 않게 조금 작게 그린다 */
     var dense = list.length > 40 || R >= 5000;
-    var pinR = dense ? 4.4 : 6.5;
-    var pinRopen = dense ? 5.6 : 8;
-    var haloW = dense ? 1.6 : 2.2;
+    var pinR = R >= 10000 ? 3.8 : (dense ? 4.6 : 6.5);
+    var pinRopen = pinR + 1.2;
+    var haloW = dense ? 1.5 : 2.2;
     var parts = [];
     parts.push('<svg viewBox="0 0 ' + size + ' ' + size + '" role="img" aria-label="판매점 반경 ' + fmtDist(R) + ', 업체 ' + list.length + '곳 지도">');
     parts.push('<rect width="' + size + '" height="' + size + '" fill="var(--map-bg)"/>');
@@ -729,7 +729,8 @@ ul{margin:0;padding:0;list-style:none}
         '</g>');
     });
     parts.push('<circle cx="' + cx + '" cy="' + cy + '" r="9" fill="#e6007e" stroke="var(--map-halo)" stroke-width="3"/>');
-    parts.push('<text x="' + cx + '" y="' + (cy + 24) + '" font-size="11" font-weight="900" text-anchor="middle" fill="var(--map-label)" stroke="var(--map-halo)" stroke-width="3.5" paint-order="stroke">우리 판매점</text>');
+    parts.push('<rect x="' + (cx - 31) + '" y="' + (cy + 13) + '" width="62" height="17" rx="8.5" fill="var(--card)" fill-opacity=".94" stroke="var(--line)"/>');
+    parts.push('<text x="' + cx + '" y="' + (cy + 25.5) + '" font-size="10.5" font-weight="900" text-anchor="middle" fill="var(--map-label)">우리 판매점</text>');
     parts.push('</svg>');
     $('mapBox').innerHTML = parts.join('');
     $('mapCount').textContent = '반경 ' + fmtDist(R) + ' · ' + list.length + '곳';
