@@ -431,7 +431,14 @@
   function initApp() {
     if (inited) return;
     inited = true;
-    SegData.getStore().then(function (store) { $('storeName').textContent = store.name; });
+    SegData.getStore().then(function (store) {
+      var el = $('storeName');
+      el.textContent = store.name + (store.posCode ? ' · ' + store.posCode : '');
+      if (store.agency || store.org) {
+        el.title = [store.name, store.posCode, store.org, store.agency, store.agencyType].filter(Boolean).join(' · ');
+      }
+      el.setAttribute('data-store', store.name);
+    });
     SegData.loadStatuses().then(function (s) {
       state.statuses = s || {};
       renderCategoryFilter();

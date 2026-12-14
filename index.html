@@ -223,7 +223,7 @@ ul{margin:0;padding:0;list-style:none}
     </form>
     <p class="login-note">프로토타입이라 실제 인증은 아직 연결되지 않았습니다.
       정식 버전에서는 서버 인증으로 교체되며, 추후 판매점주별 계정 발급으로 확장됩니다.<br>
-      샘플 계정: <b>seg-gangnam</b> / <b>1234</b> (○○대리점 강남점 · 어떤 아이디·비밀번호든 통과)</p>
+      샘플 계정: <b>seg-gangnam</b> / <b>1234</b> (강남 핸드폰 성지 · 어떤 아이디·비밀번호든 통과)</p>
     <p class="login-note">고객 DB·개인정보는 수집하지 않습니다.</p>
     <p class="login-note admin-note">운영·관리 담당자용: <a class="admin-link" href="admin.html">2안 풀세팅 관리자 콘솔 미리보기 →</a></p>
   </div>
@@ -246,7 +246,7 @@ ul{margin:0;padding:0;list-style:none}
         <button id="logoutBtn" class="theme-toggle" type="button">나가기</button>
       </div>
     </div>
-    <div class="sample-banner">샘플 데이터로 동작하는 프로토타입입니다. 실제 업체·정책 정보가 아닙니다.</div>
+    <div class="sample-banner">판매점 5곳은 실제 판매점리스트(2026-12-14)에서 발췌했습니다. 주변 업체·정책 자료는 샘플입니다.</div>
   </header>
 
   <main class="wrap">
@@ -375,10 +375,14 @@ ul{margin:0;padding:0;list-style:none}
 
   var STORE = {
     id: 'seg-gangnam',
-    name: '○○대리점 강남점',
-    address: '서울특별시 강남구 테헤란로 152 (역삼동)',
-    lat: 37.5006,
-    lng: 127.0364
+    name: '강남 핸드폰 성지',
+    address: '서울특별시 강남구 테헤란로 101 1층 D-24호 (역삼동, 이즈타워)',
+    lat: 37.49862,
+    lng: 127.02807,
+    posCode: 'P397563',
+    agency: '(주)동원아이티',
+    agencyType: '창업지원3',
+    org: '강북도매영업팀'
   };
 
   /* 반경 5단계: 500m · 1km · 3km · 5km · 10km */
@@ -895,7 +899,7 @@ ul{margin:0;padding:0;list-style:none}
   function initApp() {
     if (inited) return;
     inited = true;
-    SegData.getStore().then(function (store) { $('storeName').textContent = store.name; });
+    SegData.getStore().then(function (store) { var el = $('storeName'); el.textContent = store.name + (store.posCode ? ' · ' + store.posCode : ''); });
     SegData.loadStatuses().then(function (s) {
       state.statuses = s || {};
       renderCategoryFilter();

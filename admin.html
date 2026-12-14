@@ -179,6 +179,7 @@ table.tbl tfoot td{background:var(--surface-2);font-weight:900;border-top:2px so
 .store-meta{font-size:12.5px;color:var(--muted);margin-top:2px}
 .store-rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;font-size:12.5px}
 .store-rows .k{color:var(--muted);font-weight:700;display:block;font-size:11.5px}
+.store-addr{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.45;word-break:keep-all}
 .store-rows .v{font-weight:800}
 .store-foot{display:flex;gap:7px;flex-wrap:wrap;border-top:1px dashed var(--line);padding-top:12px;margin-top:auto}
 .store-counts{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);font-weight:700}
@@ -328,6 +329,7 @@ table.tbl tfoot td{background:var(--surface-2);font-weight:900;border-top:2px so
       <div class="titles">
         <h2>판매점 계정 · 로그인 게이트 관리</h2>
         <p>판매점을 추가하고 접속을 승인하거나 중지합니다. 초기 접속코드는 재발급할 수 있습니다.</p>
+        <p class="hint">샘플 5곳은 2026-12-14 판매점리스트(전국 13,100행 · POS코드 기준 10,101곳)에서 서울 강남·서초·마포 5곳을 발췌한 실제 판매점입니다. POS코드·대리점·주소는 원본 값이고, 정식 버전에서는 전국 판매점을 일괄 등록합니다.</p>
       </div>
     </div>
 
@@ -336,7 +338,7 @@ table.tbl tfoot td{background:var(--surface-2);font-weight:900;border-top:2px so
       <form id="storeForm" novalidate>
         <div class="form-grid cols3">
           <label>판매점명
-            <input id="storeName" type="text" placeholder="예: ○○대리점 강남점" autocomplete="off">
+            <input id="storeName" type="text" placeholder="예: 판매점명" autocomplete="off">
           </label>
           <label>로그인 아이디
             <input id="storeLoginId" type="text" placeholder="예: seg-gangnam" autocomplete="off">
@@ -493,7 +495,7 @@ table.tbl tfoot td{background:var(--surface-2);font-weight:900;border-top:2px so
 (function () {
   'use strict';
 
-  var ADMIN_KEY = 'lguSeg.admin.v1';
+  var ADMIN_KEY = 'lguSeg.admin.v2';
   var STATUS_KEY = 'lguSeg.statuses.v1';
 
   var CATEGORIES = [
@@ -514,13 +516,22 @@ table.tbl tfoot td{background:var(--surface-2);font-weight:900;border-top:2px so
     paused: { label: '중지', cls: 'paused' }
   };
 
-  /* 샘플 판매점 3곳 — 서울 강남·서초·마포의 가상 대리점이다.
-     강남점은 seg/ 테스트 페이지(STORE)와 같은 계정(seg-gangnam / 1234)이다. */
+  /* 샘플 판매점 5곳 — 2026-12-14 전국 판매점리스트(13,100행 · POS코드 기준 10,101곳)에서
+     서울 강남·서초·마포 5곳을 그대로 발췄다. 상호·주소·POS코드·조직·대리점·유형은 원본 값이고,
+     좌표는 주소를 카카오 지오코딩으로 변환해 확인했다(다섯 곳 모두 중복 없는 POS코드).
+     '강남 핸드폰 성지'는 seg/ 테스트 페이지(STORE)와 같은 계정(seg-gangnam / 1234)이다. */
   var DEFAULT = {
     stores: [
-      { id: 'store-1', name: '○○대리점 강남점', loginId: 'seg-gangnam', region: '서울 강남구', code: '1234', state: 'approved', lastLogin: '2026-12-14 06:58', createdAt: '2026-11-24' },
-      { id: 'store-2', name: '△△대리점 서초점', loginId: 'seg-seocho', region: '서울 서초구', code: '2345', state: 'approved', lastLogin: '2026-12-13 21:14', createdAt: '2026-11-28' },
-      { id: 'store-3', name: '□□대리점 마포점', loginId: 'seg-mapo', region: '서울 마포구', code: '3456', state: 'paused', lastLogin: '2026-12-09 11:02', createdAt: '2026-12-02' }
+      { id: 'store-1', name: '강남 핸드폰 성지', loginId: 'seg-gangnam', region: '서울 강남구', code: '1234', state: 'approved', lastLogin: '2026-12-14 06:58', createdAt: '2026-11-24',
+        posCode: 'P397563', address: '서울특별시 강남구 테헤란로 101 1층 D-24호 (역삼동, 이즈타워)', org: '강북도매영업팀', agency: '(주)동원아이티', agencyCode: '313995', agencyType: '(모바일)창업지원3' },
+      { id: 'store-2', name: '헤이HEY', loginId: 'seg-hey', region: '서울 강남구', code: '2345', state: 'approved', lastLogin: '2026-12-13 21:14', createdAt: '2026-11-28',
+        posCode: 'P603600', address: '서울특별시 강남구 언주로 313 106동 1층 나호 (역삼동)', org: '강동도매영업팀', agency: '서울강동도매직영점', agencyCode: '372777', agencyType: '도매직영점' },
+      { id: 'store-3', name: '휴대폰아울렛 이수역점', loginId: 'seg-seocho', region: '서울 서초구', code: '3456', state: 'approved', lastLogin: '2026-12-13 19:02', createdAt: '2026-12-02',
+        posCode: 'P302853', address: '서울특별시 서초구 서초대로 14 1층 (방배동, 대주빌딩)', org: '강동도매영업팀', agency: '주식회사 드림엔아이', agencyCode: '311573', agencyType: '(모바일)창업지원3' },
+      { id: 'store-4', name: '스마트통신', loginId: 'seg-mapo', region: '서울 마포구', code: '4567', state: 'approved', lastLogin: '2026-12-12 15:40', createdAt: '2026-12-05',
+        posCode: 'P924735', address: '서울특별시 마포구 독막로 146 1층 (창전동)', org: '강북도매영업팀', agency: '서울남부도매직영점', agencyCode: '372776', agencyType: '도매직영점' },
+      { id: 'store-5', name: '합정 휴대폰성지 폰싼집', loginId: 'seg-hapjeong', region: '서울 마포구', code: '5678', state: 'paused', lastLogin: '2026-12-09 11:02', createdAt: '2026-12-08',
+        posCode: 'P871343', address: '서울특별시 마포구 양화로 45 물동 1층 119호 (서교동, 메세나폴리스)', org: '강동도매영업팀', agency: '드림엔아이투', agencyCode: '314940', agencyType: '(모바일)창업지원3' }
     ],
     /* id는 index.html·seg/data.js 샘플 업체와 같은 번호를 써서, 앱에서 기록한 공략 상태가 그대로 모이게 했다.
        주소·업체명은 두 파일의 biz-1~30과 같다(서울 강남·서초·마포). */
@@ -533,28 +544,28 @@ table.tbl tfoot td{background:var(--surface-2);font-weight:900;border-top:2px so
       ['biz-6', '논현족발', 'food', '서울 강남구 논현로 421', 'store-1', 'none'],
       ['biz-7', '역삼국밥', 'food', '서울 강남구 역삼로7길 12', 'store-1', 'none'],
       ['biz-8', '학동참숯갈비', 'food', '서울 강남구 학동로 210', 'store-1', 'propose'],
-      ['biz-9', '테헤란카페', 'cafe', '서울 강남구 테헤란로 132', 'store-1', 'propose'],
-      ['biz-10', '강남베이커리', 'cafe', '서울 강남구 테헤란로1길 25', 'store-1', 'none'],
-      ['biz-11', '역삼커피', 'cafe', '서울 강남구 역삼로3길 7', 'store-1', 'open'],
-      ['biz-12', '논현브런치', 'cafe', '서울 강남구 논현로85길 18', 'store-1', 'visit'],
-      ['biz-13', '선릉로스터리', 'cafe', '서울 강남구 선릉로 326', 'store-1', 'propose'],
-      ['biz-14', '강남디저트', 'cafe', '서울 강남구 강남대로 458', 'store-1', 'none'],
-      ['biz-15', '역삼동네슈퍼', 'retail', '서울 강남구 테헤란로3길 11', 'store-1', 'visit'],
-      ['biz-16', '테헤란문구', 'retail', '서울 강남구 테헤란로5길 6', 'store-1', 'none'],
-      ['biz-17', '역삼꽃집', 'retail', '서울 강남구 역삼로 204', 'store-1', 'propose'],
-      ['biz-18', '논현세탁', 'service', '서울 강남구 논현로105길 9', 'store-1', 'none'],
-      ['biz-19', '서초생활용품', 'retail', '서울 서초구 서초대로 210', 'store-2', 'open'],
-      ['biz-20', '강남역신선마트', 'retail', '서울 서초구 강남대로 274', 'store-2', 'none'],
-      ['biz-21', '서초세탁', 'service', '서울 서초구 사평대로 12', 'store-2', 'none'],
-      ['biz-22', '서초헤어살롱', 'service', '서울 서초구 서초대로46길 22', 'store-2', 'visit'],
-      ['biz-23', '반포카센터', 'service', '서울 서초구 반포대로 88', 'store-2', 'visit'],
-      ['biz-24', '(주)서초물산', 'corp', '서울 서초구 효령로 210', 'store-2', 'visit'],
-      ['biz-25', '합정네일', 'service', '서울 마포구 양화로 45', 'store-3', 'none'],
-      ['biz-26', '공덕부동산', 'service', '서울 마포구 마포대로 145', 'store-3', 'none'],
-      ['biz-27', '마포문구', 'retail', '서울 마포구 독막로 88', 'store-3', 'propose'],
-      ['biz-28', '(주)합정테크', 'corp', '서울 마포구 동교로 130', 'store-3', 'visit'],
-      ['biz-29', '(주)서교로지스', 'corp', '서울 마포구 월드컵로 210', 'store-3', 'propose'],
-      ['biz-30', '(주)서강건설', 'corp', '서울 마포구 서강로 75', 'store-3', 'none']
+      ['biz-9', '테헤란카페', 'cafe', '서울 강남구 테헤란로 132', 'store-2', 'propose'],
+      ['biz-10', '강남베이커리', 'cafe', '서울 강남구 테헤란로1길 25', 'store-2', 'none'],
+      ['biz-11', '역삼커피', 'cafe', '서울 강남구 역삼로3길 7', 'store-2', 'open'],
+      ['biz-12', '논현브런치', 'cafe', '서울 강남구 논현로85길 18', 'store-2', 'visit'],
+      ['biz-13', '선릉로스터리', 'cafe', '서울 강남구 선릉로 326', 'store-2', 'propose'],
+      ['biz-14', '강남디저트', 'cafe', '서울 강남구 강남대로 458', 'store-2', 'none'],
+      ['biz-15', '역삼동네슈퍼', 'retail', '서울 강남구 테헤란로3길 11', 'store-2', 'visit'],
+      ['biz-16', '테헤란문구', 'retail', '서울 강남구 테헤란로5길 6', 'store-2', 'none'],
+      ['biz-17', '역삼꽃집', 'retail', '서울 강남구 역삼로 204', 'store-2', 'propose'],
+      ['biz-18', '논현세탁', 'service', '서울 강남구 논현로105길 9', 'store-2', 'none'],
+      ['biz-19', '서초생활용품', 'retail', '서울 서초구 서초대로 210', 'store-3', 'open'],
+      ['biz-20', '강남역신선마트', 'retail', '서울 서초구 강남대로 274', 'store-3', 'none'],
+      ['biz-21', '서초세탁', 'service', '서울 서초구 사평대로 12', 'store-3', 'none'],
+      ['biz-22', '서초헤어살롱', 'service', '서울 서초구 서초대로46길 22', 'store-3', 'visit'],
+      ['biz-23', '반포카센터', 'service', '서울 서초구 반포대로 88', 'store-3', 'visit'],
+      ['biz-24', '(주)서초물산', 'corp', '서울 서초구 효령로 210', 'store-3', 'visit'],
+      ['biz-25', '합정네일', 'service', '서울 마포구 양화로 45', 'store-4', 'none'],
+      ['biz-26', '공덕부동산', 'service', '서울 마포구 마포대로 145', 'store-4', 'none'],
+      ['biz-27', '마포문구', 'retail', '서울 마포구 독막로 88', 'store-4', 'propose'],
+      ['biz-28', '(주)합정테크', 'corp', '서울 마포구 동교로 130', 'store-5', 'visit'],
+      ['biz-29', '(주)서교로지스', 'corp', '서울 마포구 월드컵로 210', 'store-5', 'propose'],
+      ['biz-30', '(주)서강건설', 'corp', '서울 마포구 서강로 75', 'store-5', 'none']
     ].map(function (r) {
       return { id: r[0], name: r[1], category: r[2], address: r[3], storeId: r[4], status: r[5] };
     }),
@@ -703,7 +714,7 @@ table.tbl tfoot td{background:var(--surface-2);font-weight:900;border-top:2px so
       var c = countsFor(db.businesses.filter(function (b) { return b.storeId === s.id; }));
       var st = STORE_STATES[s.state] || STORE_STATES.approved;
       return '<tr>' +
-        '<td><div class="cell-title">' + esc(s.name) + '</div><div class="cell-sub">' + esc(s.loginId) + ' · ' + esc(s.region || '') + '</div></td>' +
+        '<td><div class="cell-title">' + esc(s.name) + '</div><div class="cell-sub">' + esc(s.loginId) + ' · ' + esc(s.region || '') + (s.posCode ? ' · ' + esc(s.posCode) : '') + '</div></td>' +
         '<td><span class="pill ' + st.cls + '">' + st.label + '</span></td>' +
         '<td class="num">' + c.none + '</td>' +
         '<td class="num">' + c.visit + '</td>' +
@@ -746,13 +757,13 @@ table.tbl tfoot td{background:var(--surface-2);font-weight:900;border-top:2px so
     lines.push(csvLine(['기준 시각', stamp(), '판매점', db.stores.length + '곳', '업체', all.total + '건']));
     lines.push('');
     lines.push(csvLine(['판매점별 집계']));
-    lines.push(csvLine(['판매점', '로그인 아이디', '지역', '접속 상태', '미접촉', '방문', '제안', '개통', '합계', '개통률(%)']));
+    lines.push(csvLine(['판매점', '로그인 아이디', '지역', 'POS 코드', '대리점', '접속 상태', '미접촉', '방문', '제안', '개통', '합계', '개통률(%)']));
     db.stores.forEach(function (s) {
       var c = countsFor(db.businesses.filter(function (b) { return b.storeId === s.id; }));
       var st = STORE_STATES[s.state] || STORE_STATES.approved;
-      lines.push(csvLine([s.name, s.loginId, s.region || '', st.label, c.none, c.visit, c.propose, c.open, c.total, c.rate]));
+      lines.push(csvLine([s.name, s.loginId, s.region || '', s.posCode || '', s.agency || '', st.label, c.none, c.visit, c.propose, c.open, c.total, c.rate]));
     });
-    lines.push(csvLine(['전체 합계', '', '', '', all.none, all.visit, all.propose, all.open, all.total, all.rate]));
+    lines.push(csvLine(['전체 합계', '', '', '', '', '', all.none, all.visit, all.propose, all.open, all.total, all.rate]));
     lines.push('');
     lines.push(csvLine(['업체별 상세']));
     lines.push(csvLine(['판매점', '업체명', '업종', '주소', '공략 상태']));
@@ -812,7 +823,12 @@ table.tbl tfoot td{background:var(--surface-2);font-weight:900;border-top:2px so
           '<div class="store-meta">' + esc(s.loginId) + ' · ' + esc(s.region || '지역 미지정') + '</div></div>' +
           '<span class="pill ' + st.cls + '">' + st.label + '</span>' +
         '</div>' +
+        (s.address ? '<div class="store-addr">' + esc(s.address) + '</div>' : '') +
         '<div class="store-rows">' +
+          '<div><span class="k">POS 코드</span><span class="v">' + esc(s.posCode || '—') + '</span></div>' +
+          '<div><span class="k">대리점</span><span class="v">' + esc(s.agency || '—') + '</span></div>' +
+          '<div><span class="k">소속 조직</span><span class="v">' + esc(s.org || '—') + '</span></div>' +
+          '<div><span class="k">대리점 유형</span><span class="v">' + esc(s.agencyType || '—') + '</span></div>' +
           '<div><span class="k">초기 접속코드</span><span class="v" data-code="' + esc(s.id) + '">' + codeHtml + '</span></div>' +
           '<div><span class="k">최근 접속</span><span class="v">' + esc(s.lastLogin || '—') + '</span></div>' +
           '<div><span class="k">등록일</span><span class="v">' + esc(s.createdAt || '—') + '</span></div>' +
