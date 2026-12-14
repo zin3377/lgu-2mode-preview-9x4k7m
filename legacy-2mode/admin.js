@@ -3440,17 +3440,17 @@
         var det = document.createElement('details');
         det.className = 'addr-detail';
         var sumEl = document.createElement('summary');
-        sumEl.textContent = '상세 좌표(위경도) 직접 수정 (선택)';
+        sumEl.textContent = '좌표 직접 입력 (선택 · 주소로 찾은 지점이 맞지 않을 때)';
         det.appendChild(sumEl);
         var grid = document.createElement('div');
         grid.className = 'addr-grid';
         var latLab = document.createElement('label');
-        latLab.appendChild(document.createTextNode('위도'));
+        latLab.appendChild(document.createTextNode('X 좌표'));
         var latIn = document.createElement('input');
         latIn.type = 'text'; latIn.value = f.lat != null ? f.lat : ''; latIn.placeholder = '예: 35.1777';
         latLab.appendChild(latIn);
         var lngLab = document.createElement('label');
-        lngLab.appendChild(document.createTextNode('경도'));
+        lngLab.appendChild(document.createTextNode('Y 좌표'));
         var lngIn = document.createElement('input');
         lngIn.type = 'text'; lngIn.value = f.lng != null ? f.lng : ''; lngIn.placeholder = '예: 126.8296';
         lngLab.appendChild(lngIn);
@@ -3468,8 +3468,7 @@
           var approx = r.precision !== 'exact';
           setStatus(approx ? 'approx' : 'ok',
             (approx ? '📍 ' : '✅ ') + (r.label || input.value.trim()) +
-            ' · 위도 ' + Number(r.lat).toFixed(4) + ', 경도 ' + Number(r.lng).toFixed(4) +
-            (approx ? ' (시·군·구 기준 근사 — 정확한 지점은 상세 좌표에서 조정)' : (r.provider ? ' · ' + r.provider : '')));
+            (approx ? ' (시·군·구 기준 근사 — 정확한 지점은 [좌표 직접 입력]에서 조정)' : (r.provider ? ' · ' + r.provider : '')));
         }
         function run() {
           var q = input.value.trim();
