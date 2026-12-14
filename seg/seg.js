@@ -217,8 +217,19 @@
       '" fill="rgba(230,0,126,.05)" stroke="#e6007e" stroke-opacity=".45"/>');
     parts.push('<line x1="0" y1="' + cy + '" x2="' + size + '" y2="' + cy + '" stroke="var(--map-road)" stroke-width="14"/>');
     parts.push('<line x1="' + cx + '" y1="0" x2="' + cx + '" y2="' + size + '" stroke="var(--map-road)" stroke-width="14"/>');
-    var labelIds = {};
-    list.slice(0, 5).forEach(function (b) { labelIds[b.id] = true; });
+    /* 이름 라벨은 가까운 순으로 최대 5곳만 붙이되, 화면에서 글자가 겹치는 라벨은 건너뛴다. */
+    var labelIds = {}, labelCount = 0;
+    var placed = [{ x1: cx - 36, y1: cy + 13, x2: cx + 36, y2: cy + 31 }]; /* '우리 판매점' 글자 자리 */
+    list.forEach(function (b) {
+      if (labelCount >= 5) return;
+      var lx = cx + b.dx * scale, ly = cy - b.dy * scale - 11;
+      var w = b.name.length * 9.8 + 6, h = 11;
+      var box = { x1: lx - w / 2, y1: ly - h, x2: lx + w / 2, y2: ly + 3 };
+      var hit = placed.some(function (p) {
+        return !(box.x2 < p.x1 || box.x1 > p.x2 || box.y2 < p.y1 || box.y1 > p.y2);
+      });
+      if (!hit) { labelIds[b.id] = true; labelCount++; placed.push(box); }
+    });
     list.forEach(function (b) {
       var x = cx + b.dx * scale, y = cy - b.dy * scale;
       var c = catOf(b.category);
