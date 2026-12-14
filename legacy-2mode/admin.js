@@ -4026,6 +4026,7 @@
     return [
       { key: 'name', label: '업체명', value: c.name, placeholder: '예: (주)수완푸드' },
       { key: 'industry', label: '업종', value: c.industry, placeholder: '예: 요식업' },
+      { key: 'region', label: '지역', value: c.region || '', placeholder: '예: 광주 광산구' },
       { key: 'size', label: '규모(명)', type: 'number', value: c.size != null ? c.size : '' },
       { key: 'team', label: '담당팀', value: c.team, placeholder: '예: 광주팀' },
       { key: 'address', type: 'addr', label: '주소 (도로명 또는 지번)', value: c.address || '',
@@ -4073,9 +4074,12 @@
       })
       .finally(function () { if (btn) { btn.disabled = false; btn.textContent = opts && opts.submitLabel || '저장'; } });
   }
-  function companyPayload(v, coords) {
+  function companyPayload(v, coords, keep) {
+    // 지역은 주소와 함께 쓰이는 표시값이라, 빈 칸으로 저장해 기존 값을 지우지 않게 한다.
+    var region = v.region ? String(v.region).trim() : '';
+    if (!region && keep && keep.region) region = String(keep.region).trim();
     return {
-      name: v.name.trim(), industry: v.industry.trim(), region: v.region ? v.region.trim() : '',
+      name: v.name.trim(), industry: v.industry.trim(), region: region,
       address: String(v.address || '').trim(),
       size: intOrNull(v.size) || 0, team: v.team.trim(), status: v.status || '정상',
       carrier: v.carrier || '미확인',
@@ -4099,7 +4103,7 @@
           openModal('업체 수정 — ' + c.name, companyFields(c), function (v, inputs) {
             if (!v.name.trim()) { toast('업체명을 입력해 주세요.'); return; }
             withAddressCoords(inputs, v, { submitLabel: '저장' }, function (coords) {
-              request('PUT', '/companies/' + encodeURIComponent(c.id), companyPayload(v, coords))
+              request('PUT', '/companies/' + encodeURIComponent(c.id), companyPayload(v, coords, c))
                 .then(function () { closeModal(); toast('업체를 저장했습니다.'); loadCompanies(); renderCompetitorCompanySelect(); })
                 .catch(function (err) { toast(errMsg(err)); });
             });
