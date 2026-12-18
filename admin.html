@@ -107,6 +107,8 @@ a{color:var(--pink-dark)}
 /* 버튼 */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 16px;border:0;border-radius:11px;background:linear-gradient(140deg,#ff4d8d,#e6007e);color:#fff;font-weight:800;font-size:13.5px;white-space:nowrap;text-decoration:none}
 .btn:hover{filter:brightness(1.04)}
+.btn:disabled{opacity:.42;cursor:not-allowed;filter:grayscale(.25)}
+.btn:disabled:hover{filter:grayscale(.25)}
 .btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 15px;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--ink-2);font-weight:800;font-size:13px;white-space:nowrap;text-decoration:none}
 .btn-ghost:hover{background:var(--surface-2)}
 .btn-mini{padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font-weight:800;font-size:12px;white-space:nowrap}
@@ -242,6 +244,50 @@ table.tbl tfoot td{background:var(--surface-2);font-weight:900;border-top:2px so
   .wrap{padding:16px 12px 80px}
   .kpi .num{font-size:23px}
 }
+
+/* 2027 3대 SEG · CSV 업로드 */
+.pill.seg-smb{background:var(--pink-soft);color:var(--pink-dark)}
+.pill.seg-kids{background:var(--amber-soft);color:var(--amber)}
+.pill.seg-foreign{background:var(--blue-soft);color:var(--blue)}
+.pill.cat-academy{background:var(--amber-soft);color:var(--amber)}
+.pill.cat-daycare{background:var(--green-soft);color:var(--green)}
+.pill.cat-kidsplay{background:var(--pink-soft);color:var(--pink-dark)}
+.pill.cat-kidshop{background:var(--blue-soft);color:var(--blue)}
+.pill.cat-foreignfood{background:var(--blue-soft);color:var(--blue)}
+.pill.cat-multiculture{background:var(--green-soft);color:var(--green)}
+.pill.cat-foreignwork{background:var(--violet-soft);color:var(--violet)}
+.pill.cat-studyabroad{background:var(--amber-soft);color:var(--amber)}
+.seg-kpi-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:16px}
+@media(min-width:760px){.seg-kpi-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.seg-kpi{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.seg-kpi .seg-name{font-weight:900;font-size:14px;display:flex;align-items:center;gap:7px}
+.seg-kpi .seg-sub{font-size:11.5px;color:var(--muted);margin-top:2px}
+.seg-kpi .seg-nums{display:flex;gap:12px;font-size:12px;color:var(--muted);font-weight:700;white-space:nowrap}
+.seg-kpi .seg-nums b{font-size:18px;color:var(--ink);font-weight:900;margin-left:3px}
+.csv-grid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:980px){.csv-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}}
+.csv-card{display:flex;flex-direction:column;gap:10px}
+.csv-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.csv-cols{font-size:11.5px;line-height:1.65;color:var(--muted);background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin:0}
+.csv-cols b{color:var(--ink-2)}
+.drop-zone{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:112px;border:2px dashed var(--line);border-radius:14px;background:var(--surface-2);padding:14px;margin:0;cursor:pointer;text-align:center;transition:border-color .15s,background .15s}
+.drop-zone:hover,.drop-zone.is-drag{border-color:var(--pink);background:var(--pink-soft)}
+.drop-zone .drop-icon{font-size:24px;line-height:1}
+.drop-zone b{font-size:13px;color:var(--ink)}
+.drop-zone .drop-sub{font-size:11.5px;color:var(--muted);font-weight:600}
+.csv-file{font-size:12px;font-weight:800;color:var(--pink-dark);word-break:break-all}
+.csv-preview{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface-2)}
+.csv-preview-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:9px 11px;font-size:12px;font-weight:800;border-bottom:1px solid var(--line)}
+.csv-preview-head .csv-stat{color:var(--muted);font-weight:700}
+.csv-preview .table-wrap{max-height:210px;overflow:auto}
+table.csv-tbl{width:100%;border-collapse:collapse;font-size:11.5px;min-width:420px}
+table.csv-tbl th,table.csv-tbl td{padding:6px 9px;border-top:1px solid var(--line);text-align:left;white-space:nowrap;max-width:190px;overflow:hidden;text-overflow:ellipsis}
+table.csv-tbl thead th{background:var(--card);position:sticky;top:0;font-size:11px;color:var(--muted);border-top:0;z-index:1}
+.csv-errors{margin:0;padding:8px 11px;font-size:11.5px;line-height:1.6;color:var(--red);background:var(--red-soft);border-top:1px solid var(--line)}
+.csv-ok-note{padding:8px 11px;font-size:11.5px;font-weight:700;color:var(--green);background:var(--green-soft);border-top:1px solid var(--line)}
+.csv-foot{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.csv-applied{font-size:12px;font-weight:800;color:var(--green)}
+.nav-btn .seg-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--pink)}
 </style>
 </head>
 <body>
@@ -273,6 +319,7 @@ table.tbl tfoot td{background:var(--surface-2);font-weight:900;border-top:2px so
     <button type="button" class="nav-btn" data-view="viewStores"><span class="nav-no">②</span> 판매점 계정</button>
     <button type="button" class="nav-btn" data-view="viewBiz"><span class="nav-no">③</span> 주변 업체 데이터</button>
     <button type="button" class="nav-btn" data-view="viewBoard"><span class="nav-no">④</span> 교육·정책 자료실</button>
+    <button type="button" class="nav-btn" data-view="viewCsv"><span class="nav-no">⑤</span> 사내 PC CSV 업로드</button>
   </div>
 </nav>
 
@@ -291,6 +338,8 @@ table.tbl tfoot td{background:var(--surface-2);font-weight:900;border-top:2px so
     </div>
 
     <div id="kpiGrid" class="kpi-grid" aria-label="전체 집계"></div>
+
+    <div class="seg-kpi-grid" id="segSummary" aria-label="2027년 3대 SEG별 현황"></div>
 
     <div class="card table-card">
       <div class="table-head">
@@ -378,6 +427,7 @@ table.tbl tfoot td{background:var(--surface-2);font-weight:900;border-top:2px so
       <select id="bizStoreFilter" aria-label="판매점 필터" style="flex:0 0 auto;width:auto;min-width:170px"></select>
       <select id="bizCatFilter" aria-label="업종 필터" style="flex:0 0 auto;width:auto;min-width:130px"></select>
       <select id="bizStatusFilter" aria-label="상태 필터" style="flex:0 0 auto;width:auto;min-width:120px"></select>
+      <select id="bizSegFilter" aria-label="세그먼트 필터" style="flex:0 0 auto;width:auto;min-width:130px"></select>
     </div>
 
     <div class="card table-card">
@@ -452,6 +502,77 @@ table.tbl tfoot td{background:var(--surface-2);font-weight:900;border-top:2px so
     </div>
   </section>
 
+  <!-- ⑤ 사내 PC CSV 업로드 -->
+  <section id="viewCsv" class="view" aria-label="사내 PC CSV 업로드" hidden>
+    <div class="sec-head">
+      <div class="titles">
+        <h2>사내 PC CSV 업로드</h2>
+        <p>사내 PC에서 내려받은 판매점 · 대상점(주변 업체) · 개통실적 CSV 파일을 끌어다 놓거나 파일을 선택해 미리 확인한 뒤 바로 반영합니다.</p>
+      </div>
+    </div>
+    <p class="hint" style="margin:0 0 14px">CSV 안내: 첫 줄은 항목 이름으로 읽고, 인코딩은 UTF-8과 EUC-KR을 모두 지원합니다. 기존 서울 샘플은 지우지 않고 겹치는 항목만 갱신하며, CSV에 지역 값이 비어 있으면 기존 판매점의 지역을 그대로 유지합니다. 고객 주민번호 등 민감한 개인정보는 넣지 마세요.</p>
+    <div class="csv-grid" id="csvGrid">
+      <!-- ① 판매점 -->
+      <article class="card pad csv-card" data-csv-type="stores">
+        <div class="csv-card-head"><h3>① 판매점 목록</h3><span class="pill seg-smb">계정 · 지역</span></div>
+        <p class="csv-cols"><b>항목 이름:</b> 판매점명, 로그인아이디, 지역, POS코드, 주소, 대리점, 소속조직, 대리점유형, 접속코드, 상태</p>
+        <label class="drop-zone" data-drop="stores">
+          <span class="drop-icon" aria-hidden="true">🏪</span>
+          <b>CSV 파일을 끌어다 놓거나 클릭</b>
+          <span class="drop-sub">또는 파일 선택 · .csv</span>
+          <input type="file" accept=".csv,text/csv" data-file="stores" hidden>
+        </label>
+        <div class="csv-file" data-file-name="stores"></div>
+        <div class="csv-preview" data-preview="stores" hidden></div>
+        <div class="csv-foot">
+          <button type="button" class="btn" data-apply="stores" disabled>반영하기</button>
+          <button type="button" class="btn-ghost" data-cancel="stores" hidden>취소</button>
+          <button type="button" class="btn-mini" data-sample="stores">샘플 양식 내려받기</button>
+          <span class="csv-applied" data-applied="stores"></span>
+        </div>
+      </article>
+      <!-- ② 대상점(주변 업체) -->
+      <article class="card pad csv-card" data-csv-type="biz">
+        <div class="csv-card-head"><h3>② 대상점 · 주변 업체</h3><span class="pill seg-kids">3대 SEG</span></div>
+        <p class="csv-cols"><b>항목 이름:</b> 업체명, 세그먼트, 업종, 주소, 담당판매점, 공략상태, 동쪽거리(m), 북쪽거리(m)</p>
+        <label class="drop-zone" data-drop="biz">
+          <span class="drop-icon" aria-hidden="true">📍</span>
+          <b>CSV 파일을 끌어다 놓거나 클릭</b>
+          <span class="drop-sub">또는 파일 선택 · .csv</span>
+          <input type="file" accept=".csv,text/csv" data-file="biz" hidden>
+        </label>
+        <div class="csv-file" data-file-name="biz"></div>
+        <div class="csv-preview" data-preview="biz" hidden></div>
+        <div class="csv-foot">
+          <button type="button" class="btn" data-apply="biz" disabled>반영하기</button>
+          <button type="button" class="btn-ghost" data-cancel="biz" hidden>취소</button>
+          <button type="button" class="btn-mini" data-sample="biz">샘플 양식 내려받기</button>
+          <span class="csv-applied" data-applied="biz"></span>
+        </div>
+      </article>
+      <!-- ③ 개통실적 -->
+      <article class="card pad csv-card" data-csv-type="renewal">
+        <div class="csv-card-head"><h3>③ 개통실적 · 기변 대상</h3><span class="pill seg-foreign">18~24개월</span></div>
+        <p class="csv-cols"><b>항목 이름:</b> 고객명, 세그먼트, 개통일, 단말기, 요금제, 회선수, 담당판매점, 연락처, 연락상태, 메모, 주소, 동쪽거리(m), 북쪽거리(m)</p>
+        <label class="drop-zone" data-drop="renewal">
+          <span class="drop-icon" aria-hidden="true">📊</span>
+          <b>CSV 파일을 끌어다 놓거나 클릭</b>
+          <span class="drop-sub">또는 파일 선택 · .csv</span>
+          <input type="file" accept=".csv,text/csv" data-file="renewal" hidden>
+        </label>
+        <div class="csv-file" data-file-name="renewal"></div>
+        <div class="csv-preview" data-preview="renewal" hidden></div>
+        <div class="csv-foot">
+          <button type="button" class="btn" data-apply="renewal" disabled>반영하기</button>
+          <button type="button" class="btn-ghost" data-cancel="renewal" hidden>취소</button>
+          <button type="button" class="btn-mini" data-sample="renewal">샘플 양식 내려받기</button>
+          <span class="csv-applied" data-applied="renewal"></span>
+        </div>
+      </article>
+    </div>
+    <p class="hint">반영한 내용은 이 브라우저의 판매점 앱 화면(대시보드 · 기변 관리)에도 바로 보입니다. 잘못 반영했을 때는 상단의 <b>샘플로 되돌리기</b>로 초기화할 수 있습니다.</p>
+  </section>
+
   <footer class="foot">
     도매·판매점 SEG 공략 2안(풀세팅) 관리자 콘솔 미리보기 · 판매점 5곳은 실제 판매점리스트, 주변 업체는 가상 데이터 · 실제 서버·인증 연동 전<br>
     저장은 이 브라우저에만 됩니다. 고객 DB·개인정보는 수집하지 않습니다.
@@ -491,6 +612,7 @@ table.tbl tfoot td{background:var(--surface-2);font-weight:900;border-top:2px so
 
 <div id="toast" class="toast" role="status" hidden></div>
 
+<script src="seg/data.js?v=20261218a"></script>
 <script>
 (function () {
   'use strict';
@@ -498,12 +620,18 @@ table.tbl tfoot td{background:var(--surface-2);font-weight:900;border-top:2px so
   var ADMIN_KEY = 'lguSeg.admin.v2';
   var STATUS_KEY = 'lguSeg.statuses.v1';
 
-  var CATEGORIES = [
-    { key: 'food', label: '음식' },
-    { key: 'cafe', label: '카페' },
-    { key: 'retail', label: '동네상점' },
-    { key: 'service', label: '서비스' },
-    { key: 'corp', label: '소규모법인' }
+  /* 2027년 3대 SEG 와 업종 목록은 seg/data.js(SegData)를 그대로 쓴다. */
+  var SEGMENTS = (window.SegData && SegData.SEGMENTS) ? SegData.SEGMENTS : [
+    { key: 'smb', label: '소상공인·소규모법인', short: '소상공인·법인' },
+    { key: 'kids', label: '키즈', short: '키즈' },
+    { key: 'foreign', label: '외국인', short: '외국인' }
+  ];
+  var CATEGORIES = (window.SegData && SegData.CATEGORIES) ? SegData.CATEGORIES.map(function (c) {
+    return { key: c.key, label: c.label, segment: c.segment };
+  }) : [
+    { key: 'food', label: '음식', segment: 'smb' }, { key: 'cafe', label: '카페', segment: 'smb' },
+    { key: 'retail', label: '동네상점', segment: 'smb' }, { key: 'service', label: '서비스', segment: 'smb' },
+    { key: 'corp', label: '소규모법인', segment: 'smb' }
   ];
   var STATUSES = [
     { key: 'none', label: '미접촉' },
@@ -511,9 +639,17 @@ table.tbl tfoot td{background:var(--surface-2);font-weight:900;border-top:2px so
     { key: 'propose', label: '제안' },
     { key: 'open', label: '개통' }
   ];
+  var RENEWAL_STATUSES = (window.SegData && SegData.RENEWAL_STATUSES) ? SegData.RENEWAL_STATUSES : [
+    { key: 'none', label: '미연락' }, { key: 'notified', label: '안내완료' }, { key: 'booked', label: '예약확정' }
+  ];
   var STORE_STATES = {
     approved: { label: '승인', cls: 'ok' },
     paused: { label: '중지', cls: 'paused' }
+  };
+  var SHARED_KEYS = {
+    businesses: 'lguSeg.businesses.v1',
+    stores: 'lguSeg.stores.v1',
+    targets: 'lguSeg.targets.v1'
   };
 
   /* 샘플 판매점 5곳 — 2026-12-14 전국 판매점리스트(13,100행 · POS코드 기준 10,101곳)에서
@@ -533,48 +669,38 @@ table.tbl tfoot td{background:var(--surface-2);font-weight:900;border-top:2px so
       { id: 'store-5', name: '합정 휴대폰성지 폰싼집', loginId: 'seg-hapjeong', region: '서울 마포구', code: '5678', state: 'paused', lastLogin: '2026-12-09 11:02', createdAt: '2026-12-08',
         posCode: 'P871343', address: '서울특별시 마포구 양화로 45 물동 1층 119호 (서교동, 메세나폴리스)', org: '강동도매영업팀', agency: '드림엔아이투', agencyCode: '314940', agencyType: '(모바일)창업지원3' }
     ],
-    /* id는 index.html·seg/data.js 샘플 업체와 같은 번호를 써서, 앱에서 기록한 공략 상태가 그대로 모이게 했다.
-       주소·업체명은 두 파일의 biz-1~30과 같다(서울 강남·서초·마포). */
-    businesses: [
-      ['biz-1', '역삼분식', 'food', '서울 강남구 테헤란로2길 14', 'store-1', 'propose'],
-      ['biz-2', '테헤란밥상', 'food', '서울 강남구 테헤란로4길 21', 'store-1', 'visit'],
-      ['biz-3', '역삼치킨', 'food', '서울 강남구 역삼로 158', 'store-1', 'none'],
-      ['biz-4', '강남대로횟집', 'food', '서울 강남구 강남대로 382', 'store-1', 'open'],
-      ['biz-5', '골목국수', 'food', '서울 강남구 테헤란로8길 9', 'store-1', 'visit'],
-      ['biz-6', '논현족발', 'food', '서울 강남구 논현로 421', 'store-1', 'none'],
-      ['biz-7', '역삼국밥', 'food', '서울 강남구 역삼로7길 12', 'store-1', 'none'],
-      ['biz-8', '학동참숯갈비', 'food', '서울 강남구 학동로 210', 'store-1', 'propose'],
-      ['biz-9', '테헤란카페', 'cafe', '서울 강남구 테헤란로 132', 'store-2', 'propose'],
-      ['biz-10', '강남베이커리', 'cafe', '서울 강남구 테헤란로1길 25', 'store-2', 'none'],
-      ['biz-11', '역삼커피', 'cafe', '서울 강남구 역삼로3길 7', 'store-2', 'open'],
-      ['biz-12', '논현브런치', 'cafe', '서울 강남구 논현로85길 18', 'store-2', 'visit'],
-      ['biz-13', '선릉로스터리', 'cafe', '서울 강남구 선릉로 326', 'store-2', 'propose'],
-      ['biz-14', '강남디저트', 'cafe', '서울 강남구 강남대로 458', 'store-2', 'none'],
-      ['biz-15', '역삼동네슈퍼', 'retail', '서울 강남구 테헤란로3길 11', 'store-2', 'visit'],
-      ['biz-16', '테헤란문구', 'retail', '서울 강남구 테헤란로5길 6', 'store-2', 'none'],
-      ['biz-17', '역삼꽃집', 'retail', '서울 강남구 역삼로 204', 'store-2', 'propose'],
-      ['biz-18', '논현세탁', 'service', '서울 강남구 논현로105길 9', 'store-2', 'none'],
-      ['biz-19', '서초생활용품', 'retail', '서울 서초구 서초대로 210', 'store-3', 'open'],
-      ['biz-20', '강남역신선마트', 'retail', '서울 서초구 강남대로 274', 'store-3', 'none'],
-      ['biz-21', '서초세탁', 'service', '서울 서초구 사평대로 12', 'store-3', 'none'],
-      ['biz-22', '서초헤어살롱', 'service', '서울 서초구 서초대로46길 22', 'store-3', 'visit'],
-      ['biz-23', '반포카센터', 'service', '서울 서초구 반포대로 88', 'store-3', 'visit'],
-      ['biz-24', '(주)서초물산', 'corp', '서울 서초구 효령로 210', 'store-3', 'visit'],
-      ['biz-25', '합정네일', 'service', '서울 마포구 양화로 45', 'store-4', 'none'],
-      ['biz-26', '공덕부동산', 'service', '서울 마포구 마포대로 145', 'store-4', 'none'],
-      ['biz-27', '마포문구', 'retail', '서울 마포구 독막로 88', 'store-4', 'propose'],
-      ['biz-28', '(주)합정테크', 'corp', '서울 마포구 동교로 130', 'store-5', 'visit'],
-      ['biz-29', '(주)서교로지스', 'corp', '서울 마포구 월드컵로 210', 'store-5', 'propose'],
-      ['biz-30', '(주)서강건설', 'corp', '서울 마포구 서강로 75', 'store-5', 'none']
-    ].map(function (r) {
-      return { id: r[0], name: r[1], category: r[2], address: r[3], storeId: r[4], status: r[5] };
-    }),
-    posts: [
-      { id: 'post-1', kind: 'edu', date: '2026-12-13', title: '[교육] 소규모법인 SEG 공략 첫 방문 체크리스트', body: '첫 방문 시 확인할 것: 현재 통신사·약정 만료 시점, 회선 수, 인터넷·전화 사용 형태, 담당자 연락처 수령 여부. 고객 개인정보는 이 앱에 입력하지 않습니다.' },
-      { id: 'post-2', kind: 'policy', date: '2026-12-12', title: '[정책] 12월 법인 결합 상품 정책 안내 (샘플)', body: '샘플 게시글입니다. 실제 정책 내용은 도매연구소팀이 등록합니다. 결합 할인 조건과 개통 절차를 이곳에서 공유합니다.' },
-      { id: 'post-3', kind: 'edu', date: '2026-12-10', title: '[교육] 소상공인 업종별 제안 포인트', body: '음식·카페는 주문 전화와 와이파이, 동네상점은 카드 단말 연동, 서비스업은 예약 전화 중심으로 제안하면 반응이 좋습니다. (샘플 내용)' },
-      { id: 'post-4', kind: 'policy', date: '2026-12-08', title: '[정책] 판매점 공략 상태 기록 기준', body: '미접촉 → 방문 → 제안 → 개통 순서로 기록합니다. 같은 업체를 여러 판매점이 중복 공략하지 않도록 상태 공유가 중요합니다. (샘플 내용)' }
-    ]
+    /* id는 seg/data.js 샘플 업체와 같은 번호를 써서, 앱에서 기록한 공략 상태가 그대로 모이게 했다.
+       2027년 3대 SEG(소상공인·소규모법인 / 키즈 / 외국인) 서울 샘플 118곳 전체를 기본으로 싣는다.
+       앞선 biz-1~30의 담당 판매점·공략 상태는 기존 값을 유지했다. */
+    businesses: (function () {
+      var legacyStore = { 'biz-1': 'store-1', 'biz-2': 'store-1', 'biz-3': 'store-1', 'biz-4': 'store-1', 'biz-5': 'store-1', 'biz-6': 'store-1', 'biz-7': 'store-1', 'biz-8': 'store-1',
+        'biz-9': 'store-2', 'biz-10': 'store-2', 'biz-11': 'store-2', 'biz-12': 'store-2', 'biz-13': 'store-2', 'biz-14': 'store-2', 'biz-15': 'store-2', 'biz-16': 'store-2', 'biz-17': 'store-2', 'biz-18': 'store-2',
+        'biz-19': 'store-3', 'biz-20': 'store-3', 'biz-21': 'store-3', 'biz-22': 'store-3', 'biz-23': 'store-3', 'biz-24': 'store-3',
+        'biz-25': 'store-4', 'biz-26': 'store-4', 'biz-27': 'store-4', 'biz-28': 'store-5', 'biz-29': 'store-5', 'biz-30': 'store-5' };
+      var legacyStatus = { 'biz-1': 'propose', 'biz-2': 'visit', 'biz-4': 'open', 'biz-5': 'visit', 'biz-8': 'propose',
+        'biz-9': 'propose', 'biz-11': 'open', 'biz-12': 'visit', 'biz-13': 'propose', 'biz-15': 'visit', 'biz-17': 'propose',
+        'biz-19': 'open', 'biz-22': 'visit', 'biz-23': 'visit', 'biz-24': 'visit', 'biz-27': 'propose', 'biz-28': 'visit', 'biz-29': 'propose' };
+      var sample = (window.SegData && SegData._sampleBusinesses) ? SegData._sampleBusinesses : [];
+      return sample.map(function (b, idx) {
+        var sid = legacyStore[b.id];
+        if (!sid) {
+          if (b.address.indexOf('서초구') >= 0) sid = 'store-3';
+          else if (b.address.indexOf('마포구') >= 0) sid = (idx % 2 === 0) ? 'store-4' : 'store-5';
+          else sid = (idx % 2 === 0) ? 'store-1' : 'store-2';
+        }
+        return {
+          id: b.id, name: b.name, category: b.category, segment: b.segment || 'smb',
+          address: b.address, storeId: sid, status: legacyStatus[b.id] || 'none',
+          dx: b.dx, dy: b.dy, distanceM: b.distanceM
+        };
+      });
+    })(),
+    posts: (window.SegData && SegData._samplePosts) ? JSON.parse(JSON.stringify(SegData._samplePosts)) : [
+      { id: 'post-1', kind: 'edu', segment: 'smb', date: '2026-12-17', title: '[교육] 소규모법인 SEG 공략 첫 방문 체크리스트', body: '첫 방문 시 확인할 것: 현재 통신사·약정 만료 시점, 회선 수, 인터넷·전화 사용 형태, 담당자 연락처 수령 여부. 고객 개인정보는 이 앱에 입력하지 않습니다.' },
+      { id: 'post-2', kind: 'policy', segment: 'all', date: '2026-12-08', title: '[정책] 판매점 공략 상태 기록 기준', body: '미접촉 → 방문 → 제안 → 개통 순서로 기록합니다. 같은 업체를 여러 판매점이 중복 공략하지 않도록 상태 공유가 중요합니다. (샘플 내용)' }
+    ],
+    targets: (window.SegData && SegData._renewalSample) ? JSON.parse(JSON.stringify(SegData._renewalSample)) : [],
+    schemaVersion: 3
   };
 
   var $ = function (id) { return document.getElementById(id); };
@@ -605,6 +731,10 @@ table.tbl tfoot td{background:var(--surface-2);font-weight:900;border-top:2px so
     var c = CATEGORIES.filter(function (x) { return x.key === key; })[0];
     return c ? c.label : key;
   }
+  function segLabel(key) {
+    var s = SEGMENTS.filter(function (x) { return x.key === key; })[0];
+    return s ? s.label : (key || '소상공인·소규모법인');
+  }
   function statusLabel(key) {
     var s = STATUSES.filter(function (x) { return x.key === key; })[0];
     return s ? s.label : key;
@@ -616,10 +746,93 @@ table.tbl tfoot td{background:var(--surface-2);font-weight:900;border-top:2px so
 
   /* ---------- 데이터 ---------- */
   var db = load();
+  publishShared();
+
+  function catSegmentOf(key) {
+    var c = CATEGORIES.filter(function (x) { return x.key === key; })[0];
+    return c && c.segment ? c.segment : 'smb';
+  }
+
+  /* 관리자 데이터가 바뀔 때마다 판매점 앱이 읽는 공용 저장소에도 펴 둔다.
+     앱은 lguSeg.businesses.v1 · stores.v1 · targets.v1 이 있으면 그것을 먼저 읽는다. */
+  function publishShared() {
+    try {
+      writeJSON(SHARED_KEYS.businesses, db.businesses.map(function (b) {
+        return {
+          id: b.id, name: b.name, category: b.category, segment: b.segment || catSegmentOf(b.category),
+          address: b.address || '', storeId: b.storeId || '', status: b.status || 'none',
+          dx: (typeof b.dx === 'number' && !isNaN(b.dx)) ? b.dx : null,
+          dy: (typeof b.dy === 'number' && !isNaN(b.dy)) ? b.dy : null,
+          distanceM: (typeof b.distanceM === 'number' && !isNaN(b.distanceM)) ? b.distanceM : null
+        };
+      }));
+      writeJSON(SHARED_KEYS.stores, db.stores.map(function (s) {
+        return {
+          id: s.id, name: s.name, loginId: s.loginId, region: s.region || '', address: s.address || '',
+          posCode: s.posCode || '', agency: s.agency || '', agencyType: s.agencyType || '',
+          org: s.org || '', state: s.state || 'approved', lastLogin: s.lastLogin || ''
+        };
+      }));
+      if (Array.isArray(db.targets)) writeJSON(SHARED_KEYS.targets, db.targets);
+    } catch (e) { /* 저장 공간 부족 시 화면은 유지 */ }
+  }
+
+  function migrate(saved) {
+    if (!saved || !saved.stores || !saved.businesses || !saved.posts) return saved;
+    if (saved.schemaVersion === 3) return saved;
+    /* 12-14~18 이전 저장본: 2027년 3대 SEG 새 샘플(키즈·외국인)과 기변 대상을 더한다.
+       사용자가 고친 기존 업체·판매점·글은 건드리지 않는다. */
+    var haveBiz = {};
+    saved.businesses.forEach(function (b) { haveBiz[b.id] = b; });
+    DEFAULT.businesses.forEach(function (d) {
+      if (!haveBiz[d.id]) { saved.businesses.push(clone(d)); }
+      else {
+        var b = haveBiz[d.id];
+        if (!b.segment) b.segment = d.segment;
+        if (typeof b.dx !== 'number') { b.dx = d.dx; b.dy = d.dy; b.distanceM = d.distanceM; }
+      }
+    });
+    var havePost = {};
+    saved.posts.forEach(function (p) { havePost[p.id] = 1; });
+    DEFAULT.posts.forEach(function (p) { if (!havePost[p.id]) saved.posts.push(clone(p)); });
+    if (!Array.isArray(saved.targets) || !saved.targets.length) {
+      var sharedTargets = readJSON(SHARED_KEYS.targets, null);
+      saved.targets = (Array.isArray(sharedTargets) && sharedTargets.length) ? sharedTargets : clone(DEFAULT.targets);
+    }
+    saved.schemaVersion = 3;
+    return saved;
+  }
+
+  /* 판매점 앱에서 개통실적 CSV 를 올려 lguSeg.targets.v1 이 생겼을 수 있으므로,
+     관리자 목록과 공용 목록을 합쳐 앱에서 추가된 기변 대상이 덮어써져 사라지지 않게 한다. */
+  function mergeSharedTargets(baseTargets, sharedTargets) {
+    var base = Array.isArray(baseTargets) ? baseTargets.slice() : [];
+    if (!Array.isArray(sharedTargets) || !sharedTargets.length) return base;
+    sharedTargets.forEach(function (st) {
+      if (!st || !st.name) return;
+      var hit = base.filter(function (t) {
+        return (st.id && t.id === st.id) || (t.name === st.name && t.openedAt === st.openedAt);
+      })[0];
+      if (hit) {
+        Object.keys(st).forEach(function (k) {
+          if (st[k] !== '' && st[k] != null) hit[k] = st[k];
+        });
+      } else {
+        base.push(clone(st));
+      }
+    });
+    return base;
+  }
 
   function load() {
-    var saved = readJSON(ADMIN_KEY);
+    var sharedTargets = readJSON(SHARED_KEYS.targets, null);
+    var saved = migrate(readJSON(ADMIN_KEY));
     if (saved && saved.stores && saved.businesses && saved.posts) {
+      if (!Array.isArray(saved.targets) || !saved.targets.length) {
+        saved.targets = (Array.isArray(sharedTargets) && sharedTargets.length) ? sharedTargets : clone(DEFAULT.targets);
+      } else {
+        saved.targets = mergeSharedTargets(saved.targets, sharedTargets);
+      }
       return saved;
     }
     /* 관리자 데이터가 아직 없을 때만, 판매점 앱(index.html)이 이 브라우저에 저장한
@@ -629,11 +842,13 @@ table.tbl tfoot td{background:var(--surface-2);font-weight:900;border-top:2px so
     base.businesses.forEach(function (b) {
       if (ext[b.id] && ext[b.id].status) b.status = ext[b.id].status;
     });
+    base.targets = mergeSharedTargets(base.targets, sharedTargets);
     return base;
   }
 
   function save() {
     if (!writeJSON(ADMIN_KEY, db)) toast('저장 공간이 부족해 이번 변경은 남지 않습니다');
+    publishShared();
   }
 
   /* ---------- 화면 공통 ---------- */
@@ -653,7 +868,7 @@ table.tbl tfoot td{background:var(--surface-2);font-weight:900;border-top:2px so
   });
 
   /* 탭 전환 + 주소 해시 */
-  var VIEWS = { viewAgg: 'agg', viewStores: 'stores', viewBiz: 'biz', viewBoard: 'board' };
+  var VIEWS = { viewAgg: 'agg', viewStores: 'stores', viewBiz: 'biz', viewBoard: 'board', viewCsv: 'csv' };
   function showView(id) {
     Object.keys(VIEWS).forEach(function (v) { $(v).hidden = v !== id; });
     document.querySelectorAll('.nav-btn').forEach(function (b) {
@@ -708,6 +923,15 @@ table.tbl tfoot td{background:var(--surface-2);font-weight:900;border-top:2px so
     ];
     $('kpiGrid').innerHTML = cards.map(function (c) {
       return '<div class="kpi"><div class="lbl">' + c.lbl + '</div><div class="num">' + c.num + '</div><div class="sub">' + c.sub + '</div></div>';
+    }).join('');
+
+    $('segSummary').innerHTML = SEGMENTS.map(function (sg) {
+      var segList = db.businesses.filter(function (b) { return (b.segment || catSegmentOf(b.category)) === sg.key; });
+      var sc = countsFor(segList);
+      return '<div class="seg-kpi">' +
+        '<div><div class="seg-name"><span class="pill seg-' + sg.key + '">' + esc(sg.label) + '</span></div>' +
+        '<div class="seg-sub">미접촉 ' + sc.none + ' · 방문 ' + sc.visit + ' · 제안 ' + sc.propose + ' · 개통 ' + sc.open + '</div></div>' +
+        '<div class="seg-nums"><span>업체<b>' + sc.total + '</b></span><span>개통률<b>' + sc.rate + '%</b></span></div></div>';
     }).join('');
 
     var rows = db.stores.map(function (s) {
@@ -954,6 +1178,7 @@ table.tbl tfoot td{background:var(--surface-2);font-weight:900;border-top:2px so
     fillSelect($('bizStoreFilter'), db.stores, 'id', function (s) { return s.name; }, '전체 판매점');
     fillSelect($('bizCatFilter'), CATEGORIES, 'key', function (c) { return c.label; }, '전체 업종');
     fillSelect($('bizStatusFilter'), STATUSES, 'key', function (s) { return s.label; }, '전체 상태');
+    fillSelect($('bizSegFilter'), SEGMENTS, 'key', function (s) { return s.label; }, '전체 세그먼트');
   }
 
   function filteredBiz() {
@@ -961,10 +1186,12 @@ table.tbl tfoot td{background:var(--surface-2);font-weight:900;border-top:2px so
     var storeId = $('bizStoreFilter').value;
     var cat = $('bizCatFilter').value;
     var status = $('bizStatusFilter').value;
+    var seg = $('bizSegFilter').value;
     return db.businesses.filter(function (b) {
       if (storeId && b.storeId !== storeId) return false;
       if (cat && b.category !== cat) return false;
       if (status && b.status !== status) return false;
+      if (seg && (b.segment || catSegmentOf(b.category)) !== seg) return false;
       if (q && (b.name + ' ' + b.address).toLowerCase().indexOf(q) < 0) return false;
       return true;
     });
@@ -975,7 +1202,7 @@ table.tbl tfoot td{background:var(--surface-2);font-weight:900;border-top:2px so
     var body = $('bizBody');
     body.innerHTML = list.map(function (b) {
       return '<tr>' +
-        '<td><div class="cell-title">' + esc(b.name) + '</div></td>' +
+        '<td><div class="cell-title">' + esc(b.name) + ' <span class="pill seg-' + esc(b.segment || catSegmentOf(b.category)) + '">' + esc(segLabel(b.segment || catSegmentOf(b.category))) + '</span></div></td>' +
         '<td><span class="pill cat-' + esc(b.category) + '">' + esc(catLabel(b.category)) + '</span></td>' +
         '<td><div class="cell-sub">' + esc(b.address || '—') + '</div></td>' +
         '<td><div class="cell-sub">' + esc(storeName(b.storeId)) + '</div></td>' +
@@ -990,7 +1217,7 @@ table.tbl tfoot td{background:var(--surface-2);font-weight:900;border-top:2px so
     $('bizCount').textContent = list.length + ' / ' + db.businesses.length + '곳';
   }
 
-  ['bizSearch', 'bizStoreFilter', 'bizCatFilter', 'bizStatusFilter'].forEach(function (id) {
+  ['bizSearch', 'bizStoreFilter', 'bizCatFilter', 'bizStatusFilter', 'bizSegFilter'].forEach(function (id) {
     $(id).addEventListener('input', renderBizTable);
     $(id).addEventListener('change', renderBizTable);
   });
@@ -1056,11 +1283,13 @@ table.tbl tfoot td{background:var(--surface-2);font-weight:900;border-top:2px so
       var b = db.businesses.filter(function (x) { return x.id === id; })[0];
       if (!b) return;
       b.name = name; b.address = address; b.storeId = storeId; b.category = category; b.status = status;
+      if (catSegmentOf(category) !== b.segment) b.segment = catSegmentOf(category);
       toast('업체 정보를 저장했습니다');
     } else {
       var nb = {
         id: 'adm-biz-' + Date.now().toString(36),
-        name: name, address: address, storeId: storeId, category: category, status: status
+        name: name, address: address, storeId: storeId, category: category, status: status,
+        segment: catSegmentOf(category), dx: null, dy: null, distanceM: null
       };
       db.businesses.push(nb);
       toast('업체를 추가했습니다');
@@ -1161,6 +1390,493 @@ table.tbl tfoot td{background:var(--surface-2);font-weight:900;border-top:2px so
       renderPosts();
       toast('게시글을 삭제했습니다');
     }
+  });
+
+  /* ---------- ⑤ 사내 PC CSV 업로드 ---------- */
+  var csvState = { stores: null, biz: null, renewal: null };
+
+  var CSV_SPECS = {
+    stores: {
+      aliases: {
+        name: ['판매점명', '상호', '상호명', 'pos명', '매장명'],
+        loginId: ['로그인아이디', '아이디', '계정', 'loginid'],
+        region: ['지역', '지역명', '시도군구'],
+        posCode: ['pos코드', 'pos', 'pos번호'],
+        address: ['주소', '매장주소'],
+        agency: ['대리점', '대리점명'],
+        org: ['소속조직', '조직', '팀'],
+        agencyType: ['대리점유형', '유형', '구분'],
+        code: ['접속코드', '비밀번호', '초기접속코드', 'pw'],
+        state: ['상태', '접속상태']
+      },
+      required: ['name'],
+      sampleHeader: ['판매점명', '로그인아이디', '지역', 'POS코드', '주소', '대리점', '소속조직', '대리점유형', '접속코드', '상태'],
+      sampleRows: [
+        ['강남 핸드폰 성지', 'seg-gangnam', '', 'P397563', '서울특별시 강남구 테헤란로 101 1층 D-24호 (역삼동, 이즈타워)', '(주)동원아이티', '강북도매영업팀', '(모바일)창업지원3', '1234', '승인'],
+        ['신규 테스트 판매점', 'seg-test', '서울 강남구', 'P999001', '서울특별시 강남구 테헤란로 200', '(주)테스트', '강북도매영업팀', '(모바일)창업지원3', 'TEST-0001', '승인']
+      ],
+      previewCols: [
+        { label: '판매점명', get: function (r) { return r.name; } },
+        { label: '아이디', get: function (r) { return r.loginId; } },
+        { label: '지역', get: function (r) { return r.region || '(기존 유지)'; } },
+        { label: 'POS코드', get: function (r) { return r.posCode; } },
+        { label: '주소', get: function (r) { return r.address; } }
+      ]
+    },
+    biz: {
+      aliases: {
+        name: ['업체명', '상호', '상호명', '가게명', '매장명'],
+        segment: ['세그먼트', 'seg', 'seg분류', '구분', '분류'],
+        category: ['업종', '업종명', '카테고리'],
+        address: ['주소', '소재지'],
+        storeName: ['담당판매점', '판매점', '판매점명'],
+        status: ['공략상태', '상태'],
+        dx: ['동쪽거리m', '동쪽거리', 'dx', 'x'],
+        dy: ['북쪽거리m', '북쪽거리', 'dy', 'y'],
+        memo: ['메모', '비고']
+      },
+      required: ['name'],
+      sampleHeader: ['업체명', '세그먼트', '업종', '주소', '담당판매점', '공략상태', '동쪽거리(m)', '북쪽거리(m)'],
+      sampleRows: [
+        ['리틀별영어학원', '키즈', '학원·교육', '서울 강남구 테헤란로 118', '강남 핸드폰 성지', '미접촉', '', ''],
+        ['신규 외국인 마트', '외국인', '외국인 식당·마트', '서울 강남구 테헤란로 300', '강남 핸드폰 성지', '미접촉', '420', '-260']
+      ],
+      previewCols: [
+        { label: '업체명', get: function (r) { return r.name; } },
+        { label: '세그먼트', get: function (r) { return segLabel(r.segment); } },
+        { label: '업종', get: function (r) { return catLabel(r.category); } },
+        { label: '주소', get: function (r) { return r.address; } },
+        { label: '공략상태', get: function (r) { return statusLabel(r.status); } }
+      ]
+    },
+    renewal: {
+      aliases: {
+        name: ['고객명', '법인명', '업체명', '상호', '거래처명', '고객사'],
+        segment: ['세그먼트', 'seg', '구분', '분류'],
+        openedAt: ['개통일', '개통일자', '개통날짜', '가입일', '가입일자'],
+        device: ['단말기', '기기', '단말기명', '모델', '모델명'],
+        plan: ['요금제', '요금제명', '상품'],
+        lines: ['회선수', '회선', '건수', '수량'],
+        storeName: ['담당판매점', '판매점', '판매점명'],
+        contact: ['연락처', '전화', '전화번호', '대표번호'],
+        status: ['연락상태', '상태'],
+        memo: ['메모', '비고'],
+        address: ['주소', '사업장주소'],
+        dx: ['동쪽거리m', '동쪽거리', 'dx', 'x'],
+        dy: ['북쪽거리m', '북쪽거리', 'dy', 'y']
+      },
+      required: ['name', 'openedAt'],
+      sampleHeader: ['고객명', '세그먼트', '개통일', '단말기', '요금제', '회선수', '담당판매점', '연락처', '연락상태', '메모', '주소', '동쪽거리(m)', '북쪽거리(m)'],
+      sampleRows: [
+        ['예시법인', '소상공인·법인', '2025-02-10', '갤럭시 S25', '법인 100GB', '5', '강남 핸드폰 성지', '02-0000-0000', '미연락', '새 CSV 양식 예시', '서울 강남구 테헤란로 100', '350', '-120'],
+        ['해맑은어린이집', '키즈', '2025-03-05', '아이패드', '키즈 55', '3', '강남 핸드폰 성지', '02-0000-0001', '', '', '서울 강남구 테헤란로1길 18', '-170', '150']
+      ],
+      previewCols: [
+        { label: '고객명', get: function (r) { return r.name; } },
+        { label: '세그먼트', get: function (r) { return segLabel(r.segment); } },
+        { label: '개통일', get: function (r) { return r.openedAt; } },
+        { label: '단말기', get: function (r) { return r.device; } },
+        { label: '회선', get: function (r) { return r.lines; } },
+        { label: '연락처', get: function (r) { return r.contact; } }
+      ]
+    }
+  };
+
+  function csvParseText(text) {
+    var rows = [], row = [], cur = '', inQ = false, i = 0;
+    text = String(text || '').replace(/^\uFEFF/, '');
+    while (i < text.length) {
+      var ch = text[i];
+      if (inQ) {
+        if (ch === '"') {
+          if (text[i + 1] === '"') { cur += '"'; i += 2; continue; }
+          inQ = false; i++; continue;
+        }
+        cur += ch; i++; continue;
+      }
+      if (ch === '"') { inQ = true; i++; continue; }
+      if (ch === ',') { row.push(cur); cur = ''; i++; continue; }
+      if (ch === '\r') { i++; continue; }
+      if (ch === '\n') { row.push(cur); cur = ''; rows.push(row); row = []; i++; continue; }
+      cur += ch; i++;
+    }
+    if (cur.length || row.length) { row.push(cur); rows.push(row); }
+    return rows.filter(function (r) { return r.some(function (c) { return String(c).trim() !== ''; }); });
+  }
+  function csvDecode(buf) {
+    try { return new TextDecoder('utf-8', { fatal: true }).decode(buf); }
+    catch (e) { try { return new TextDecoder('euc-kr').decode(buf); } catch (e2) { return new TextDecoder('utf-8').decode(buf); } }
+  }
+  function csvReadFile(file) {
+    if (file.arrayBuffer) return file.arrayBuffer().then(csvDecode);
+    return new Promise(function (resolve, reject) {
+      var fr = new FileReader();
+      fr.onload = function () { resolve(String(fr.result || '')); };
+      fr.onerror = function () { reject(new Error('read fail')); };
+      fr.readAsText(file, 'utf-8');
+    });
+  }
+  function csvNorm(s) { return String(s || '').replace(/^\uFEFF/, '').replace(/\s+/g, '').replace(/[()_\-\[\]]/g, '').toLowerCase(); }
+  function csvNum(v) {
+    var n = parseFloat(String(v == null ? '' : v).replace(/[^0-9.\-]/g, ''));
+    return isNaN(n) ? null : n;
+  }
+  function csvDate(v) {
+    if (!v) return null;
+    var t = String(v).trim();
+    var m = t.match(/^(\d{4})[.\-\/년\s]+(\d{1,2})[.\-\/월\s]+(\d{1,2})/);
+    if (!m) m = t.match(/^(\d{4})(\d{2})(\d{2})$/);
+    if (!m) return null;
+    var y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+    if (mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+    var dt = new Date(y, mo - 1, d);
+    if (dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== d) return null;
+    return y + '-' + String(mo).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+  }
+  function csvSegment(v, fallback) {
+    var s = String(v || '').trim().toLowerCase();
+    if (!s) return fallback || 'smb';
+    if (s.indexOf('키즈') >= 0 || s.indexOf('kid') >= 0 || s.indexOf('아동') >= 0) return 'kids';
+    if (s.indexOf('외국') >= 0 || s.indexOf('다문화') >= 0 || s.indexOf('foreign') >= 0) return 'foreign';
+    return 'smb';
+  }
+  function csvCategory(v, segment) {
+    var s = csvNorm(v);
+    if (s) {
+      var hit = CATEGORIES.filter(function (c) { return csvNorm(c.key) === s || csvNorm(c.label) === s; })[0];
+      if (hit) return hit.key;
+      var rules = [
+        [/학원|교육|교습|태권도|피아노|코딩/, 'academy'], [/어린이집|유치원/, 'daycare'], [/키즈카페|놀이|트램폴린/, 'kidsplay'],
+        [/아동|유아|완구|아동용품/, 'kidshop'], [/외국인.*(식당|마트)|마트|식당/, segment === 'foreign' ? 'foreignfood' : 'food'],
+        [/다문화|지원센터|상담센터/, 'multiculture'], [/제조|공장|근로|물류/, 'foreignwork'], [/유학|행정|어학/, 'studyabroad'],
+        [/카페|베이커리|디저트/, 'cafe'], [/음식|분식|치킨|식당|횟집/, 'food'],
+        [/상점|마트|문구|꽃집|슈퍼/, 'retail'], [/서비스|세탁|헤어|카센터|부동산/, 'service'], [/법인|물산|테크|건설/, 'corp']
+      ];
+      for (var i = 0; i < rules.length; i++) { if (rules[i][0].test(String(v || ''))) return rules[i][1]; }
+    }
+    return segment === 'kids' ? 'academy' : (segment === 'foreign' ? 'foreignfood' : 'retail');
+  }
+  function csvBizStatus(v) {
+    var s = String(v || '').trim();
+    if (s === 'visit' || s.indexOf('방문') >= 0) return 'visit';
+    if (s === 'propose' || s.indexOf('제안') >= 0) return 'propose';
+    if (s === 'open' || s.indexOf('개통') >= 0) return 'open';
+    return 'none';
+  }
+  function csvRenewStatus(v) {
+    var s = String(v || '').trim();
+    if (s === 'notified' || s.indexOf('안내') >= 0) return 'notified';
+    if (s === 'booked' || s.indexOf('예약') >= 0) return 'booked';
+    return 'none';
+  }
+  function csvStoreState(v) {
+    var s = String(v || '').trim();
+    if (s.indexOf('중지') >= 0 || s.indexOf('정지') >= 0 || s.toLowerCase() === 'paused') return 'paused';
+    return 'approved';
+  }
+  function deriveRegion(addr) {
+    var m = String(addr || '').match(/서울(?:특별시|광역시)?\s*([가-힣]+구)/);
+    if (m) return '서울 ' + m[1];
+    var parts = String(addr || '').trim().split(/\s+/);
+    return parts.length >= 2 ? parts[0] + ' ' + parts[1] : '지역 미확인';
+  }
+
+  function mapCsvHeader(type, headerRow) {
+    var spec = CSV_SPECS[type], header = headerRow.map(csvNorm), idx = {};
+    Object.keys(spec.aliases).forEach(function (key) {
+      var aliases = spec.aliases[key].map(csvNorm);
+      idx[key] = -1;
+      for (var c = 0; c < header.length; c++) {
+        if (aliases.indexOf(header[c]) >= 0) { idx[key] = c; break; }
+      }
+      if (idx[key] < 0) {
+        for (var c2 = 0; c2 < header.length; c2++) {
+          if (header[c2] && aliases.some(function (a) { return a.length >= 3 && header[c2].indexOf(a) >= 0; })) { idx[key] = c2; break; }
+        }
+      }
+    });
+    return idx;
+  }
+
+  function parseCsvByType(type, text) {
+    var spec = CSV_SPECS[type];
+    var table = csvParseText(text);
+    if (!table.length) return { rows: [], errors: ['파일이 비어 있습니다.'], mappingOk: false };
+    var idx = mapCsvHeader(type, table[0]);
+    var missing = spec.required.filter(function (k) { return idx[k] < 0; });
+    if (missing.length) {
+      var labels = { name: '이름(업체명/판매점명/고객명)', openedAt: '개통일' };
+      return { rows: [], errors: ['첫 줄에서 ' + missing.map(function (k) { return '「' + (labels[k] || k) + '」'; }).join(', ') + ' 항목을 찾지 못했습니다. 첫 줄을 항목 이름으로 맞춰 주세요.'], mappingOk: false };
+    }
+    var out = [], errors = [];
+    for (var r = 1; r < table.length; r++) {
+      var cells = table[r];
+      var get = function (k) { return idx[k] >= 0 ? String(cells[idx[k]] == null ? '' : cells[idx[k]]).trim() : ''; };
+      var rowNo = r + 1;
+      if (type === 'stores') {
+        var name = get('name');
+        if (!name) { errors.push(rowNo + '행: 판매점명이 비어 있어 건너뜁니다.'); continue; }
+        out.push({
+          name: name, loginId: get('loginId'), region: get('region'), posCode: get('posCode'),
+          address: get('address'), agency: get('agency'), org: get('org'), agencyType: get('agencyType'),
+          code: get('code'), state: get('state') ? csvStoreState(get('state')) : ''
+        });
+      } else if (type === 'biz') {
+        var bname = get('name');
+        if (!bname) { errors.push(rowNo + '행: 업체명이 비어 있어 건너뜁니다.'); continue; }
+        var bseg = csvSegment(get('segment'), 'smb');
+        out.push({
+          name: bname, segment: bseg, category: csvCategory(get('category'), bseg), address: get('address'),
+          storeName: get('storeName'), status: get('status') ? csvBizStatus(get('status')) : '',
+          dx: csvNum(get('dx')), dy: csvNum(get('dy')), memo: get('memo')
+        });
+      } else {
+        var rname = get('name');
+        if (!rname) { errors.push(rowNo + '행: 고객명이 비어 있어 건너뜁니다.'); continue; }
+        var opened = csvDate(get('openedAt'));
+        if (!opened) { errors.push(rowNo + '행: 개통일「' + get('openedAt') + '」을 날짜로 읽지 못해 건너뜁니다.'); continue; }
+        out.push({
+          name: rname, segment: csvSegment(get('segment'), 'smb'), openedAt: opened,
+          device: get('device'), plan: get('plan'), lines: csvNum(get('lines')) || 1,
+          storeName: get('storeName'), contact: get('contact'), status: csvRenewStatus(get('status')),
+          memo: get('memo'), address: get('address'), dx: csvNum(get('dx')), dy: csvNum(get('dy'))
+        });
+      }
+    }
+    return { rows: out, errors: errors, mappingOk: true };
+  }
+
+  function countCsvPreview(type, rows) {
+    var added = 0, updated = 0;
+    if (type === 'stores') {
+      rows.forEach(function (r) {
+        var hit = db.stores.filter(function (s) {
+          return (r.posCode && s.posCode === r.posCode) || (r.loginId && s.loginId.toLowerCase() === r.loginId.toLowerCase()) || s.name === r.name;
+        })[0];
+        if (hit) updated++; else added++;
+      });
+    } else if (type === 'biz') {
+      rows.forEach(function (r) {
+        var hit = db.businesses.filter(function (b) { return b.name === r.name && (!r.address || !b.address || b.address === r.address); })[0];
+        if (hit) updated++; else added++;
+      });
+    } else {
+      var targets = db.targets || [];
+      rows.forEach(function (r) {
+        var hit = targets.filter(function (t) { return t.name === r.name && t.openedAt === r.openedAt; })[0];
+        if (hit) updated++; else added++;
+      });
+    }
+    return { added: added, updated: updated };
+  }
+
+  function renderCsvPreview(type) {
+    var st = csvState[type];
+    var box = document.querySelector('[data-preview="' + type + '"]');
+    var applyBtn = document.querySelector('[data-apply="' + type + '"]');
+    var cancelBtn = document.querySelector('[data-cancel="' + type + '"]');
+    var nameEl = document.querySelector('[data-file-name="' + type + '"]');
+    var appliedEl = document.querySelector('[data-applied="' + type + '"]');
+    if (!st) {
+      box.hidden = true; box.innerHTML = ''; applyBtn.disabled = true; cancelBtn.hidden = true;
+      nameEl.textContent = ''; appliedEl.textContent = '';
+      return;
+    }
+    nameEl.textContent = '📄 ' + st.fileName;
+    appliedEl.textContent = '';
+    var spec = CSV_SPECS[type];
+    var counts = countCsvPreview(type, st.rows);
+    var head = spec.previewCols.map(function (c) { return '<th>' + esc(c.label) + '</th>'; }).join('');
+    var body = st.rows.slice(0, 6).map(function (r) {
+      return '<tr>' + spec.previewCols.map(function (c) { return '<td>' + esc(c.get(r) || '—') + '</td>'; }).join('') + '</tr>';
+    }).join('');
+    var more = st.rows.length > 6 ? '<p class="csv-ok-note" style="background:transparent;color:var(--muted)">외 ' + (st.rows.length - 6) + '행 더 있습니다.</p>' : '';
+    var errHtml = st.errors.length ? '<ul class="csv-errors">' + st.errors.slice(0, 5).map(function (e) { return '<li>' + esc(e) + '</li>'; }).join('') + (st.errors.length > 5 ? '<li>외 ' + (st.errors.length - 5) + '건</li>' : '') + '</ul>' : '';
+    box.innerHTML = '<div class="csv-preview-head"><b>미리보기</b><span class="csv-stat">' + st.rows.length + '행 인식 · 신규 ' + counts.added + ' · 갱신 ' + counts.updated + (st.errors.length ? ' · 건너뜀 ' + st.errors.length + '행' : '') + '</span></div>' +
+      '<div class="table-wrap"><table class="csv-tbl"><thead><tr>' + head + '</tr></thead><tbody>' + body + '</tbody></table></div>' + more + errHtml;
+    box.hidden = false;
+    applyBtn.disabled = !st.rows.length;
+    cancelBtn.hidden = false;
+  }
+
+  function handleCsvFile(type, file) {
+    if (!file) return;
+    if (!/\.csv$/i.test(file.name) && !/csv/.test(file.type)) { toast('CSV 파일(.csv)만 올릴 수 있습니다'); return; }
+    csvReadFile(file).then(function (text) {
+      var parsed = parseCsvByType(type, text);
+      csvState[type] = { fileName: file.name, rows: parsed.rows, errors: parsed.errors };
+      renderCsvPreview(type);
+      if (!parsed.rows.length) toast('인식한 행이 없습니다. ' + (parsed.errors[0] || ''));
+      else toast(parsed.rows.length + '행을 인식했습니다. 미리보기를 확인하고 반영하기를 눌러 주세요');
+    }).catch(function () { toast('CSV 파일을 읽지 못했습니다'); });
+  }
+
+  /* 적용하기 */
+  function applyStoresCsv(rows) {
+    var added = 0, updated = 0, keptRegion = 0;
+    rows.forEach(function (r, i) {
+      var hit = db.stores.filter(function (s) {
+        return (r.posCode && s.posCode === r.posCode) || (r.loginId && s.loginId.toLowerCase() === r.loginId.toLowerCase()) || s.name === r.name;
+      })[0];
+      if (hit) {
+        if (r.name) hit.name = r.name;
+        if (r.loginId) hit.loginId = r.loginId;
+        if (r.region) hit.region = r.region; else if (hit.region === undefined || hit.region === null) hit.region = deriveRegion(r.address || hit.address) ; else keptRegion++;
+        ['posCode', 'address', 'agency', 'org', 'agencyType', 'code', 'state'].forEach(function (k) { if (r[k]) hit[k] = r[k]; });
+        updated++;
+      } else {
+        db.stores.push({
+          id: 'store-csv-' + Date.now().toString(36) + '-' + i,
+          name: r.name, loginId: r.loginId || (r.posCode ? r.posCode.toLowerCase() : 'seg-' + Date.now().toString(36) + i),
+          region: r.region || deriveRegion(r.address),
+          code: r.code || randomCode(), state: r.state || 'approved', lastLogin: '—', createdAt: today(),
+          posCode: r.posCode, address: r.address, agency: r.agency, org: r.org, agencyType: r.agencyType
+        });
+        added++;
+      }
+    });
+    return { added: added, updated: updated, keptRegion: keptRegion };
+  }
+  function applyBizCsv(rows) {
+    var added = 0, updated = 0, keptDistance = 0, unknownStore = 0;
+    rows.forEach(function (r, i) {
+      var hit = db.businesses.filter(function (b) { return b.name === r.name && (!r.address || !b.address || b.address === r.address); })[0];
+      if (hit) {
+        if (r.segment) hit.segment = r.segment;
+        if (r.category) hit.category = r.category;
+        if (r.address) hit.address = r.address;
+        if (r.status) hit.status = r.status;
+        if (r.storeName) {
+          var st = db.stores.filter(function (s) { return s.name === r.storeName || s.loginId === r.storeName; })[0];
+          if (st) hit.storeId = st.id; else unknownStore++;
+        }
+        if (r.dx != null && r.dy != null) { hit.dx = r.dx; hit.dy = r.dy; hit.distanceM = Math.round(Math.hypot(r.dx, r.dy)); }
+        else if (hit.dx != null && hit.dy != null) keptDistance++;
+        if (r.memo) hit.memo = r.memo;
+        updated++;
+      } else {
+        var storeId = '';
+        if (r.storeName) {
+          var st2 = db.stores.filter(function (s) { return s.name === r.storeName || s.loginId === r.storeName; })[0];
+          if (st2) storeId = st2.id; else unknownStore++;
+        }
+        if (!storeId && db.stores[0]) storeId = db.stores[0].id;
+        var hasDist = r.dx != null && r.dy != null;
+        db.businesses.push({
+          id: 'csv-biz-' + Date.now().toString(36) + '-' + i,
+          name: r.name, category: r.category, segment: r.segment, address: r.address,
+          storeId: storeId, status: r.status || 'none',
+          dx: hasDist ? r.dx : null, dy: hasDist ? r.dy : null,
+          distanceM: hasDist ? Math.round(Math.hypot(r.dx, r.dy)) : null
+        });
+        added++;
+      }
+    });
+    return { added: added, updated: updated, keptDistance: keptDistance, unknownStore: unknownStore };
+  }
+  function applyRenewalCsv(rows) {
+    if (!Array.isArray(db.targets)) db.targets = [];
+    var added = 0, updated = 0;
+    var contacts = readJSON('lguSeg.renewalContact.v1', {}) || {};
+    rows.forEach(function (r, i) {
+      var hit = db.targets.filter(function (t) { return t.name === r.name && t.openedAt === r.openedAt; })[0];
+      var id;
+      if (hit) {
+        id = hit.id;
+        ['segment', 'device', 'plan', 'storeName', 'contact', 'address', 'memo'].forEach(function (k) { if (r[k]) hit[k] = r[k]; });
+        if (r.lines) hit.lines = r.lines;
+        if (r.dx != null) hit.dx = r.dx;
+        if (r.dy != null) hit.dy = r.dy;
+        updated++;
+      } else {
+        id = 'csv-rn-' + Date.now().toString(36) + '-' + i;
+        db.targets.push({
+          id: id, name: r.name, segment: r.segment, openedAt: r.openedAt,
+          device: r.device, plan: r.plan, lines: r.lines,
+          storeName: r.storeName || (db.stores[0] ? db.stores[0].name : ''),
+          contact: r.contact, address: r.address,
+          dx: r.dx, dy: r.dy, memo: r.memo
+        });
+        added++;
+      }
+      if (r.status && r.status !== 'none') {
+        var cur = contacts[id] || {};
+        contacts[id] = { status: r.status, memo: r.memo || cur.memo || '', updatedAt: new Date().toISOString() };
+      }
+    });
+    writeJSON('lguSeg.renewalContact.v1', contacts);
+    return { added: added, updated: updated };
+  }
+
+  function applyCsv(type) {
+    var st = csvState[type];
+    if (!st || !st.rows.length) return;
+    var res;
+    if (type === 'stores') res = applyStoresCsv(st.rows);
+    else if (type === 'biz') res = applyBizCsv(st.rows);
+    else res = applyRenewalCsv(st.rows);
+    save();
+    renderAgg();
+    renderStores();
+    renderBizFilters();
+    renderBizTable();
+    var msg = '반영 완료 · 신규 ' + res.added + ' · 갱신 ' + res.updated;
+    if (res.keptRegion) msg += ' · 지역 유지 ' + res.keptRegion;
+    if (res.keptDistance) msg += ' · 기존 거리 유지 ' + res.keptDistance;
+    if (res.unknownStore) msg += ' · 판매점 미매칭 ' + res.unknownStore;
+    document.querySelector('[data-applied="' + type + '"]').textContent = msg;
+    document.querySelector('[data-apply="' + type + '"]').disabled = true;
+    toast(msg);
+    /* 표시용 미리보기 아래에 결과 안내를 남긴다 */
+    var box = document.querySelector('[data-preview="' + type + '"]');
+    var note = box.querySelector('.csv-ok-note.applied-note');
+    if (!note) { note = document.createElement('div'); note.className = 'csv-ok-note applied-note'; box.appendChild(note); }
+    note.textContent = msg;
+  }
+
+  document.querySelectorAll('.drop-zone[data-drop]').forEach(function (zone) {
+    var type = zone.dataset.drop;
+    ['dragenter', 'dragover'].forEach(function (ev) {
+      zone.addEventListener(ev, function (e) { e.preventDefault(); zone.classList.add('is-drag'); });
+    });
+    ['dragleave', 'dragend'].forEach(function (ev) {
+      zone.addEventListener(ev, function () { zone.classList.remove('is-drag'); });
+    });
+    zone.addEventListener('drop', function (e) {
+      e.preventDefault(); zone.classList.remove('is-drag');
+      var file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      handleCsvFile(type, file);
+    });
+  });
+  document.querySelectorAll('input[data-file]').forEach(function (inp) {
+    inp.addEventListener('change', function () {
+      var file = inp.files && inp.files[0];
+      handleCsvFile(inp.dataset.file, file);
+      inp.value = '';
+    });
+  });
+  document.querySelectorAll('[data-apply]').forEach(function (btn) {
+    btn.addEventListener('click', function () { applyCsv(btn.dataset.apply); });
+  });
+  document.querySelectorAll('[data-cancel]').forEach(function (btn) {
+    btn.addEventListener('click', function () { csvState[btn.dataset.cancel] = null; renderCsvPreview(btn.dataset.cancel); });
+  });
+  document.querySelectorAll('[data-sample]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var type = btn.dataset.sample, spec = CSV_SPECS[type];
+      var lines = [spec.sampleHeader].concat(spec.sampleRows);
+      var csv = '\uFEFF' + lines.map(function (r) {
+        return r.map(function (c) { return '"' + String(c == null ? '' : c).replace(/"/g, '""') + '"'; }).join(',');
+      }).join('\r\n');
+      try {
+        var url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+        var a = document.createElement('a');
+        a.href = url; a.download = 'seg_csv_sample_' + type + '_' + today().replace(/-/g, '') + '.csv';
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+        toast('샘플 CSV 양식을 내려받았습니다');
+      } catch (e) { toast('샘플 양식을 만들지 못했습니다'); }
+    });
   });
 
   /* ---------- 샘플 초기화 ---------- */

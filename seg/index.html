@@ -14,9 +14,9 @@
 })();
 </script>
 <title>LG유플러스 도매·판매점 SEG 공략</title>
-<meta name="description" content="판매점 인근 소상공인·소규모법인 SEG 공략 웹앱 프로토타입. 고객 DB·개인정보를 수집하지 않습니다.">
+<meta name="description" content="판매점 인근 소상공인·소규모법인·키즈·외국인 SEG 공략 웹앱. 고객 DB·개인정보를 수집하지 않습니다.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e6007e'/%3E%3Ctext x='32' y='42' font-size='26' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='white'%3EU+%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="seg.css">
+<link rel="stylesheet" href="seg.css?v=20261218a">
 </head>
 <body>
 
@@ -25,7 +25,7 @@
   <div class="login-card">
     <div class="brand-mark big" aria-hidden="true">U+</div>
     <h1>도매·판매점 SEG 공략</h1>
-    <p class="login-sub">허가된 판매점만 접속할 수 있습니다.</p>
+    <p class="login-sub">2027년 3대 SEG — 소상공인·소규모법인 · 키즈 · 외국인</p>
     <form id="loginForm" novalidate>
       <label>판매점 아이디
         <input id="loginId" type="text" autocomplete="username" placeholder="공통 아이디를 입력하세요">
@@ -42,6 +42,7 @@
       정식 버전에서는 서버 인증으로 교체되며, 추후 판매점주별 계정 발급으로 확장됩니다.<br>
       샘플 계정: <b>seg-gangnam</b> / <b>1234</b> (강남 핸드폰 성지 · 어떤 아이디·비밀번호든 통과)</p>
     <p class="login-note">고객 DB·개인정보는 수집하지 않습니다.</p>
+    <p class="login-note admin-note">운영·관리 담당자용: <a class="admin-link" href="../admin.html">2안 풀세팅 관리자 콘솔 미리보기 →</a></p>
   </div>
 </section>
 
@@ -61,8 +62,17 @@
         <button id="logoutBtn" class="theme-toggle" type="button">로그아웃</button>
       </div>
     </div>
-    <div class="sample-banner">판매점 5곳은 실제 판매점리스트(2026-12-14)에서 발췌했습니다. 주변 업체·정책 자료는 샘플입니다.</div>
+    <!-- 2027년 3대 SEG 전환 탭 -->
+    <div class="seg-tabs" id="segmentTabs" role="tablist" aria-label="2027년 3대 SEG 선택">
+      <span class="seg-tabs-label">2027 SEG</span>
+      <div class="seg-tab-row">
+        <button type="button" class="seg-tab is-on" role="tab" aria-selected="true" data-segment="smb"><span class="seg-ico" aria-hidden="true">🏪</span><span class="seg-tab-long">소상공인·소규모법인</span><span class="seg-tab-short">소상공인·법인</span></button>
+        <button type="button" class="seg-tab" role="tab" aria-selected="false" data-segment="kids"><span class="seg-ico" aria-hidden="true">🧸</span><span class="seg-tab-long">키즈</span><span class="seg-tab-short">키즈</span></button>
+        <button type="button" class="seg-tab" role="tab" aria-selected="false" data-segment="foreign"><span class="seg-ico" aria-hidden="true">🌏</span><span class="seg-tab-long">외국인</span><span class="seg-tab-short">외국인</span></button>
+      </div>
+    </div>
   </header>
+  <div class="sample-banner">판매점 5곳은 실제 판매점리스트(2026-12-14)에서 발췌했습니다. 주변 업체·정책 자료·비교표는 서울 기준 샘플입니다.</div>
 
   <main class="wrap">
     <!-- 2. 인근 밀도 대시보드 -->
@@ -74,10 +84,25 @@
         <button type="button" class="radius-btn" data-radius="5000">5km</button>
         <button type="button" class="radius-btn" data-radius="10000">10km</button>
       </div>
+      <p id="dashContext" class="muted small dash-context"></p>
+
+      <div id="summaryCards" class="summary-grid" aria-label="업종별 업체 수"></div>
+
+      <!-- 1인 근무 판매점주용 동선: 반경 내 추천 3~5곳 → 멘트 복사 → 공략 기록 -->
+      <section id="recSection" class="card rec-card" aria-label="오늘의 추천 공략">
+        <div class="rec-head">
+          <div class="rec-title-row">
+            <h2>오늘의 추천 공략 <span id="recSegBadge" class="seg-badge smb"></span></h2>
+            <button type="button" id="recRefresh" class="btn-small">다음 추천 ↻</button>
+          </div>
+          <p class="muted small" id="recHint">매장 자리에서 반경 안 미접촉 업체 3~5곳을 골랐습니다. 멘트를 복사해 연락하고 공략 상태를 기록하세요.</p>
+        </div>
+        <ol id="recList" class="rec-list"></ol>
+        <p id="recEmpty" class="muted empty" hidden>이 반경에 추천할 미접촉 업체가 없습니다. 반경을 넓히거나 공략 현황에서 상태를 확인하세요.</p>
+      </section>
 
       <div class="dash-grid">
         <div class="dash-main">
-          <div id="summaryCards" class="summary-grid" aria-label="업종별 업체 수"></div>
           <div class="card map-card">
             <div class="map-head">
               <h2>인근 업체 지도</h2>
@@ -113,10 +138,239 @@
       <ul id="statusList" class="biz-list"></ul>
     </section>
 
-    <!-- 4. 교육·정책 자료 -->
+    <!-- 4. 홍보물 제작 (POP 전단 · 인스타 홍보물) -->
+    <section id="viewPromo" class="view" aria-label="홍보물 제작" hidden>
+      <div class="view-head promo-head">
+        <div>
+          <h2 class="view-title">홍보물 제작</h2>
+          <p class="muted small">매장에서 바로 인쇄·게시하거나 인스타에 올릴 이미지와 문구를 만듭니다.</p>
+        </div>
+        <div class="mode-toggle" id="promoMode" role="tablist" aria-label="홍보물 종류">
+          <button type="button" class="mode-btn is-on" role="tab" aria-selected="true" data-promo="pop">POP 전단</button>
+          <button type="button" class="mode-btn" role="tab" aria-selected="false" data-promo="insta">인스타 홍보물</button>
+        </div>
+      </div>
+
+      <div class="promo-grid">
+        <div class="card pad promo-form">
+          <!-- POP 전단 입력 -->
+          <div id="popForm">
+            <h3>POP 전단 만들기 <span class="muted small">A4 세로 · 인쇄·비치용</span></h3>
+            <label>강조 배지
+              <input id="popBadge" type="text" maxlength="24" placeholder="예: 소상공인·법인 기변 특가">
+            </label>
+            <label>메인 헤드라인
+              <input id="popTitle" type="text" maxlength="46" placeholder="예: 매장 인터넷+전화+CCTV 한 번에">
+            </label>
+            <label>서브 문구
+              <input id="popSub" type="text" maxlength="70" placeholder="예: 12월 방문 상담 시 결합 할인 + 사은품">
+            </label>
+            <label>혜택 · 안내 (한 줄에 하나씩, 최대 4줄)
+              <textarea id="popBenefits" rows="4" placeholder="매장 인터넷 결합 시 월 요금 절감&#10;법인 휴대폰 회선 묶음 할인&#10;CCTV 설치·구독 상담 가능"></textarea>
+            </label>
+            <div class="form-cols">
+              <label>매장명
+                <input id="popStore" type="text" maxlength="30" placeholder="매장명">
+              </label>
+              <label>연락처
+                <input id="popPhone" type="tel" maxlength="20" placeholder="02-0000-0000">
+              </label>
+            </div>
+            <label>매장 위치 (주소)
+              <input id="popAddr" type="text" maxlength="60" placeholder="서울 강남구 테헤란로 101">
+            </label>
+            <label>컬러 테마
+              <select id="popTheme">
+                <option value="auto">세그먼트 기본 색</option>
+                <option value="pink">U+ 핑크</option>
+                <option value="blue">블루</option>
+                <option value="orange">오렌지</option>
+                <option value="green">민트 그린</option>
+              </select>
+            </label>
+            <div class="preset-row">
+              <button type="button" class="btn-mini" id="popPresetBtn">세그먼트 기본 문구 넣기</button>
+            </div>
+          </div>
+
+          <!-- 인스타 홍보물 입력 -->
+          <div id="instaForm" hidden>
+            <h3>인스타 홍보물 꾸미기</h3>
+            <div class="field-label">비율</div>
+            <div class="mode-toggle small-toggle" id="instaRatioGroup" role="group" aria-label="인스타 비율">
+              <button type="button" class="mode-btn is-on" data-ratio="11">1:1 피드</button>
+              <button type="button" class="mode-btn" data-ratio="45">4:5 세로</button>
+            </div>
+            <label>템플릿
+              <select id="instaTemplate">
+                <option value="bold">혜택 강조형 (컬러 풀배경)</option>
+                <option value="clean">화이트 카드형</option>
+                <option value="split">반반 컬러형</option>
+              </select>
+            </label>
+            <label>강조 배지
+              <input id="instaBadge" type="text" maxlength="24" placeholder="예: 이번 주 한정">
+            </label>
+            <label>헤드라인
+              <input id="instaTitle" type="text" maxlength="40" placeholder="예: 법인 기변 최대 지원">
+            </label>
+            <label>서브 · 혜택 (한 줄에 하나씩, 최대 3줄)
+              <textarea id="instaBenefits" rows="3" placeholder="법인 휴대폰 5회선 이상 결합 할인&#10;매장 인터넷 · CCTV 동시 상담&#10;방문 상담 시 사은품 증정"></textarea>
+            </label>
+            <div class="form-cols">
+              <label>매장명
+                <input id="instaStore" type="text" maxlength="30" placeholder="매장명">
+              </label>
+              <label>연락처
+                <input id="instaPhone" type="tel" maxlength="20" placeholder="02-0000-0000">
+              </label>
+            </div>
+            <label>매장 위치 (주소)
+              <input id="instaAddr" type="text" maxlength="60" placeholder="서울 강남구 테헤란로 101">
+            </label>
+            <label>인스타 계정 (선택)
+              <input id="instaHandle" type="text" maxlength="30" placeholder="예: gangnam_uplus">
+            </label>
+            <label>컬러 테마
+              <select id="instaTheme">
+                <option value="auto">세그먼트 기본 색</option>
+                <option value="pink">U+ 핑크</option>
+                <option value="blue">블루</option>
+                <option value="orange">오렌지</option>
+                <option value="green">민트 그린</option>
+              </select>
+            </label>
+            <div class="preset-row">
+              <button type="button" class="btn-mini" id="instaPresetBtn">세그먼트 기본 문구 넣기</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="promo-preview">
+          <div id="popPreviewWrap">
+            <div class="preview-frame pop-frame">
+              <canvas id="popCanvas" width="1240" height="1754" aria-label="POP 전단 미리보기"></canvas>
+            </div>
+            <div class="preview-actions">
+              <button type="button" id="popPngBtn" class="btn-primary">PNG 이미지 저장</button>
+              <button type="button" id="popPrintBtn" class="btn-ghost">인쇄하기</button>
+            </div>
+            <div class="prompt-box">
+              <div class="prompt-head"><b>무료 AI 추가 문구 프롬프트</b>
+                <button type="button" id="popPromptBtn" class="btn-mini is-accent">프롬프트 복사</button></div>
+              <p class="muted small">Gemini·ChatGPT 등 무료 AI에 그대로 붙여 넣으면 이 전단에 어울리는 새 문구 5세트를 받아볼 수 있습니다. <a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini 열기 ↗</a></p>
+            </div>
+          </div>
+
+          <div id="instaPreviewWrap" hidden>
+            <div class="preview-frame insta-frame">
+              <canvas id="instaCanvas" width="1080" height="1080" aria-label="인스타 홍보물 미리보기"></canvas>
+            </div>
+            <div class="preview-actions">
+              <button type="button" id="instaPngBtn" class="btn-primary">PNG 이미지 저장</button>
+              <button type="button" id="instaCaptionBtn" class="btn-ghost">추천 캡션·해시태그 복사</button>
+              <button type="button" id="instaHashtagBtn" class="btn-ghost">해시태그만 복사</button>
+            </div>
+            <div class="caption-box">
+              <label>추천 캡션 · 해시태그
+                <textarea id="instaCaption" rows="6" readonly></textarea>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 18~24개월 차 기변 대상 관리 -->
+    <section id="viewRenewal" class="view" aria-label="18~24개월 차 기변 관리" hidden>
+      <div class="view-head renew-head">
+        <div>
+          <h2 class="view-title">18~24개월 차 기변 관리</h2>
+          <p id="renewBase" class="muted small"></p>
+        </div>
+        <div class="renew-upload">
+          <input type="file" id="renewalCsv" accept=".csv,text/csv" hidden>
+          <button type="button" id="renewalUploadBtn" class="btn-small">개통실적 CSV 올리기</button>
+          <button type="button" id="renewalSampleBtn" class="btn-small">샘플 CSV 양식</button>
+        </div>
+      </div>
+
+      <div id="renewKpi" class="summary-grid renew-kpi" aria-label="기변 대상 요약"></div>
+
+      <div class="card pad renew-filter">
+        <div class="renew-filter-row">
+          <label>세그먼트
+            <select id="renewSeg">
+              <option value="">전체</option>
+              <option value="smb">소상공인·소규모법인</option>
+              <option value="kids">키즈</option>
+              <option value="foreign">외국인</option>
+            </select>
+          </label>
+          <label>도래 개월
+            <select id="renewMonth">
+              <option value="">전체</option>
+              <option value="18-19">18~19개월</option>
+              <option value="20-21">20~21개월</option>
+              <option value="22-23">22~23개월</option>
+              <option value="24">24개월</option>
+            </select>
+          </label>
+          <label>D-day
+            <select id="renewDday">
+              <option value="">전체</option>
+              <option value="30">30일 내 도래</option>
+              <option value="60">60일 내 도래</option>
+              <option value="passed">도래 경과 (D+)</option>
+            </select>
+          </label>
+        </div>
+        <div class="filter-row renew-status-chips" id="renewStatusFilter" role="group" aria-label="연락 상태 필터">
+          <button type="button" class="chip is-on" data-rstatus="">전체</button>
+          <button type="button" class="chip" data-rstatus="none">미연락</button>
+          <button type="button" class="chip" data-rstatus="notified">안내완료</button>
+          <button type="button" class="chip" data-rstatus="booked">예약확정</button>
+        </div>
+        <p id="renewScopeNote" class="muted small"></p>
+      </div>
+
+      <div class="renew-layout">
+        <div>
+          <ul id="renewList" class="renew-list"></ul>
+          <p id="renewEmpty" class="muted empty" hidden>조건에 맞는 기변 대상이 없습니다.</p>
+        </div>
+        <aside class="card renew-map-card" aria-label="기변 대상 위치">
+          <div class="map-head"><h3>매장 인근 기변 대상</h3><span id="renewMapCount" class="muted small"></span></div>
+          <div id="renewMap" class="map-box"></div>
+          <p class="muted small">주소 기준 위치를 판매점 중심으로 표시한 샘플입니다. 거리 정보가 없는 CSV 행은 지도에 표시되지 않습니다.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 6. 교육·정책 자료실 (SK·KT·알뜰폰 대비 비교표) -->
     <section id="viewBoard" class="view" aria-label="교육·정책 자료" hidden>
-      <h2 class="view-title">교육·정책 자료</h2>
-      <input id="boardSearch" type="search" placeholder="자료 제목·내용 검색" aria-label="자료 검색">
+      <h2 class="view-title">교육·정책 자료실</h2>
+
+      <div class="card cmp-card" aria-label="SK·KT·알뜰폰 대비 LG U+ 강점 비교">
+        <div class="cmp-head">
+          <div>
+            <h3>SK·KT·알뜰폰 대비 LG U+ 강점 비교 <span class="sample-badge">샘플</span></h3>
+            <p class="muted small">2027년 3대 SEG별 현장 비교표와 바로 쓰는 상담 멘트입니다.</p>
+          </div>
+          <div class="filter-row cmp-tabs" id="cmpTabs" role="group" aria-label="비교표 세그먼트"></div>
+        </div>
+        <div class="table-wrap"><table class="cmp-table" id="cmpTable"></table></div>
+        <div class="cmp-script">
+          <div class="cmp-script-head"><b>바로 쓰는 상담 멘트</b>
+            <button type="button" id="cmpCopyBtn" class="btn-small">상담 멘트 복사</button></div>
+          <p id="cmpScript"></p>
+        </div>
+      </div>
+
+      <div class="list-tools board-tools">
+        <input id="boardSearch" type="search" placeholder="자료 제목·내용 검색" aria-label="자료 검색">
+      </div>
+      <p id="boardSegNote" class="muted small board-seg-note"></p>
       <div class="filter-row" id="boardFilter" role="group" aria-label="자료 구분">
         <button type="button" class="chip is-on" data-kind="">전체</button>
         <button type="button" class="chip" data-kind="edu">교육</button>
@@ -133,14 +387,16 @@
 
   <nav class="tabbar" aria-label="주요 화면">
     <button type="button" class="tab is-on" data-view="viewDash">대시보드</button>
-    <button type="button" class="tab" data-view="viewStatus">공략 현황</button>
+    <button type="button" class="tab" data-view="viewStatus">공략</button>
+    <button type="button" class="tab" data-view="viewPromo">홍보</button>
+    <button type="button" class="tab" data-view="viewRenewal">기변</button>
     <button type="button" class="tab" data-view="viewBoard">자료실</button>
   </nav>
 </div>
 
 <!-- 업체 상세 시트 -->
 <div id="sheetBackdrop" class="sheet-backdrop" hidden>
-  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetName">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetName" tabindex="-1">
     <div class="sheet-grip" aria-hidden="true"></div>
     <h2 id="sheetName"></h2>
     <p id="sheetMeta" class="muted"></p>
@@ -149,6 +405,10 @@
     <div class="sheet-tools">
       <button type="button" id="copyAddr" class="btn-small">주소 복사</button>
       <a id="directions" class="btn-small" href="#" target="_blank" rel="noopener">길찾기 (카카오맵)</a>
+    </div>
+    <div class="sheet-tools">
+      <button type="button" id="sheetSms" class="btn-small">문자 멘트 복사</button>
+      <button type="button" id="sheetCall" class="btn-small">전화 멘트 복사</button>
     </div>
     <label class="memo-label">메모 (개인정보 입력 금지)
       <textarea id="sheetMemo" rows="3" placeholder="예: 사장님과 인사, 다음 주 재방문 예정"></textarea>
@@ -162,7 +422,7 @@
 
 <div id="toast" class="toast" role="status" hidden></div>
 
-<script src="data.js?v=20261214d"></script>
-<script src="seg.js?v=20261214d"></script>
+<script src="data.js?v=20261218a"></script>
+<script src="seg.js?v=20261218a"></script>
 </body>
 </html>

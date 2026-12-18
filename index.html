@@ -14,20 +14,21 @@
 })();
 </script>
 <title>LG유플러스 도매·판매점 SEG 공략</title>
-<meta name="description" content="판매점 인근 소상공인·소규모법인 SEG 공략 웹앱 프로토타입. 고객 DB·개인정보를 수집하지 않습니다.">
+<meta name="description" content="판매점 인근 소상공인·소규모법인·키즈·외국인 SEG 공략 웹앱. 고객 DB·개인정보를 수집하지 않습니다.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e6007e'/%3E%3Ctext x='32' y='42' font-size='26' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='white'%3EU+%3C/text%3E%3C/svg%3E">
 <style>
-/* LG유플러스 도매·판매점 SEG 공략 웹앱 프로토타입
+/* LG유플러스 도매·판매점 SEG 공략 웹앱 (2027 3대 SEG · 신규 3기능)
    기존 미리보기(styles.css)와 같은 색 변수·톤을 쓴다. 모바일 우선. */
 :root{
   --pink:#ff2d78; --pink-dark:#df0f5d; --pink-soft:#ffe6ef; --pink-line:#ffc9dc;
   --ink:#1b1b26; --ink-2:#3c3c4e; --muted:#787887; --line:#e9e9f0;
   --bg:#f5f6fa; --card:#ffffff; --surface:#ffffff; --surface-2:#fafafd;
-  --topbar-bg:rgba(255,255,255,.94); --tabbar-bg:rgba(255,255,255,.97);
+  --topbar-bg:rgba(255,255,255,.96); --tabbar-bg:rgba(255,255,255,.97); --nav-bg:rgba(255,255,255,.96);
   --chip-bg:#f2f2f8; --input-bg:#ffffff;
   --green:#128a52; --green-soft:#e2f6ec;
   --amber:#a1660a; --amber-soft:#fff3df;
   --blue:#2b62d9; --blue-soft:#e8efff;
+  --red:#c0263a; --red-soft:#ffe8ec;
   --map-bg:#eef3f7; --map-road:#ffffff; --map-label:#20243a; --map-halo:#ffffff;
   --radius:16px; --shadow:0 2px 10px rgba(24,24,60,.06);
   --toast-bg:rgba(27,27,38,.94); --toast-fg:#fff;
@@ -38,166 +39,307 @@ html[data-theme="dark"]{
   --pink-dark:#ff8ab4; --pink-soft:#3a1626; --pink-line:#5b2138;
   --ink:#f1f5f9; --ink-2:#cbd5e1; --muted:#94a3b8; --line:#334155;
   --bg:#0f172a; --card:#1e293b; --surface:#1e293b; --surface-2:#182234;
-  --topbar-bg:rgba(15,23,42,.92); --tabbar-bg:rgba(15,23,42,.97);
+  --topbar-bg:rgba(15,23,42,.94); --tabbar-bg:rgba(15,23,42,.97); --nav-bg:rgba(15,23,42,.95);
   --chip-bg:#28374e; --input-bg:#152037;
   --green:#4ade80; --green-soft:#123123;
   --amber:#fbbf24; --amber-soft:#3a2a10;
   --blue:#7aa7ff; --blue-soft:#17243d;
+  --red:#ff8fa3; --red-soft:#3a1720;
   --map-bg:#16202d; --map-road:#2f4055; --map-label:#e6edf7; --map-halo:#0f172a;
   --shadow:0 2px 12px rgba(0,0,0,.38);
   --toast-bg:rgba(226,232,240,.96); --toast-fg:#0f172a;
 }
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.55;
-  font-family:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
-  overflow-x:hidden}
-h1{font-size:22px;margin:10px 0 4px} h2{font-size:17px;margin:0}
+  font-family:"Pretendard","Pretendard Variable","Noto Sans KR","Noto Sans CJK KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  overflow-x:hidden;word-break:keep-all;overflow-wrap:break-word}
+h1{font-size:22px;margin:10px 0 4px} h2{font-size:17px;margin:0} h3{font-size:15.5px;margin:0}
 button{font:inherit;cursor:pointer}
-input,textarea{font:inherit;color:var(--ink);width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--input-bg)}
-input:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--pink);outline-offset:1px}
+input,textarea,select{font:inherit;color:var(--ink);width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--input-bg)}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+  background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:32px}
+input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--pink);outline-offset:1px}
 label{display:block;font-size:12.5px;font-weight:700;color:var(--ink-2);margin:12px 0 0;text-align:left}
-label input,label textarea{margin-top:6px;font-weight:400;font-size:14px}
-ul{margin:0;padding:0;list-style:none}
+label input,label textarea,label select{margin-top:6px;font-weight:400;font-size:14px}
+ul,ol{margin:0;padding:0;list-style:none}
+a{color:var(--pink-dark)}
 .muted{color:var(--muted);font-size:13px} .small{font-size:12px}
 [hidden]{display:none!important}
 
 .brand-mark{flex:none;width:34px;height:34px;border-radius:10px;background:linear-gradient(140deg,#ff4d8d,#e6007e 60%,#b80063);color:#fff;font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(230,0,126,.28)}
 .brand-mark.big{width:52px;height:52px;border-radius:15px;font-size:19px;margin:0 auto}
-.sample-badge{display:inline-block;background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber);border-radius:999px;padding:2px 9px;font-size:11px;font-weight:800;white-space:nowrap}
+.sample-badge{display:inline-block;background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber);border-radius:999px;padding:2px 9px;font-size:11px;font-weight:800;white-space:nowrap;vertical-align:2px}
+.seg-badge{display:inline-block;border-radius:999px;padding:2px 10px;font-size:11.5px;font-weight:900;white-space:nowrap;vertical-align:2px}
+.seg-badge.smb{background:var(--pink-soft);color:var(--pink-dark)}
+.seg-badge.kids{background:var(--amber-soft);color:var(--amber)}
+.seg-badge.foreign{background:var(--blue-soft);color:var(--blue)}
+.seg-badge.tiny{font-size:10.5px;padding:1px 7px}
 .btn-primary{width:100%;margin-top:16px;padding:13px;border:0;border-radius:12px;background:linear-gradient(140deg,#ff4d8d,#e6007e);color:#fff;font-weight:800;font-size:15px}
-.btn-ghost{width:100%;margin-top:9px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink-2);font-weight:700}
+.btn-primary:hover{filter:brightness(1.04)}
+.btn-ghost{width:100%;margin-top:9px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink-2);font-weight:700;text-decoration:none;text-align:center;display:inline-flex;align-items:center;justify-content:center}
+.btn-small{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:8px 13px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink-2);font-weight:800;font-size:13px;text-decoration:none;white-space:nowrap}
+.btn-small:hover{background:var(--surface-2)}
+.btn-mini{display:inline-flex;align-items:center;justify-content:center;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font-weight:800;font-size:12px;white-space:nowrap}
+.btn-mini:hover{background:var(--surface-2)}
+.btn-mini.is-accent{border-color:var(--pink-line);background:var(--pink-soft);color:var(--pink-dark)}
 
 /* 로그인 게이트 */
 .login-gate{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:20px 16px}
-.login-card{width:100%;max-width:400px;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:30px 24px 24px;text-align:center}
-.login-sub{color:var(--muted);margin:0 0 10px;font-size:14px}
-.login-error{color:#c92a35;font-size:13px;font-weight:700;margin:10px 0 0;text-align:left}
+.login-card{width:100%;max-width:420px;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:30px 24px 24px;text-align:center}
+.login-sub{color:var(--muted);margin:0 0 10px;font-size:13.5px}
+.login-error{color:var(--red);font-size:13px;font-weight:700;margin:10px 0 0;text-align:left}
 .login-note{color:var(--muted);font-size:12px;line-height:1.6;margin:14px 0 0}
-.admin-note{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px}
-.admin-link{color:var(--pink-dark);font-weight:800;text-decoration:none;border-bottom:1px solid var(--pink-line);padding-bottom:1px}
-.admin-link:hover{border-bottom-color:var(--pink-dark)}
+.admin-note{border-top:1px dashed var(--line);padding-top:12px}
+.admin-link{font-weight:800}
 
-/* 상단바 */
+/* 상단바 + 3대 SEG 탭 */
 .topbar{position:sticky;top:0;z-index:40;background:var(--topbar-bg);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--line)}
-.topbar-inner{max-width:760px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px}
+.topbar-inner{max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px 8px}
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
 .brand-text{display:flex;flex-direction:column;min-width:0}
 .brand-text b{font-size:14.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brand-text small{color:var(--muted);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .topbar-right{display:flex;align-items:center;gap:7px;flex:none}
-.theme-toggle{height:30px;padding:0 11px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font-size:12px;font-weight:800}
+.theme-toggle{height:30px;padding:0 11px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font-size:12px;font-weight:800;white-space:nowrap}
+.seg-tabs{max-width:1180px;margin:0 auto;padding:0 16px 10px;display:flex;align-items:center;gap:10px}
+.seg-tabs-label{flex:none;font-size:11px;font-weight:900;letter-spacing:.06em;color:var(--muted);background:var(--chip-bg);border-radius:8px;padding:4px 8px}
+.seg-tab-row{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.seg-tab{display:flex;align-items:center;justify-content:center;gap:5px;padding:9px 6px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font-weight:800;font-size:13px;white-space:nowrap;overflow:hidden}
+.seg-tab .seg-ico{font-size:15px;line-height:1}
+.seg-tab .seg-tab-short{display:none}
+.seg-tab.is-on{background:var(--pink-soft);border-color:var(--pink-line);color:var(--pink-dark);box-shadow:0 2px 8px rgba(230,0,126,.12)}
+.seg-tab[data-segment="kids"].is-on{background:var(--amber-soft);border-color:var(--amber);color:var(--amber);box-shadow:0 2px 8px rgba(240,140,0,.14)}
+.seg-tab[data-segment="foreign"].is-on{background:var(--blue-soft);border-color:var(--blue);color:var(--blue);box-shadow:0 2px 8px rgba(37,99,235,.14)}
 .sample-banner{background:var(--amber-soft);color:var(--amber);font-size:12px;font-weight:700;text-align:center;padding:6px 12px}
 
 .wrap{max-width:760px;margin:0 auto;padding:16px 16px 110px}
 .view-title{margin:4px 0 12px}
-
-/* 반경·필터 */
-.radius-row{display:flex;gap:6px;margin-bottom:14px}
-.radius-btn{flex:1 1 0;min-width:0;padding:11px 4px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font-weight:800;font-size:14px;letter-spacing:-.02em;white-space:nowrap}
-@media(max-width:380px){.radius-row{gap:5px}.radius-btn{padding:10px 2px;font-size:13px}}
+.view-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.radius-row{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.radius-btn{flex:1;min-width:56px;padding:11px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font-weight:800}
 .radius-btn.is-on{background:var(--pink-soft);border-color:var(--pink-line);color:var(--pink-dark)}
+.dash-context{margin:0 0 10px}
 .filter-row{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0 10px}
 .chip{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--chip-bg);color:var(--ink-2);font-size:13px;font-weight:700}
 .chip.is-on{background:var(--pink-soft);border-color:var(--pink-line);color:var(--pink-dark)}
 
 /* 요약 카드 */
-.summary-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:9px}
-.summary-card{flex:0 1 calc((100% - 18px)/3);min-width:0;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:12px 10px;text-align:center}
-@media(min-width:560px){.summary-grid>.summary-card{flex-basis:calc((100% - 36px)/5)}}
-#statusSummary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-@media(min-width:560px){#statusSummary{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.summary-card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:12px 10px;text-align:center;font:inherit;color:var(--ink)}
 .summary-card .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
 .summary-card .num{font-size:22px;font-weight:900;line-height:1.2}
 .summary-card .lbl{font-size:12px;color:var(--muted);font-weight:700}
+button.summary-card{cursor:pointer;width:100%}
+.summary-card.is-on{border-color:var(--pink-line);background:var(--pink-soft)}
+
+/* 추천 공략 (1인 매장 동선) */
+.rec-card{margin-top:14px;padding:14px}
+.rec-head{display:block}
+.rec-title-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.rec-head h2{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.rec-head p{margin:5px 0 0}
+.rec-list{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+.rec-item{display:flex;gap:11px;border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--surface-2)}
+.rec-rank{flex:none;width:26px;height:26px;border-radius:50%;color:#fff;font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.rec-body{flex:1;min-width:0}
+.rec-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.rec-name{font-size:14.5px;font-weight:900}
+.cat-badge{font-size:11px;font-weight:800;border-radius:999px;padding:2px 8px;border:1px solid var(--cc);color:var(--cc);background:var(--card)}
+.rec-dist{font-size:12px;font-weight:800;color:var(--muted);margin-left:auto}
+.rec-addr{font-size:12px;color:var(--muted);margin-top:2px}
+.rec-note{font-size:12.5px;color:var(--ink-2);margin-top:5px;line-height:1.45}
+.rec-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
 
 /* 지도 */
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.pad{padding:16px}
 .map-card{margin-top:14px;padding:14px}
 .map-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
+.map-head h3{font-size:15px}
 .map-box{border-radius:12px;overflow:hidden;background:var(--map-bg)}
 .map-box svg{display:block;width:100%;height:auto}
 .map-legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:var(--muted);font-weight:700}
 .map-legend .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}
 .pin{cursor:pointer}
+.dash-grid{margin-top:0}
 
 /* 업체 목록 */
 .biz-list{display:flex;flex-direction:column;gap:9px}
 .biz-item{width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:13px 14px;display:flex;align-items:center;gap:11px;color:var(--ink)}
 .biz-dot{flex:none;width:11px;height:11px;border-radius:50%}
 .biz-main{flex:1;min-width:0}
-.biz-name{display:block;font-weight:800;font-size:15px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.biz-name{font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .biz-meta{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.biz-addr{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.biz-item.is-highlight{border-color:var(--pink);box-shadow:0 0 0 3px var(--pink-soft)}
 .status-pill{flex:none;font-size:12px;font-weight:800;border-radius:999px;padding:4px 10px;background:var(--chip-bg);color:var(--muted)}
 .status-pill.visit{background:var(--blue-soft);color:var(--blue)}
 .status-pill.propose{background:var(--amber-soft);color:var(--amber)}
 .status-pill.open{background:var(--green-soft);color:var(--green)}
 .empty{text-align:center;padding:26px 0}
+.list-tools{display:flex;gap:10px;align-items:center;margin:10px 0 4px}
+.list-tools input[type=search]{flex:1}
+.toggle-label{display:flex;align-items:center;gap:6px;margin:0;white-space:nowrap;font-size:13px}
+.toggle-label input{width:auto}
+.list-sort{margin:6px 0}
+.list-section{font-weight:900;font-size:13.5px;color:var(--ink-2);margin:14px 0 2px}
 
-/* 자료실 */
+/* 공략 현황 */
+.progress-wrap{height:10px;background:var(--chip-bg);border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.progress-bar{height:100%;width:0;background:linear-gradient(90deg,#ff4d8d,#e6007e);border-radius:99px;transition:width .3s}
+
+/* 자료실 + 비교표 */
+.cmp-card{padding:14px;overflow:hidden}
+.cmp-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.cmp-head h3{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.cmp-head p{margin:4px 0 0}
+.cmp-tabs{margin:0}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px}
+.cmp-table{width:100%;min-width:760px;border-collapse:collapse;font-size:13px}
+.cmp-table th,.cmp-table td{padding:10px 11px;border-top:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.5}
+.cmp-table thead th{border-top:0;background:var(--surface-2);font-size:12px;color:var(--muted);font-weight:800;white-space:nowrap}
+.cmp-table tbody th{font-weight:800;color:var(--ink);white-space:nowrap;background:var(--card);position:sticky;left:0;z-index:1}
+.cmp-table thead th:first-child{position:sticky;left:0;z-index:2;background:var(--surface-2)}
+.cmp-table .cmp-lgu{background:var(--pink-soft);color:var(--pink-dark);font-weight:800;min-width:190px}
+.cmp-table thead .cmp-lgu{color:var(--pink-dark)}
+.uplus-chip{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;background:linear-gradient(140deg,#ff4d8d,#e6007e);color:#fff;font-size:9.5px;font-weight:900;margin-right:4px;vertical-align:-3px}
+.cmp-script{margin-top:12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);padding:12px}
+.cmp-script-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.cmp-script p{margin:0;font-size:13.5px;line-height:1.65;color:var(--ink-2)}
+.board-tools{margin:16px 0 6px}
+.board-seg-note{margin:0 0 8px}
+.board-tools input[type=search]{flex:1}
 .board-list{display:flex;flex-direction:column;gap:9px}
 .board-item{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
 .board-head{width:100%;text-align:left;background:none;border:0;padding:14px;color:var(--ink);display:flex;gap:10px;align-items:flex-start}
+.board-main{min-width:0}
 .kind-pill{flex:none;font-size:11.5px;font-weight:800;border-radius:999px;padding:3px 9px;margin-top:2px}
 .kind-pill.edu{background:var(--blue-soft);color:var(--blue)}
 .kind-pill.policy{background:var(--pink-soft);color:var(--pink-dark)}
 .board-title{font-weight:800;font-size:14.5px;line-height:1.45}
 .board-date{font-size:12px;color:var(--muted)}
 .board-body{padding:0 14px 14px;font-size:14px;color:var(--ink-2);line-height:1.65;white-space:pre-wrap}
+.new-badge{background:#e6007e;color:#fff;font-size:10px;font-weight:900;border-radius:6px;padding:2px 6px;vertical-align:2px}
 
-.foot{margin-top:28px;text-align:center;color:var(--muted);font-size:12px;line-height:1.7}
+/* 홍보물 제작 */
+.promo-head{margin-bottom:10px}
+.mode-toggle{display:inline-flex;background:var(--chip-bg);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px}
+.mode-btn{padding:8px 14px;border:0;border-radius:9px;background:transparent;color:var(--muted);font-weight:800;font-size:13px;white-space:nowrap}
+.mode-btn.is-on{background:var(--card);color:var(--pink-dark);box-shadow:0 1px 4px rgba(24,24,60,.12)}
+.small-toggle{margin-top:6px;width:100%}
+.small-toggle .mode-btn{flex:1}
+.promo-grid{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+.promo-form h3{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:4px}
+.form-cols{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.preset-row{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.field-label{font-size:12.5px;font-weight:700;color:var(--ink-2);margin-top:12px}
+.promo-preview{min-width:0}
+.preview-frame{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface-2);box-shadow:var(--shadow);margin:0 auto;max-width:460px}
+.preview-frame canvas{display:block;width:100%;height:auto}
+.pop-frame{max-width:440px}
+.insta-frame{max-width:460px}
+.preview-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;max-width:460px;margin-left:auto;margin-right:auto}
+.preview-actions .btn-primary,.preview-actions .btn-ghost{width:auto;flex:1 1 140px;margin-top:0;padding:11px 14px;font-size:13.5px}
+.prompt-box,.caption-box{margin-top:12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);padding:12px;max-width:460px;margin-left:auto;margin-right:auto}
+.prompt-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.prompt-box p{margin:6px 0 0;line-height:1.55}
+.caption-box label{margin-top:0}
+.caption-box textarea{font-size:12.5px;line-height:1.55;background:var(--surface)}
+
+/* 18~24개월 차 기변 관리 */
+.renew-head{margin-bottom:10px}
+.renew-upload{display:flex;gap:7px;flex-wrap:wrap}
+.renew-kpi{grid-template-columns:repeat(2,1fr);margin-bottom:12px}
+.renew-kpi .muted{font-size:11px;margin-top:2px}
+.renew-filter{margin-bottom:14px}
+.renew-filter-row{display:grid;grid-template-columns:1fr;gap:0 10px}
+.renew-filter-row label{margin-top:0}
+.renew-filter-row label + label{margin-top:10px}
+.renew-status-chips{margin:12px 0 0}
+#renewScopeNote{margin:10px 0 0}
+.renew-layout{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+.renew-list{display:flex;flex-direction:column;gap:10px}
+.renew-item{padding:14px}
+.renew-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.renew-title{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+.renew-title b{font-size:15px;font-weight:900}
+.renew-month{font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 8px;background:var(--chip-bg);color:var(--ink-2)}
+.dday-badge{font-size:12px;font-weight:900;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.dday-badge.urgent{background:var(--red-soft);color:var(--red)}
+.dday-badge.soon{background:var(--amber-soft);color:var(--amber)}
+.dday-badge.later{background:var(--blue-soft);color:var(--blue)}
+.renew-meta{font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.5}
+.renew-status-row{display:flex;gap:6px;margin-top:10px}
+.renew-status-row .status-btn{flex:1;padding:8px 2px;font-size:12.5px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink-2);font-weight:800}
+.renew-status-row .status-btn.is-on{background:var(--pink-soft);border-color:var(--pink-line);color:var(--pink-dark)}
+.renew-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.renew-memo{flex:1 1 180px;min-width:0;padding:7px 10px;font-size:12.5px;border-radius:999px}
+.renew-map-card{padding:14px}
+.renew-map-card p{margin:8px 0 0;line-height:1.55}
 
 /* 하단 탭 */
-.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--tabbar-bg);backdrop-filter:saturate(180%) blur(10px);border-top:1px solid var(--line);display:flex;padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
-.tab{flex:1;padding:11px 4px;border:0;border-radius:12px;background:none;color:var(--muted);font-weight:800;font-size:14px}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--tabbar-bg);backdrop-filter:saturate(180%) blur(10px);border-top:1px solid var(--line);display:flex;padding:7px 8px calc(7px + env(safe-area-inset-bottom));gap:2px}
+.tab{flex:1;padding:10px 2px;border:0;border-radius:12px;background:none;color:var(--muted);font-weight:800;font-size:13px;white-space:nowrap}
 .tab.is-on{background:var(--pink-soft);color:var(--pink-dark)}
+.foot{margin-top:28px;text-align:center;color:var(--muted);font-size:12px;line-height:1.7}
 
 /* 상세 시트 */
 .sheet-backdrop{position:fixed;inset:0;z-index:60;background:rgba(15,15,25,.45);display:flex;align-items:flex-end;justify-content:center}
 .sheet{width:100%;max-width:560px;background:var(--card);border-radius:20px 20px 0 0;padding:12px 20px calc(20px + env(safe-area-inset-bottom));max-height:88dvh;overflow:auto}
-@media(min-width:560px){.sheet-backdrop{align-items:center}.sheet{border-radius:20px}}
 .sheet-grip{width:42px;height:5px;border-radius:99px;background:var(--line);margin:2px auto 14px}
 .status-row{display:flex;gap:7px;margin-top:14px}
 .status-btn{flex:1;padding:11px 2px;border-radius:11px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink-2);font-weight:800;font-size:13.5px}
 .status-btn.is-on{background:var(--pink-soft);border-color:var(--pink-line);color:var(--pink-dark)}
 .memo-label{margin-top:16px}
+.sheet-tools{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.sheet-tools .btn-small{flex:1 1 130px}
 .sheet-actions{display:flex;gap:9px;margin-top:6px}
-.sheet-actions .btn-ghost,.sheet-actions .btn-primary{width:auto;min-width:0;margin-top:12px}
-.sheet-actions .btn-ghost{flex:1 1 0}
-.sheet-actions .btn-primary{flex:1.4 1 0}
+.sheet-actions .btn-ghost,.sheet-actions .btn-primary{margin-top:12px}
+.sheet-actions .btn-primary{flex:1.4}
 
-/* 공략 현황 머리말·내보내기 */
-.view-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 12px}
-.view-head .view-title{margin:0}
-.mini-btn{padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font-weight:800;font-size:12.5px;white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:80;background:var(--toast-bg);color:var(--toast-fg);font-size:13.5px;font-weight:700;border-radius:999px;padding:10px 18px;box-shadow:var(--shadow);white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+.pw-wrap{position:relative;display:block;margin-top:6px}
+.pw-wrap input{margin-top:0;padding-right:44px}
+.pw-toggle{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;font-size:16px;padding:6px}
 
-/* 좁은 화면 상단바: 제목이 잘리지 않도록 샘플 배지를 배너로 일원화 */
-@media(max-width:559px){
-  .topbar-inner{padding:9px 12px;gap:8px}
-  .topbar-right{gap:6px}
-  .topbar-right .sample-badge{display:none}
-  .brand-mark{width:30px;height:30px;border-radius:9px;font-size:12px}
-  .brand-text b{font-size:14px}
-  .theme-toggle{height:28px;padding:0 10px;font-size:11.5px}
+@media(min-width:560px){
+  .summary-grid{grid-template-columns:repeat(5,1fr)}
+  .renew-kpi{grid-template-columns:repeat(4,1fr)}
+  .sheet-backdrop{align-items:center}.sheet{border-radius:20px}
+  .renew-filter-row{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .renew-filter-row label + label{margin-top:0}
 }
-
-/* PC 넓은 화면: 지도는 왼쪽에 고정, 목록은 오른쪽 */
-@media(min-width:1000px){
-  .wrap{max-width:1180px;padding:20px 24px 110px}
-  .topbar-inner{max-width:1180px}
-  #viewStatus,#viewBoard{max-width:820px;margin:0 auto}
-  #viewDash{display:grid;grid-template-columns:390px minmax(0,1fr);column-gap:24px;align-items:start}
-  #viewDash>.radius-row{grid-column:1/-1;max-width:620px}
-  #viewDash>#summaryCards{grid-column:1/-1;margin-bottom:2px}
-  #viewDash>.map-card{margin-top:0;grid-column:1;grid-row:3/span 3;position:sticky;top:96px}
-  #viewDash>#categoryFilter{grid-column:2;grid-row:3;margin:0 0 10px}
-  #viewDash>#bizList{grid-column:2;grid-row:4}
-  #viewDash>#bizEmpty{grid-column:2;grid-row:5}
-  .map-head h2{font-size:15.5px}
-  .tabbar{justify-content:center;gap:6px}
-  .tab{flex:0 1 230px}
+@media(max-width:599px){
+  .seg-tab .seg-tab-long{display:none}
+  .seg-tab .seg-tab-short{display:inline}
+  .seg-tabs-label{display:none}
+  .seg-tab{font-size:12px;padding:9px 4px}
+  .topbar-inner{padding:9px 14px 7px}
+  .seg-tabs{padding:0 14px 9px}
+  .brand-text b{font-size:13.5px}
+  .theme-toggle{padding:0 9px;font-size:11.5px;height:28px}
+  .rec-list{grid-template-columns:1fr}
+  .tab{font-size:12.5px}
 }
-
-.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:80;background:var(--toast-bg);color:var(--toast-fg);font-size:13.5px;font-weight:700;border-radius:999px;padding:10px 18px;box-shadow:var(--shadow);white-space:nowrap}
+@media(min-width:1024px){
+  .wrap{max-width:1180px}
+  .topbar-inner{padding:11px 20px 8px}
+  .seg-tabs{padding:0 20px 11px}
+  .dash-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}
+  .dash-side .filter-row{margin-top:0}
+  .map-box svg{max-height:560px}
+  .rec-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rec-item{height:100%}
+  .promo-grid{grid-template-columns:430px minmax(0,1fr);gap:22px}
+  .promo-preview{position:sticky;top:128px}
+  .renew-layout{grid-template-columns:minmax(0,1fr) 340px}
+  .renew-map-card{position:sticky;top:128px}
+  .renew-item{padding:16px 18px}
+  .tabbar{left:50%;right:auto;transform:translateX(-50%);width:min(720px,100%);border-radius:16px 16px 0 0;border:1px solid var(--line);border-bottom:0;padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+  .tab{font-size:14px;padding:11px 4px}
+  .foot{margin-top:34px}
+}
 
 </style>
 </head>
@@ -208,14 +350,14 @@ ul{margin:0;padding:0;list-style:none}
   <div class="login-card">
     <div class="brand-mark big" aria-hidden="true">U+</div>
     <h1>도매·판매점 SEG 공략</h1>
-    <p class="login-sub">허가된 판매점만 접속할 수 있습니다.</p>
-    <span class="sample-badge">SAMPLE · 프로토타입</span>
+    <p class="login-sub">2027년 3대 SEG — 소상공인·소규모법인 · 키즈 · 외국인</p>
     <form id="loginForm" novalidate>
       <label>판매점 아이디
         <input id="loginId" type="text" autocomplete="username" placeholder="공통 아이디를 입력하세요">
       </label>
       <label>비밀번호
-        <input id="loginPw" type="password" autocomplete="current-password" placeholder="비밀번호를 입력하세요">
+        <span class="pw-wrap"><input id="loginPw" type="password" autocomplete="current-password" placeholder="비밀번호를 입력하세요">
+        <button type="button" id="pwToggle" class="pw-toggle" aria-label="비밀번호 보기" title="비밀번호 보기">👁</button></span>
       </label>
       <p id="loginError" class="login-error" role="alert" hidden></p>
       <button type="submit" class="btn-primary">로그인</button>
@@ -241,73 +383,338 @@ ul{margin:0;padding:0;list-style:none}
         </span>
       </div>
       <div class="topbar-right">
-        <span class="sample-badge">SAMPLE</span>
-        <button id="themeBtn" class="theme-toggle" type="button" aria-label="밝은/어두운 화면 전환">◐</button>
-        <button id="logoutBtn" class="theme-toggle" type="button">나가기</button>
+        <button id="themeBtn" class="theme-toggle" type="button" aria-label="밝은/어두운 화면 전환" title="화면 밝기 전환">◐ 어둡게</button>
+        <button id="logoutBtn" class="theme-toggle" type="button">로그아웃</button>
       </div>
     </div>
-    <div class="sample-banner">판매점 5곳은 실제 판매점리스트(2026-12-14)에서 발췌했습니다. 주변 업체·정책 자료는 샘플입니다.</div>
+    <!-- 2027년 3대 SEG 전환 탭 -->
+    <div class="seg-tabs" id="segmentTabs" role="tablist" aria-label="2027년 3대 SEG 선택">
+      <span class="seg-tabs-label">2027 SEG</span>
+      <div class="seg-tab-row">
+        <button type="button" class="seg-tab is-on" role="tab" aria-selected="true" data-segment="smb"><span class="seg-ico" aria-hidden="true">🏪</span><span class="seg-tab-long">소상공인·소규모법인</span><span class="seg-tab-short">소상공인·법인</span></button>
+        <button type="button" class="seg-tab" role="tab" aria-selected="false" data-segment="kids"><span class="seg-ico" aria-hidden="true">🧸</span><span class="seg-tab-long">키즈</span><span class="seg-tab-short">키즈</span></button>
+        <button type="button" class="seg-tab" role="tab" aria-selected="false" data-segment="foreign"><span class="seg-ico" aria-hidden="true">🌏</span><span class="seg-tab-long">외국인</span><span class="seg-tab-short">외국인</span></button>
+      </div>
+    </div>
   </header>
+  <div class="sample-banner">판매점 5곳은 실제 판매점리스트(2026-12-14)에서 발췌했습니다. 주변 업체·정책 자료·비교표는 서울 기준 샘플입니다.</div>
 
   <main class="wrap">
     <!-- 2. 인근 밀도 대시보드 -->
     <section id="viewDash" class="view" aria-label="인근 업체 대시보드">
       <div class="radius-row" role="group" aria-label="반경 선택">
-        <button type="button" class="radius-btn" data-radius="500" aria-pressed="false">500m</button>
-        <button type="button" class="radius-btn is-on" data-radius="1000" aria-pressed="true">1km</button>
-        <button type="button" class="radius-btn" data-radius="3000" aria-pressed="false">3km</button>
-        <button type="button" class="radius-btn" data-radius="5000" aria-pressed="false">5km</button>
-        <button type="button" class="radius-btn" data-radius="10000" aria-pressed="false">10km</button>
+        <button type="button" class="radius-btn" data-radius="500">500m</button>
+        <button type="button" class="radius-btn is-on" data-radius="1000">1km</button>
+        <button type="button" class="radius-btn" data-radius="3000">3km</button>
+        <button type="button" class="radius-btn" data-radius="5000">5km</button>
+        <button type="button" class="radius-btn" data-radius="10000">10km</button>
       </div>
+      <p id="dashContext" class="muted small dash-context"></p>
 
       <div id="summaryCards" class="summary-grid" aria-label="업종별 업체 수"></div>
 
-      <div class="card map-card">
-        <div class="map-head">
-          <h2>인근 업체 지도</h2>
-          <span id="mapCount" class="muted small"></span>
+      <!-- 1인 근무 판매점주용 동선: 반경 내 추천 3~5곳 → 멘트 복사 → 공략 기록 -->
+      <section id="recSection" class="card rec-card" aria-label="오늘의 추천 공략">
+        <div class="rec-head">
+          <div class="rec-title-row">
+            <h2>오늘의 추천 공략 <span id="recSegBadge" class="seg-badge smb"></span></h2>
+            <button type="button" id="recRefresh" class="btn-small">다음 추천 ↻</button>
+          </div>
+          <p class="muted small" id="recHint">매장 자리에서 반경 안 미접촉 업체 3~5곳을 골랐습니다. 멘트를 복사해 연락하고 공략 상태를 기록하세요.</p>
         </div>
-        <div id="mapBox" class="map-box"></div>
-        <div id="mapLegend" class="map-legend"></div>
-      </div>
+        <ol id="recList" class="rec-list"></ol>
+        <p id="recEmpty" class="muted empty" hidden>이 반경에 추천할 미접촉 업체가 없습니다. 반경을 넓히거나 공략 현황에서 상태를 확인하세요.</p>
+      </section>
 
-      <div class="filter-row" id="categoryFilter" role="group" aria-label="업종 필터"></div>
-      <ul id="bizList" class="biz-list"></ul>
-      <p id="bizEmpty" class="muted empty" hidden>이 반경·업종에는 업체가 없습니다.</p>
+      <div class="dash-grid">
+        <div class="dash-main">
+          <div class="card map-card">
+            <div class="map-head">
+              <h2>인근 업체 지도</h2>
+              <span id="mapCount" class="muted small"></span>
+            </div>
+            <div id="mapBox" class="map-box"></div>
+            <div id="mapLegend" class="map-legend"></div>
+          </div>
+        </div>
+        <div class="dash-side">
+          <div class="filter-row" id="categoryFilter" role="group" aria-label="업종 필터"></div>
+          <div class="list-tools">
+            <input id="bizSearch" type="search" placeholder="업체 이름·주소 검색" aria-label="업체 검색">
+            <label class="toggle-label"><input id="onlyNone" type="checkbox"> 미접촉만 보기</label>
+          </div>
+          <p class="muted small list-sort">가까운 순으로 정렬</p>
+          <ul id="bizList" class="biz-list"></ul>
+          <p id="bizEmpty" class="muted empty" hidden>조건에 맞는 업체가 없습니다.</p>
+        </div>
+      </div>
     </section>
 
     <!-- 3. 공략 현황 -->
     <section id="viewStatus" class="view" aria-label="공략 현황" hidden>
-      <div class="view-head">
-        <h2 class="view-title">공략 현황</h2>
-        <button type="button" id="csvBtn" class="mini-btn">CSV 내보내기</button>
-      </div>
+      <div class="view-head"><h2 class="view-title">공략 현황</h2>
+      <button type="button" id="csvBtn" class="btn-small">CSV 다운로드</button></div>
+      <p id="statusRadius" class="muted small"></p>
+      <div class="progress-wrap" aria-label="공략 진행률"><div id="progressBar" class="progress-bar"></div></div>
+      <p id="progressText" class="muted small"></p>
       <div id="statusSummary" class="summary-grid"></div>
       <p class="muted">업체를 눌러 상태를 바꾸면 이 기기에 저장됩니다.
         정식 버전에서는 직영·대리점·연구소팀과 공유됩니다.</p>
       <ul id="statusList" class="biz-list"></ul>
     </section>
 
-    <!-- 4. 교육·정책 자료 -->
+    <!-- 4. 홍보물 제작 (POP 전단 · 인스타 홍보물) -->
+    <section id="viewPromo" class="view" aria-label="홍보물 제작" hidden>
+      <div class="view-head promo-head">
+        <div>
+          <h2 class="view-title">홍보물 제작</h2>
+          <p class="muted small">매장에서 바로 인쇄·게시하거나 인스타에 올릴 이미지와 문구를 만듭니다.</p>
+        </div>
+        <div class="mode-toggle" id="promoMode" role="tablist" aria-label="홍보물 종류">
+          <button type="button" class="mode-btn is-on" role="tab" aria-selected="true" data-promo="pop">POP 전단</button>
+          <button type="button" class="mode-btn" role="tab" aria-selected="false" data-promo="insta">인스타 홍보물</button>
+        </div>
+      </div>
+
+      <div class="promo-grid">
+        <div class="card pad promo-form">
+          <!-- POP 전단 입력 -->
+          <div id="popForm">
+            <h3>POP 전단 만들기 <span class="muted small">A4 세로 · 인쇄·비치용</span></h3>
+            <label>강조 배지
+              <input id="popBadge" type="text" maxlength="24" placeholder="예: 소상공인·법인 기변 특가">
+            </label>
+            <label>메인 헤드라인
+              <input id="popTitle" type="text" maxlength="46" placeholder="예: 매장 인터넷+전화+CCTV 한 번에">
+            </label>
+            <label>서브 문구
+              <input id="popSub" type="text" maxlength="70" placeholder="예: 12월 방문 상담 시 결합 할인 + 사은품">
+            </label>
+            <label>혜택 · 안내 (한 줄에 하나씩, 최대 4줄)
+              <textarea id="popBenefits" rows="4" placeholder="매장 인터넷 결합 시 월 요금 절감&#10;법인 휴대폰 회선 묶음 할인&#10;CCTV 설치·구독 상담 가능"></textarea>
+            </label>
+            <div class="form-cols">
+              <label>매장명
+                <input id="popStore" type="text" maxlength="30" placeholder="매장명">
+              </label>
+              <label>연락처
+                <input id="popPhone" type="tel" maxlength="20" placeholder="02-0000-0000">
+              </label>
+            </div>
+            <label>매장 위치 (주소)
+              <input id="popAddr" type="text" maxlength="60" placeholder="서울 강남구 테헤란로 101">
+            </label>
+            <label>컬러 테마
+              <select id="popTheme">
+                <option value="auto">세그먼트 기본 색</option>
+                <option value="pink">U+ 핑크</option>
+                <option value="blue">블루</option>
+                <option value="orange">오렌지</option>
+                <option value="green">민트 그린</option>
+              </select>
+            </label>
+            <div class="preset-row">
+              <button type="button" class="btn-mini" id="popPresetBtn">세그먼트 기본 문구 넣기</button>
+            </div>
+          </div>
+
+          <!-- 인스타 홍보물 입력 -->
+          <div id="instaForm" hidden>
+            <h3>인스타 홍보물 꾸미기</h3>
+            <div class="field-label">비율</div>
+            <div class="mode-toggle small-toggle" id="instaRatioGroup" role="group" aria-label="인스타 비율">
+              <button type="button" class="mode-btn is-on" data-ratio="11">1:1 피드</button>
+              <button type="button" class="mode-btn" data-ratio="45">4:5 세로</button>
+            </div>
+            <label>템플릿
+              <select id="instaTemplate">
+                <option value="bold">혜택 강조형 (컬러 풀배경)</option>
+                <option value="clean">화이트 카드형</option>
+                <option value="split">반반 컬러형</option>
+              </select>
+            </label>
+            <label>강조 배지
+              <input id="instaBadge" type="text" maxlength="24" placeholder="예: 이번 주 한정">
+            </label>
+            <label>헤드라인
+              <input id="instaTitle" type="text" maxlength="40" placeholder="예: 법인 기변 최대 지원">
+            </label>
+            <label>서브 · 혜택 (한 줄에 하나씩, 최대 3줄)
+              <textarea id="instaBenefits" rows="3" placeholder="법인 휴대폰 5회선 이상 결합 할인&#10;매장 인터넷 · CCTV 동시 상담&#10;방문 상담 시 사은품 증정"></textarea>
+            </label>
+            <div class="form-cols">
+              <label>매장명
+                <input id="instaStore" type="text" maxlength="30" placeholder="매장명">
+              </label>
+              <label>연락처
+                <input id="instaPhone" type="tel" maxlength="20" placeholder="02-0000-0000">
+              </label>
+            </div>
+            <label>매장 위치 (주소)
+              <input id="instaAddr" type="text" maxlength="60" placeholder="서울 강남구 테헤란로 101">
+            </label>
+            <label>인스타 계정 (선택)
+              <input id="instaHandle" type="text" maxlength="30" placeholder="예: gangnam_uplus">
+            </label>
+            <label>컬러 테마
+              <select id="instaTheme">
+                <option value="auto">세그먼트 기본 색</option>
+                <option value="pink">U+ 핑크</option>
+                <option value="blue">블루</option>
+                <option value="orange">오렌지</option>
+                <option value="green">민트 그린</option>
+              </select>
+            </label>
+            <div class="preset-row">
+              <button type="button" class="btn-mini" id="instaPresetBtn">세그먼트 기본 문구 넣기</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="promo-preview">
+          <div id="popPreviewWrap">
+            <div class="preview-frame pop-frame">
+              <canvas id="popCanvas" width="1240" height="1754" aria-label="POP 전단 미리보기"></canvas>
+            </div>
+            <div class="preview-actions">
+              <button type="button" id="popPngBtn" class="btn-primary">PNG 이미지 저장</button>
+              <button type="button" id="popPrintBtn" class="btn-ghost">인쇄하기</button>
+            </div>
+            <div class="prompt-box">
+              <div class="prompt-head"><b>무료 AI 추가 문구 프롬프트</b>
+                <button type="button" id="popPromptBtn" class="btn-mini is-accent">프롬프트 복사</button></div>
+              <p class="muted small">Gemini·ChatGPT 등 무료 AI에 그대로 붙여 넣으면 이 전단에 어울리는 새 문구 5세트를 받아볼 수 있습니다. <a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini 열기 ↗</a></p>
+            </div>
+          </div>
+
+          <div id="instaPreviewWrap" hidden>
+            <div class="preview-frame insta-frame">
+              <canvas id="instaCanvas" width="1080" height="1080" aria-label="인스타 홍보물 미리보기"></canvas>
+            </div>
+            <div class="preview-actions">
+              <button type="button" id="instaPngBtn" class="btn-primary">PNG 이미지 저장</button>
+              <button type="button" id="instaCaptionBtn" class="btn-ghost">추천 캡션·해시태그 복사</button>
+              <button type="button" id="instaHashtagBtn" class="btn-ghost">해시태그만 복사</button>
+            </div>
+            <div class="caption-box">
+              <label>추천 캡션 · 해시태그
+                <textarea id="instaCaption" rows="6" readonly></textarea>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 18~24개월 차 기변 대상 관리 -->
+    <section id="viewRenewal" class="view" aria-label="18~24개월 차 기변 관리" hidden>
+      <div class="view-head renew-head">
+        <div>
+          <h2 class="view-title">18~24개월 차 기변 관리</h2>
+          <p id="renewBase" class="muted small"></p>
+        </div>
+        <div class="renew-upload">
+          <input type="file" id="renewalCsv" accept=".csv,text/csv" hidden>
+          <button type="button" id="renewalUploadBtn" class="btn-small">개통실적 CSV 올리기</button>
+          <button type="button" id="renewalSampleBtn" class="btn-small">샘플 CSV 양식</button>
+        </div>
+      </div>
+
+      <div id="renewKpi" class="summary-grid renew-kpi" aria-label="기변 대상 요약"></div>
+
+      <div class="card pad renew-filter">
+        <div class="renew-filter-row">
+          <label>세그먼트
+            <select id="renewSeg">
+              <option value="">전체</option>
+              <option value="smb">소상공인·소규모법인</option>
+              <option value="kids">키즈</option>
+              <option value="foreign">외국인</option>
+            </select>
+          </label>
+          <label>도래 개월
+            <select id="renewMonth">
+              <option value="">전체</option>
+              <option value="18-19">18~19개월</option>
+              <option value="20-21">20~21개월</option>
+              <option value="22-23">22~23개월</option>
+              <option value="24">24개월</option>
+            </select>
+          </label>
+          <label>D-day
+            <select id="renewDday">
+              <option value="">전체</option>
+              <option value="30">30일 내 도래</option>
+              <option value="60">60일 내 도래</option>
+              <option value="passed">도래 경과 (D+)</option>
+            </select>
+          </label>
+        </div>
+        <div class="filter-row renew-status-chips" id="renewStatusFilter" role="group" aria-label="연락 상태 필터">
+          <button type="button" class="chip is-on" data-rstatus="">전체</button>
+          <button type="button" class="chip" data-rstatus="none">미연락</button>
+          <button type="button" class="chip" data-rstatus="notified">안내완료</button>
+          <button type="button" class="chip" data-rstatus="booked">예약확정</button>
+        </div>
+        <p id="renewScopeNote" class="muted small"></p>
+      </div>
+
+      <div class="renew-layout">
+        <div>
+          <ul id="renewList" class="renew-list"></ul>
+          <p id="renewEmpty" class="muted empty" hidden>조건에 맞는 기변 대상이 없습니다.</p>
+        </div>
+        <aside class="card renew-map-card" aria-label="기변 대상 위치">
+          <div class="map-head"><h3>매장 인근 기변 대상</h3><span id="renewMapCount" class="muted small"></span></div>
+          <div id="renewMap" class="map-box"></div>
+          <p class="muted small">주소 기준 위치를 판매점 중심으로 표시한 샘플입니다. 거리 정보가 없는 CSV 행은 지도에 표시되지 않습니다.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 6. 교육·정책 자료실 (SK·KT·알뜰폰 대비 비교표) -->
     <section id="viewBoard" class="view" aria-label="교육·정책 자료" hidden>
-      <h2 class="view-title">교육·정책 자료</h2>
+      <h2 class="view-title">교육·정책 자료실</h2>
+
+      <div class="card cmp-card" aria-label="SK·KT·알뜰폰 대비 LG U+ 강점 비교">
+        <div class="cmp-head">
+          <div>
+            <h3>SK·KT·알뜰폰 대비 LG U+ 강점 비교 <span class="sample-badge">샘플</span></h3>
+            <p class="muted small">2027년 3대 SEG별 현장 비교표와 바로 쓰는 상담 멘트입니다.</p>
+          </div>
+          <div class="filter-row cmp-tabs" id="cmpTabs" role="group" aria-label="비교표 세그먼트"></div>
+        </div>
+        <div class="table-wrap"><table class="cmp-table" id="cmpTable"></table></div>
+        <div class="cmp-script">
+          <div class="cmp-script-head"><b>바로 쓰는 상담 멘트</b>
+            <button type="button" id="cmpCopyBtn" class="btn-small">상담 멘트 복사</button></div>
+          <p id="cmpScript"></p>
+        </div>
+      </div>
+
+      <div class="list-tools board-tools">
+        <input id="boardSearch" type="search" placeholder="자료 제목·내용 검색" aria-label="자료 검색">
+      </div>
+      <p id="boardSegNote" class="muted small board-seg-note"></p>
       <div class="filter-row" id="boardFilter" role="group" aria-label="자료 구분">
         <button type="button" class="chip is-on" data-kind="">전체</button>
         <button type="button" class="chip" data-kind="edu">교육</button>
         <button type="button" class="chip" data-kind="policy">정책</button>
       </div>
       <ul id="boardList" class="board-list"></ul>
+      <p id="boardEmpty" class="muted empty" hidden>검색 결과가 없습니다.</p>
     </section>
 
     <footer class="foot">
-      고객 DB·개인정보를 수집하지 않습니다. 공략 메모에 고객 개인정보를 입력하지 마세요.<br>
-      샘플 데이터 프로토타입 · 실제 상권 데이터 연동 전
+      고객 DB·개인정보를 수집하지 않습니다. 공략 메모에 고객 개인정보를 입력하지 마세요.
     </footer>
   </main>
 
   <nav class="tabbar" aria-label="주요 화면">
     <button type="button" class="tab is-on" data-view="viewDash">대시보드</button>
-    <button type="button" class="tab" data-view="viewStatus">공략 현황</button>
+    <button type="button" class="tab" data-view="viewStatus">공략</button>
+    <button type="button" class="tab" data-view="viewPromo">홍보</button>
+    <button type="button" class="tab" data-view="viewRenewal">기변</button>
     <button type="button" class="tab" data-view="viewBoard">자료실</button>
   </nav>
 </div>
@@ -319,12 +726,21 @@ ul{margin:0;padding:0;list-style:none}
     <h2 id="sheetName"></h2>
     <p id="sheetMeta" class="muted"></p>
     <div class="status-row" id="sheetStatuses" role="group" aria-label="공략 상태"></div>
+    <p class="muted small">상태를 누르면 바로 저장됩니다.</p>
+    <div class="sheet-tools">
+      <button type="button" id="copyAddr" class="btn-small">주소 복사</button>
+      <a id="directions" class="btn-small" href="#" target="_blank" rel="noopener">길찾기 (카카오맵)</a>
+    </div>
+    <div class="sheet-tools">
+      <button type="button" id="sheetSms" class="btn-small">문자 멘트 복사</button>
+      <button type="button" id="sheetCall" class="btn-small">전화 멘트 복사</button>
+    </div>
     <label class="memo-label">메모 (개인정보 입력 금지)
       <textarea id="sheetMemo" rows="3" placeholder="예: 사장님과 인사, 다음 주 재방문 예정"></textarea>
     </label>
     <div class="sheet-actions">
       <button type="button" id="sheetClose" class="btn-ghost">닫기</button>
-      <button type="button" id="sheetSave" class="btn-primary">저장</button>
+      <button type="button" id="sheetSave" class="btn-primary">메모 저장</button>
     </div>
   </div>
 </div>
@@ -338,32 +754,80 @@ ul{margin:0;padding:0;list-style:none}
  * 화면(seg.js)은 아래 SegData 인터페이스만 호출하므로,
  * 피클은 이 파일의 구현만 교체하면 된다.
  *
- *   SegData.getStore()                  -> Promise<{id,name,address,lat,lng}>
- *   SegData.getBusinesses(radiusM)      -> Promise<Business[]>  // 반경 내 업체
- *   SegData.RADIUS_STEPS               -> [500,1000,3000,5000,10000] (화면 반경 버튼)
- *   SegData.MAX_RADIUS                 -> 10000 (전체 업체 = 반경 10km)
- *   SegData.getBoard()                  -> Promise<Post[]>      // 교육·정책 자료
- *   SegData.saveStatus(bizId, status, memo) -> Promise<void>    // 공략 상태 저장
- *   SegData.loadStatuses()              -> Promise<{[bizId]:{status,memo,updatedAt}}>
+ *   SegData.getStore(loginId?)            -> Promise<{id,name,address,posCode,...}>
+ *   SegData.getBusinesses(radiusM)        -> Promise<Business[]>  // 반경 내 주변 업체
+ *   SegData.getBoard()                    -> Promise<Post[]>      // 교육·정책 자료
+ *   SegData.getComparison(segment)        -> {title, rows, script} // SK·KT·알뜰폰 대비 비교표
+ *   SegData.getOutreach(segment)          -> {sms, call}           // 문자·전화 멘트 기본 문구
+ *   SegData.getRenewalTargets()           -> Promise<Target[]>     // 18~24개월 차 기변 대상
+ *   SegData.saveStatus(bizId, status, memo)          -> Promise<void>
+ *   SegData.loadStatuses()                           -> Promise<{}>
+ *   SegData.loadRenewalContacts()                    -> Promise<{}>
+ *   SegData.saveRenewalContact(id, status, memo)     -> Promise<void>
  *
- * Business: {id,name,category,address,distanceM,dx,dy}
- *   category: 'food'|'cafe'|'retail'|'service'|'corp'
- *   dx,dy: 판매점 기준 동/북 방향 미터 오프셋 (지도 표시용.
- *          실연동 시 lat/lng에서 계산해 채우면 된다)
- * Post: {id,kind:'edu'|'policy',title,date,body}
+ * Business: {id,name,category,segment,address,distanceM,dx,dy}
+ *   segment: 'smb' | 'kids' | 'foreign'  (2027년 3대 SEG)
+ *   dx,dy: 판매점 기준 동/북 방향 미터 오프셋 (지도 표시용. 실연동 시 주소 기반으로 계산해 채우면 된다)
+ * Post: {id,kind:'edu'|'policy',segment:'smb'|'kids'|'foreign'|'all',title,date,body}
  *
- * 현재 구현은 프로토타입용 샘플 데이터다. 실제 주변 상권 집계는
- * 피클이 카카오 로컬 API 등으로 교체한다. 고객 DB·개인정보는 수집하지 않는다.
+ * 판매점 정보(STORE)는 계약 전 샘플 적용분이다. 2026-12-14 전국 판매점리스트
+ * (13,100행 · POS코드 기준 10,101곳)에서 서울 강남·서초·마포 5곳을 발췌해
+ * 그중 1곳(강남)을 이 화면의 접속 판매점으로 쓴다. 나머지 4곳은 관리자
+ * 콘솔(admin.html)의 판매점 계정 목록에 들어 있다.
+ *   P397563 강남 핸드폰 성지 / 테헤란로 101 (역삼동) / 강북도매영업팀 · (주)동원아이티
+ *   P603600 헤이HEY / 언주로 313 (역삼동) / 강동도매영업팀 · 서울강동도매직영점
+ *   P302853 휴대폰아울렛 이수역점 / 서초대로 14 (방배동) / 강동도매영업팀 · 주식회사 드림엔아이
+ *   P924735 스마트통신 / 독막로 146 (창전동) / 강북도매영업팀 · 서울남부도매직영점
+ *   P871343 합정 휴대폰성지 폰싼집 / 양화로 45 (서교동) / 강동도매영업팀 · 드림엔아이투
+ * 주변 업체 집계는 서울 강남·서초·마포 일대의 가상 샘플이며, 실제 상권 집계는
+ * 정식 버전에서 카카오 로컬 API 등으로 교체한다. 고객 DB·개인정보는 수집하지 않는다.
+ *
+ * 관리자 콘솔이 사내 PC CSV 를 반영하면 아래 브라우저 저장소에 전체 목록을 펴고,
+ * 이 화면은 저장값이 있으면 샘플 대신 그것을 읽는다(서울 샘플은 관리자 기본값에 유지).
+ *   lguSeg.businesses.v1   주변 업체 목록(관리자 반영본)
+ *   lguSeg.stores.v1       판매점 계정 목록(관리자 반영본)
+ *   lguSeg.targets.v1      개통실적·기변 대상 목록(관리자·앱 CSV 반영본)
+ *   lguSeg.statuses.v1     공략 상태 기록
+ *   lguSeg.renewalContact.v1  기변 대상 연락 상태 기록
  */
 (function (global) {
   'use strict';
 
+  var SEGMENTS = [
+    {
+      key: 'smb', label: '소상공인·소규모법인', short: '소상공인·법인', icon: '🏪',
+      desc: '음식·카페·동네상점·서비스·소규모법인',
+      honorific: '사장님'
+    },
+    {
+      key: 'kids', label: '키즈', short: '키즈', icon: '🧸',
+      desc: '학원·어린이집·키즈카페·아동용품',
+      honorific: '원장님'
+    },
+    {
+      key: 'foreign', label: '외국인', short: '외국인', icon: '🌏',
+      desc: '외국인 상권·근로자 사업장·다문화',
+      honorific: '대표님'
+    }
+  ];
+
+  /* 업종 코드. segment 로 2027년 3대 SEG 에 묶는다. */
   var CATEGORIES = [
-    { key: 'food', label: '음식', color: '#e6007e' },
-    { key: 'cafe', label: '카페', color: '#f59e0b' },
-    { key: 'retail', label: '동네상점', color: '#2563eb' },
-    { key: 'service', label: '서비스', color: '#16a34a' },
-    { key: 'corp', label: '소규모법인', color: '#7c3aed' }
+    { key: 'food', label: '음식', segment: 'smb', color: '#e6007e', note: '점심·주문 전화가 많은 시간대에 방문하면 반응이 좋습니다' },
+    { key: 'cafe', label: '카페', segment: 'smb', color: '#f59e0b', note: '대기 손님용 와이파이·매장 음악·카드 단말을 함께 제안해 보세요' },
+    { key: 'retail', label: '동네상점', segment: 'smb', color: '#2563eb', note: '카드 단말·매장 인터넷·CCTV 결합을 한 번에 제안하기 좋습니다' },
+    { key: 'service', label: '서비스', segment: 'smb', color: '#16a34a', note: '예약 전화·대표번호·문자 발송을 묶으면 상담이 쉬워집니다' },
+    { key: 'corp', label: '소규모법인', segment: 'smb', color: '#7c3aed', note: '회선 수·인터넷·법인 휴대폰을 합친 절감액부터 확인해 드리세요' },
+
+    { key: 'academy', label: '학원·교육', segment: 'kids', color: '#f08c00', note: '학부모 안내·원생 위치확인·교직원 요금제를 함께 제안해 보세요' },
+    { key: 'daycare', label: '어린이집·유치원', segment: 'kids', color: '#16a34a', note: '원내 CCTV·비상연락망·학부모 알림을 제안하기 좋습니다' },
+    { key: 'kidsplay', label: '키즈카페·놀이', segment: 'kids', color: '#e6007e', note: '매장 와이파이·CCTV·방문 고객 이벤트를 함께 제안해 보세요' },
+    { key: 'kidshop', label: '아동용품·의류', segment: 'kids', color: '#0ea5e9', note: '가족 결합·키즈폰·매장 인터넷을 한 번에 안내해 보세요' },
+
+    { key: 'foreignfood', label: '외국인 식당·마트', segment: 'foreign', color: '#2563eb', note: '다국어 안내·국제전화·외국인 전용 요금제를 제안해 보세요' },
+    { key: 'multiculture', label: '다문화·지원기관', segment: 'foreign', color: '#16a34a', note: '다국어 상담·가족 결합·선불 요금제를 안내하기 좋습니다' },
+    { key: 'foreignwork', label: '외국인 근로자 사업장', segment: 'foreign', color: '#7c3aed', note: '외국인 근로자 단체 가입·국제전화·비대면 개통을 제안해 보세요' },
+    { key: 'studyabroad', label: '유학·행정 서비스', segment: 'foreign', color: '#f59e0b', note: '유학생 비대면 개통·로밍·국제전화를 안내해 보세요' }
   ];
 
   var STATUSES = [
@@ -373,25 +837,34 @@ ul{margin:0;padding:0;list-style:none}
     { key: 'open', label: '개통' }
   ];
 
+  /* 기변 대상 연락 상태 */
+  var RENEWAL_STATUSES = [
+    { key: 'none', label: '미연락', cls: 'none' },
+    { key: 'notified', label: '안내완료', cls: 'visit' },
+    { key: 'booked', label: '예약확정', cls: 'open' }
+  ];
+
+  /* 접속 판매점: 실제 판매점리스트에서 발췌한 서울 강남 1곳(로그인 아이디 seg-gangnam은
+     기존 체험 계정 그대로 둔다). posCode·agency·org는 리스트 원본 값이다. */
   var STORE = {
     id: 'seg-gangnam',
     name: '강남 핸드폰 성지',
     address: '서울특별시 강남구 테헤란로 101 1층 D-24호 (역삼동, 이즈타워)',
-    lat: 37.49862,
-    lng: 127.02807,
     posCode: 'P397563',
     agency: '(주)동원아이티',
     agencyType: '창업지원3',
     org: '강북도매영업팀'
   };
 
-  /* 반경 5단계: 500m · 1km · 3km · 5km · 10km */
-  var RADIUS_STEPS = [500, 1000, 3000, 5000, 10000];
+  function catSegment(key) {
+    var c = CATEGORIES.filter(function (x) { return x.key === key; })[0];
+    return c ? c.segment : 'smb';
+  }
 
-  /* 샘플 업체: 서울 강남·서초·마포·용산 등 서울 일대의 가상 업체다(실제 상호·주소 아님).
+  /* 샘플 업체: 서울 강남·서초·마포 등 서울 일대의 가상 업체다(실제 상호·주소 아님).
      dx/dy는 판매점(강남점) 기준 동/북 방향 미터 오프셋.
-     위쪽은 반경 3km 이내, 아래쪽 두 묶음은 3~5km 구간과 5~10km 구간 샘플이다. */
-  var SAMPLE_BUSINESSES = [
+     앞선 54곳(소상공인·소규모법인) + 키즈 32곳 + 외국인 32곳 = 118곳. */
+  var SAMPLE_SMB = [
     ['역삼분식', 'food', '서울 강남구 테헤란로2길 14', 120, 40], ['테헤란밥상', 'food', '서울 강남구 테헤란로4길 21', -210, 90],
     ['역삼치킨', 'food', '서울 강남구 역삼로 158', 260, -140], ['강남대로횟집', 'food', '서울 강남구 강남대로 382', -80, -320],
     ['골목국수', 'food', '서울 강남구 테헤란로8길 9', 420, 180], ['논현족발', 'food', '서울 강남구 논현로 421', -480, -60],
@@ -410,112 +883,372 @@ ul{margin:0;padding:0;list-style:none}
     ['삼성스마트솔루션', 'corp', '서울 강남구 테헤란로 521', 1120, 210], ['(주)정우식품', 'corp', '서울 서초구 효령로 88', -1380, -640],
     ['대치분식', 'food', '서울 강남구 영동대로 210', 2100, 900], ['도산카페', 'cafe', '서울 강남구 도산대로 120', -2400, 1100],
     ['(주)한강유통', 'corp', '서울 강남구 언주로 425', 2600, -1300], ['양재큰길마트', 'retail', '서울 서초구 강남대로 342', -1950, -1600],
-    /* 3km~5km 구간 */
-    ['대치순대국', 'food', '서울 강남구 영동대로 330', 3200, 900], ['신사옥상포차', 'food', '서울 강남구 도산대로 88', -2800, 1900], ['양재농장식당', 'food', '서울 서초구 양재대로 240', 1500, -3900],
-    ['삼성곱창', 'food', '서울 강남구 삼성로 210', 4400, -1200], ['서초카페모먼트', 'cafe', '서울 서초구 사평대로 210', -3300, -1100],
-    ['청담빵굽는오후', 'cafe', '서울 강남구 선릉로 620', 2900, 2500], ['압구정필름카페', 'cafe', '서울 강남구 압구정로 320', -4300, 1600],
-    ['논현철물', 'retail', '서울 강남구 학동로 520', 3600, 2200], ['반포패션아울렛', 'retail', '서울 서초구 반포대로 210', -3700, -2200],
-    ['대치반려동물용품', 'retail', '서울 강남구 영동대로 500', 4700, 800], ['도곡미용실라온', 'service', '서울 강남구 남부순환로 240', 3400, -1500],
-    ['신사정비한길', 'service', '서울 강남구 압구정로 88', -2600, 3300], ['대치키즈어학원', 'service', '서울 강남구 영동대로 620', 3900, 2900],
-    ['(주)금호물류', 'corp', '서울 강남구 언주로 620', 3100, -2600], ['(주)다온이엔지', 'corp', '서울 서초구 서초중앙로 210', -3900, 700],
-    ['세진정밀', 'corp', '서울 강남구 삼성로 400', 4300, -2400], ['(주)라온테크놀로지', 'corp', '서울 서초구 방배로 210', -4400, -1990],
-    /* 5km~10km 구간 */
-    ['잠실갈비집', 'food', '서울 송파구 올림픽로 320', 6200, 2800], ['공덕숯불닭갈비', 'food', '서울 마포구 마포대로 250', -5400, 3600], ['강동장어마을', 'food', '서울 강동구 천호대로 300', 7100, -3900],
-    ['신림터미널분식', 'food', '서울 관악구 신림로 210', -8200, -2800], ['광장한우명가', 'food', '서울 광진구 광장로 45', 8800, 4200],
-    ['잠실강변뷰카페', 'cafe', '서울 송파구 잠실로 88', 5600, -4400], ['합정로컬베이커리', 'cafe', '서울 마포구 양화로 210', -6700, 2900],
-    ['성수무인카페24', 'cafe', '서울 성동구 성수이로 300', 7900, 5100], ['여의도북카페책갈피', 'cafe', '서울 영등포구 국제금융로 12', -8800, -1400],
-    ['성수대형생활마트', 'retail', '서울 성동구 아차산로 200', 6100, 5200], ['사당골프용품샵', 'retail', '서울 동작구 동작대로 200', -5900, -5600],
-    ['가락가구할인매장', 'retail', '서울 송파구 가락로 88', 9400, -2500], ['마포화훼도매시장', 'retail', '서울 마포구 월드컵로 320', -7700, 4700],
-    ['성수프리미엄세차장', 'service', '서울 성동구 뚝섬로 88', 5800, 6100], ['여의도사진관스튜디오', 'service', '서울 영등포구 여의대로 60', -6400, -4300],
-    ['광진학원입시센터', 'service', '서울 광진구 능동로 300', 8300, 3200], ['강동한의원', 'service', '서울 강동구 천호대로 400', 8900, -3300],
-    ['송파물류센터', 'corp', '서울 송파구 송파대로 210', 6500, -5900], ['(주)은평산업', 'corp', '서울 은평구 통일로 200', -7200, 5600],
-    ['태강건설', 'corp', '서울 광진구 아차산로 400', 8400, 4900], ['(주)누리소프트', 'corp', '서울 영등포구 선유로 88', -9300, -2500],
-    ['대한정공', 'corp', '서울 성동구 성수이로 400', 5400, 7300], ['(주)씨엘테크', 'corp', '서울 구로구 디지털로 100', -6800, -6300]
-  ].map(function (row, i) {
-    var dx = row[3], dy = row[4];
-    return {
-      id: 'biz-' + (i + 1),
-      name: row[0],
-      category: row[1],
-      address: row[2],
-      dx: dx,
-      dy: dy,
-      distanceM: Math.round(Math.hypot(dx, dy))
-    };
-  });
+    ['잠원횟집', 'food', '서울 서초구 잠원로 24', 3400, 1200], ['압구정카페', 'cafe', '서울 강남구 압구정로 172', -3600, 1800],
+    ['(주)동아물류', 'corp', '서울 강남구 삼성로 320', 4200, -2100], ['방배할인창고', 'retail', '서울 서초구 방배로 66', -4500, -2600],
+    ['성수정비마을', 'service', '서울 성동구 성수이로 24', 5100, 900], ['이촌호수식당', 'food', '서울 용산구 이촌로 120', -5600, 3200],
+    ['잠실베이커리온', 'cafe', '서울 송파구 올림픽로 240', 6200, -3400], ['(주)서해산업', 'corp', '서울 영등포구 여의대로 108', -6800, -1200],
+    ['광장가구거리', 'retail', '서울 광진구 아차산로 200', 7300, 2600], ['마포종합카센터', 'service', '서울 마포구 성산로 45', -7900, 4100],
+    ['천호산들밥상', 'food', '서울 강동구 천호대로 110', 8400, -1800], ['여의도전망카페', 'cafe', '서울 영등포구 여의대로 24', -8800, -3600],
+    ['(주)미래전자', 'corp', '서울 광진구 워커힐로 177', 9200, 3900], ['마포대형생활관', 'retail', '서울 마포구 마포대로 45', -9500, 900],
+    ['성수세차타운', 'service', '서울 성동구 아차산로 77', 6600, 5600], ['(주)남부식품', 'corp', '서울 동작구 동작대로 12', -5200, -6100],
+    ['사당바닷가식당', 'food', '서울 동작구 사당로 210', 2800, -4300], ['용산로컬로스터스', 'cafe', '서울 용산구 한강대로 88', -3100, 4600],
+    ['성수공구상가', 'retail', '서울 성동구 성수이로 120', 4700, 4800], ['사당출장세탁', 'service', '서울 동작구 남부순환로 100', -2400, -5200]
+  ];
+
+  var SAMPLE_KIDS = [
+    ['리틀별영어학원', 'academy', '서울 강남구 테헤란로 118', 130, -120], ['해맑은어린이집', 'daycare', '서울 강남구 테헤란로1길 18', -170, 150],
+    ['키즈팡파크', 'kidsplay', '서울 강남구 역삼로 130', 240, 90], ['튼튼태권도학원', 'academy', '서울 강남구 테헤란로2길 22', -90, -280],
+    ['꿈나무피아노학원', 'academy', '서울 강남구 역삼로3길 14', 330, -210], ['베이비몬스터 아동용품', 'kidshop', '서울 강남구 테헤란로4길 8', -260, -290],
+    ['강남푸르미유치원', 'daycare', '서울 강남구 논현로 430', -520, 210], ['주니어코딩랩', 'academy', '서울 강남구 테헤란로 205', 60, 620],
+    ['리틀체조클럽', 'kidsplay', '서울 강남구 선릉로 221', 480, 520], ['초록지붕어린이집', 'daycare', '서울 강남구 역삼로7길 25', -640, -310],
+    ['키즈북스토어', 'kidshop', '서울 강남구 강남대로 390', -120, -820], ['수학의힘학원', 'academy', '서울 강남구 테헤란로8길 14', 560, 640],
+    ['예술꿈미술학원', 'academy', '서울 강남구 학동로 220', -800, 1100], ['선릉제일유치원', 'daycare', '서울 강남구 선릉로 420', 1200, -640],
+    ['점프업트램폴린', 'kidsplay', '서울 강남구 언주로 310', 1500, 300], ['대치탑영어학원', 'academy', '서울 강남구 영동대로 220', 1900, 1100],
+    ['서초아이사랑어린이집', 'daycare', '서울 서초구 서초대로 190', -1900, -400], ['키즈스타일의류', 'kidshop', '서울 강남구 도산대로 150', -1500, 1300],
+    ['압구정리틀발레', 'kidsplay', '서울 강남구 압구정로 210', -2300, 1300], ['양재하늘학원', 'academy', '서울 서초구 강남대로 320', -1700, -2100],
+    ['잠원어린이집', 'daycare', '서울 서초구 잠원로 40', 3300, 1000], ['도산과학탐구학원', 'academy', '서울 강남구 언주로 650', 2800, 2000],
+    ['반포키즈스위밍', 'kidsplay', '서울 서초구 반포대로 120', -2500, -3100], ['성수아동도서관', 'kidshop', '서울 성동구 성수이로 40', 4500, 900],
+    ['용산리틀오케스트라', 'academy', '서울 용산구 한강대로 120', -3000, 3400], ['송파아이짐', 'kidsplay', '서울 송파구 올림픽로 210', 4100, -2000],
+    ['영등포키즈월드', 'kidsplay', '서울 영등포구 여의대로 60', -6800, -1500], ['마포해피어린이집', 'daycare', '서울 마포구 독막로 90', -6200, 3100],
+    ['강동리틀수학학원', 'academy', '서울 강동구 천호대로 150', 8200, -1500], ['광진키즈아울렛', 'kidshop', '서울 광진구 아차산로 220', 6500, 2900],
+    ['동작아이발레', 'kidsplay', '서울 동작구 사당로 190', 2600, -4600], ['강북꿈키움학원', 'academy', '서울 강북구 도봉로 40', 6400, 7200]
+  ];
+
+  var SAMPLE_FOREIGN = [
+    ['포하노이', 'foreignfood', '서울 강남구 테헤란로 126', 150, 80], ['사이공마트', 'foreignfood', '서울 강남구 테헤란로1길 30', -180, 220],
+    ['글로벌브릿지', 'multiculture', '서울 강남구 역삼로 150', 250, -130], ['서울비즈니스이민행정사', 'studyabroad', '서울 강남구 테헤란로2길 12', -110, -290],
+    ['강남외국인근로자센터', 'multiculture', '서울 강남구 테헤란로4길 22', 360, 170], ['포하롱', 'foreignfood', '서울 강남구 역삼로3길 9', -330, -180],
+    ['다문화교육원', 'multiculture', '서울 강남구 논현로 440', -540, 190], ['유학네트강남센터', 'studyabroad', '서울 강남구 테헤란로 210', 70, 640],
+    ['마닐라상회', 'foreignfood', '서울 강남구 선릉로 230', 460, 540], ['강남외국인지원센터', 'multiculture', '서울 강남구 역삼로7길 30', -650, -320],
+    ['연길반점', 'foreignfood', '서울 강남구 강남대로 400', -130, -830], ['(주)알파전자', 'foreignwork', '서울 강남구 테헤란로8길 20', 570, 650],
+    ['(주)한빛제조', 'foreignwork', '서울 강남구 학동로 240', -820, 1150], ['스터디북유학원', 'studyabroad', '서울 강남구 선릉로 430', 1250, -660],
+    ['울란바토르', 'foreignfood', '서울 강남구 언주로 330', 1550, 320], ['대치다문화가족지원센터', 'multiculture', '서울 강남구 영동대로 230', 1950, 1150],
+    ['(주)서초글로벌물류', 'foreignwork', '서울 서초구 서초대로 200', -1950, -420], ['중앙아시아마트', 'foreignfood', '서울 강남구 도산대로 160', -1550, 1350],
+    ['압구정국제어학원', 'studyabroad', '서울 강남구 압구정로 220', -2350, 1350], ['(주)양재정밀', 'foreignwork', '서울 서초구 강남대로 330', -1750, -2150],
+    ['(주)성수글로벌제조', 'foreignwork', '서울 성동구 성수이로 60', 4400, 950], ['이태원할랄마켓', 'foreignfood', '서울 용산구 이태원로 120', -3100, 3100],
+    ['반포국제유학센터', 'studyabroad', '서울 서초구 반포대로 130', -2550, -3150], ['(주)용산글로벌인력', 'foreignwork', '서울 용산구 한강대로 150', -3050, 3450],
+    ['(주)송파수출포장', 'foreignwork', '서울 송파구 올림픽로 220', 4200, -2050], ['동작다문화상담센터', 'multiculture', '서울 동작구 남부순환로 120', 2400, -3900],
+    ['마포다문화가족지원센터', 'multiculture', '서울 마포구 월드컵로 50', -6600, 3600], ['영등포중국동포상가', 'foreignfood', '서울 영등포구 대림로 100', -7300, -2000],
+    ['(주)강동글로벌제조', 'foreignwork', '서울 강동구 천호대로 180', 8300, -1600], ['광진외국인상담센터', 'multiculture', '서울 광진구 아차산로 230', 6600, 3000],
+    ['노원유학플라자', 'studyabroad', '서울 노원구 동일로 1200', 7100, 6900], ['(주)금천외국인물류', 'foreignwork', '서울 금천구 시흥대로 40', -8900, -4100]
+  ];
+
+  function makeBusinesses(rows, startId) {
+    return rows.map(function (row, i) {
+      var dx = row[3], dy = row[4];
+      return {
+        id: 'biz-' + (startId + i),
+        name: row[0],
+        category: row[1],
+        segment: catSegment(row[1]),
+        address: row[2],
+        dx: dx,
+        dy: dy,
+        distanceM: Math.round(Math.hypot(dx, dy))
+      };
+    });
+  }
+
+  var SAMPLE_BUSINESSES = []
+    .concat(makeBusinesses(SAMPLE_SMB, 1))
+    .concat(makeBusinesses(SAMPLE_KIDS, 101))
+    .concat(makeBusinesses(SAMPLE_FOREIGN, 201));
 
   var SAMPLE_POSTS = [
     {
-      id: 'post-1', kind: 'edu', date: '2026-12-13',
+      id: 'post-1', kind: 'edu', segment: 'smb', date: '2026-12-17',
       title: '[교육] 소규모법인 SEG 공략 첫 방문 체크리스트',
       body: '첫 방문 시 확인할 것: 현재 통신사·약정 만료 시점, 회선 수, 인터넷·전화 사용 형태, 담당자 연락처 수령 여부. 고객 개인정보는 이 앱에 입력하지 않습니다.'
     },
     {
-      id: 'post-2', kind: 'policy', date: '2026-12-12',
+      id: 'post-2', kind: 'policy', segment: 'smb', date: '2026-12-16',
       title: '[정책] 12월 법인 결합 상품 정책 안내 (샘플)',
       body: '샘플 게시글입니다. 실제 정책 내용은 도매연구소팀이 등록합니다. 결합 할인 조건과 개통 절차를 이곳에서 공유합니다.'
     },
     {
-      id: 'post-3', kind: 'edu', date: '2026-12-10',
+      id: 'post-3', kind: 'edu', segment: 'smb', date: '2026-12-10',
       title: '[교육] 소상공인 업종별 제안 포인트',
       body: '음식·카페는 주문 전화와 와이파이, 동네상점은 카드 단말 연동, 서비스업은 예약 전화 중심으로 제안하면 반응이 좋습니다. (샘플 내용)'
     },
     {
-      id: 'post-4', kind: 'policy', date: '2026-12-08',
+      id: 'post-4', kind: 'policy', segment: 'all', date: '2026-12-08',
       title: '[정책] 판매점 공략 상태 기록 기준',
       body: '미접촉 → 방문 → 제안 → 개통 순서로 기록합니다. 같은 업체를 여러 판매점이 중복 공략하지 않도록 상태 공유가 중요합니다. (샘플 내용)'
+    },
+    {
+      id: 'post-5', kind: 'edu', segment: 'kids', date: '2026-12-17',
+      title: '[교육] 2027 키즈 SEG — 학원·어린이집·키즈카페 공략 가이드',
+      body: '키즈 상권은 등·하원 시간대에 학부모와 원장님이 함께 있습니다. ① 학원·교습소는 학부모 안내 문자·원생 위치확인 서비스와 교직원 요금제를, ② 어린이집·유치원은 원내 CCTV·비상연락망·학부모 알림을, ③ 키즈카페·아동용품점은 매장 와이파이·CCTV·가족 결합(키즈폰)을 함께 제안해 보세요. (샘플 내용)'
+    },
+    {
+      id: 'post-6', kind: 'edu', segment: 'foreign', date: '2026-12-17',
+      title: '[교육] 2027 외국인 SEG — 외국인 상권·근로자 사업장 공략 가이드',
+      body: '외국인 밀집 상권은 식당·마트·행정사가 모여 있어 한 곳을 개통하면 옆 가게 소개가 잘 이뤄집니다. 외국인 근로자 사업장은 사업주에게 단체 가입·월 일괄 청구·국제전화 혜택을 설명하고, 근로자에게는 다국어 안내와 비대면 개통 절차를 준비해 가세요. (샘플 내용)'
+    },
+    {
+      id: 'post-7', kind: 'policy', segment: 'smb', date: '2026-12-18',
+      title: '[정책] SK·KT·알뜰폰 대비 LG U+ 소상공인·법인 강점 (샘플)',
+      body: '자료실 상단 비교표의 소상공인·소규모법인 항목을 현장에서 그대로 설명할 수 있게 정리한 요약입니다. 매장 인터넷·대표전화·CCTV 결합, 법인 회선 묶음, 개통·AS 대응을 중심으로 상담합니다. (샘플 내용 · 정책 변동 시 도매연구소팀 확정본으로 교체)'
+    },
+    {
+      id: 'post-8', kind: 'policy', segment: 'kids', date: '2026-12-18',
+      title: '[정책] SK·KT·알뜰폰 대비 LG U+ 키즈 강점 (샘플)',
+      body: '자료실 상단 비교표의 키즈 항목을 학원·어린이집·학부모 상담에 맞게 정리한 요약입니다. 키즈 전용 요금제·위치 확인·가족 결합·원내 인터넷·CCTV를 중심으로 상담합니다. (샘플 내용 · 정책 변동 시 도매연구소팀 확정본으로 교체)'
+    },
+    {
+      id: 'post-9', kind: 'policy', segment: 'foreign', date: '2026-12-18',
+      title: '[정책] SK·KT·알뜰폰 대비 LG U+ 외국인 강점 (샘플)',
+      body: '자료실 상단 비교표의 외국인 항목을 다국어 상담·국제전화·외국인 근로자 단체 가입 관점에서 정리한 요약입니다. (샘플 내용 · 정책 변동 시 도매연구소팀 확정본으로 교체)'
     }
   ];
 
-  var STATUS_KEY = 'lguSeg.statuses.v1';
+  /* 세그먼트별 SK·KT·알뜰폰 대비 LG U+ 강점 비교표(샘플).
+     화면의 비교표와 바로 복사하는 상담 멘트에 쓴다. */
+  var COMPARISONS = {
+    smb: {
+      title: '소상공인·소규모법인',
+      rows: [
+        { item: '매장 인터넷·와이파이', lgu: '매장 전용 인터넷 + 공유기 설치, 매장 전화·CCTV와 결합 할인', sk: 'B 인터넷 별도, 매장 결합 상품 분리', kt: '비즈 인터넷 별도, 결합 상품 분리', mvno: '인터넷 결합 상품 거의 없음', win: 'lgu' },
+        { item: '매장 CCTV', lgu: 'U+ CCTV 월 구독 + 설치 지원, 휴대폰 앱으로 실시간 확인', sk: '스마트 CCTV 별도 신청', kt: '올레 CCTV 별도 신청', mvno: '미제공', win: 'lgu' },
+        { item: '대표전화·법인 회선', lgu: '대표번호·법인 휴대폰·인터넷을 한 장부로 묶어 월 일괄 관리', sk: '법인 요금제 중심, 인터넷과 결합 조건 별도 확인', kt: '법인 요금제 중심, 인터넷과 결합 조건 별도 확인', mvno: '법인 대표번호·후불 관리 제한', win: 'lgu' },
+        { item: '개통·AS 대응', lgu: '직영·대리점 방문 즉시 개통, 담당 판매점이 직접 사후 관리', sk: '대리점 방문 개통', kt: '대리점 방문 개통', mvno: '온라인·셀프 개통 중심, 현장 AS 어려움', win: 'lgu' },
+        { item: '소상공인 맞춤 지원', lgu: '매장 규모에 맞춘 결합 상품 설계, 판매점 담당자 방문 상담', sk: '지점 상담 중심', kt: '지점 상담 중심', mvno: '요금제 단품 중심', win: 'lgu' }
+      ],
+      script: '사장님, LG유플러스 도매·판매점 담당자입니다. 매장 인터넷과 대표전화·CCTV를 함께 묶으면 따로 쓰실 때보다 월 통신비를 줄일 수 있는 경우가 많습니다. SK·KT 대비 CCTV는 설치·구독 형태로 바로 확인하실 수 있고, 알뜰폰은 매장 인터넷·대표번호 결합이 어렵습니다. 회선 수와 현재 쓰시는 인터넷만 알려주시면 2분 안에 절감액을 계산해 드리겠습니다.'
+    },
+    kids: {
+      title: '키즈',
+      rows: [
+        { item: '키즈 전용 요금제', lgu: '키즈 전용 요금제와 키즈폰 단말 라인업 운영', sk: '키즈 요금제·전용 단말 운영', kt: '키즈 요금제·전용 단말 운영', mvno: '저가 단품 요금제 중심, 전용 관리 기능 제한', win: 'lgu' },
+        { item: '위치 확인·안심 기능', lgu: '키즈폰 위치 확인·안심 알림을 앱에서 한 번에 관리', sk: '위치 확인 앱 별도 제공', kt: '위치 확인 앱 별도 제공', mvno: '기능 제공 범위 제한', win: 'lgu' },
+        { item: '가족 결합 할인', lgu: '학부모 회선과 키즈 회선을 가족 결합으로 묶어 할인', sk: '가족 결합 운영', kt: '가족 결합 운영', mvno: '가족 결합 거의 없음', win: 'lgu' },
+        { item: '학원·어린이집 매장 상품', lgu: '원내 인터넷·CCTV·비상연락망을 한 번에 설계, 학부모 안내 자료 지원', sk: '매장 인터넷·CCTV 별도 신청', kt: '매장 인터넷·CCTV 별도 신청', mvno: '매장 상품 미제공', win: 'lgu' },
+        { item: '개통·사후 관리', lgu: '담당 판매점이 방문 상담·개통·AS까지 연결', sk: '매장 방문 개통', kt: '매장 방문 개통', mvno: '온라인 개통 중심', win: 'lgu' }
+      ],
+      script: '원장님, LG유플러스 도매·판매점 담당자입니다. 키즈 요금제와 키즈폰 위치 확인 기능은 학부모님이 가장 많이 물어보시는 부분이고, 학부모 회선과 가족 결합으로 묶으면 할인 폭이 커집니다. 원내 인터넷·CCTV·비상연락망도 한 번에 설계해 드릴 수 있어요. 원생 수와 학부모 안내 계획만 알려주시면 맞춤 제안서를 만들어 드리겠습니다.'
+    },
+    foreign: {
+      title: '외국인',
+      rows: [
+        { item: '다국어 안내·상담', lgu: '영어·중국어·베트남어 안내 자료와 상담 지원', sk: '일부 언어 안내, 지점별 대응', kt: '일부 언어 안내, 지점별 대응', mvno: '다국어 상담 지원 제한', win: 'lgu' },
+        { item: '외국인 전용 요금제', lgu: '외국인 전용 요금제·선불 요금제 운영, 국제전화 혜택 결합', sk: '외국인 요금제 일부 운영', kt: '외국인 요금제 일부 운영', mvno: '저가 단품 중심, 국제전화 혜택 제한', win: 'lgu' },
+        { item: '외국인 근로자 단체 가입', lgu: '사업장 단위 단체 가입·월 일괄 청구·담당자 전담 창구', sk: '법인 단체 가입 별도 협의', kt: '법인 단체 가입 별도 협의', mvno: '단체 가입·일괄 청구 어려움', win: 'lgu' },
+        { item: '개통 편의', lgu: '외국인등록번호 기반 비대면 개통 절차 안내', sk: '대리점 방문 개통 중심', kt: '대리점 방문 개통 중심', mvno: '온라인 개통 절차 제한', win: 'lgu' },
+        { item: '국제전화·로밍', lgu: '무료 국제전화·모국 로밍 패스를 함께 안내', sk: '국제전화 부가 상품 별도', kt: '국제전화 부가 상품 별도', mvno: '로밍·국제전화 부가 상품 제한', win: 'lgu' }
+      ],
+      script: '대표님, LG유플러스 도매·판매점 담당자입니다. 외국인 근로자분들은 국제전화와 모국 로밍 혜택을 많이 찾으시는데, 외국인 전용 요금제와 함께 사업장 단체 가입으로 월 일괄 청구까지 처리해 드릴 수 있습니다. 영어·중국어·베트남어 안내 자료도 준비되어 있어요. 근로자 수와 국적 구성을 알려주시면 견적을 정리해 드리겠습니다.'
+    }
+  };
 
-  function readStatuses() {
+  /* 세그먼트별 1인 근무 판매점주용 문자·전화 멘트 기본 문구 */
+  var OUTREACH = {
+    smb: {
+      sms: '{name} 사장님, 안녕하세요. LG유플러스 {store} 담당자입니다. 매장 인터넷·대표전화·법인 휴대폰을 함께 묶으면 월 통신비를 줄일 수 있어요. 2분이면 절감액 확인해 드립니다. 방문 가능한 시간 편하실 때 알려주세요.',
+      call: '{name} 사장님, 안녕하세요. LG유플러스 {store} 담당자입니다. 매장에서 {distance} 거리에 계셔서 인사드렸어요. 인터넷·전화·CCTV를 함께 쓰시면 결합으로 절감되는 경우가 많아 1분만 확인해 드려도 될까요?'
+    },
+    kids: {
+      sms: '{name} 원장님, 안녕하세요. LG유플러스 {store} 담당자입니다. 키즈 요금제·키즈폰 위치 확인과 학부모 가족 결합, 원내 인터넷·CCTV를 한 번에 제안해 드릴 수 있어요. 원생 수만 알려주시면 맞춤 견적 보내드리겠습니다.',
+      call: '{name} 원장님, 안녕하세요. LG유플러스 {store} 담당자입니다. {distance} 거리에서 인사드렸어요. 학부모님이 많이 찾으시는 키즈 요금제와 위치 확인, 원내 인터넷·CCTV 결합을 1분만 설명드려도 될까요?'
+    },
+    foreign: {
+      sms: '{name} 대표님, 안녕하세요. LG유플러스 {store} 담당자입니다. 외국인 근로자 단체 가입·국제전화 혜택·다국어 안내를 한 번에 준비해 드릴 수 있어요. 근로자 수와 국적만 알려주시면 견적 정리해 드리겠습니다.',
+      call: '{name} 대표님, 안녕하세요. LG유플러스 {store} 담당자입니다. {distance} 거리에서 인사드렸어요. 외국인 전용 요금제와 근로자 단체 가입, 국제전화 혜택을 1분만 안내드려도 될까요?'
+    }
+  };
+
+  /* 18~24개월 차 기변 대상 서울 샘플. 기준일 2026-12-18 기준 12곳이 18~24개월 차에 들어온다.
+     실제 서비스에서는 사내 PC 개통실적 CSV 를 업로드해 이 목록을 채운다. */
+  var RENEWAL_SAMPLE = [
+    { id: 'rn-1', name: '(주)서초물산', segment: 'smb', openedAt: '2024-12-05', device: '갤럭시 S24+', plan: '법인 100GB', lines: 8, storeName: '강남 핸드폰 성지', contact: '02-555-0101', address: '서울 서초구 효령로 210', dx: -2900, dy: -500 },
+    { id: 'rn-2', name: '(주)합정테크', segment: 'smb', openedAt: '2024-12-20', device: '아이폰 16 프로', plan: '법인 150GB', lines: 5, storeName: '강남 핸드폰 성지', contact: '02-555-0102', address: '서울 마포구 동교로 130', dx: -8600, dy: 3000 },
+    { id: 'rn-3', name: '대치탑영어학원', segment: 'kids', openedAt: '2025-01-08', device: '아이패드 + 키즈폰', plan: '키즈 55', lines: 12, storeName: '강남 핸드폰 성지', contact: '02-555-0103', address: '서울 강남구 영동대로 220', dx: 1900, dy: 1100 },
+    { id: 'rn-4', name: '(주)한빛제조', segment: 'foreign', openedAt: '2025-01-22', device: '갤럭시 A56', plan: '외국인 근로자 요금제', lines: 22, storeName: '강남 핸드폰 성지', contact: '02-555-0104', address: '서울 강남구 학동로 240', dx: -820, dy: 1150 },
+    { id: 'rn-5', name: '해맑은어린이집', segment: 'kids', openedAt: '2025-02-14', device: '갤럭시 S24', plan: '키즈 55', lines: 3, storeName: '강남 핸드폰 성지', contact: '02-555-0105', address: '서울 강남구 테헤란로1길 18', dx: -170, dy: 150 },
+    { id: 'rn-6', name: '(주)정우식품', segment: 'smb', openedAt: '2025-03-04', device: '아이폰 15', plan: '법인 100GB', lines: 6, storeName: '강남 핸드폰 성지', contact: '02-555-0106', address: '서울 서초구 효령로 88', dx: -1380, dy: -640 },
+    { id: 'rn-7', name: '서울비즈니스이민행정사', segment: 'foreign', openedAt: '2025-03-18', device: '갤럭시 S25', plan: '5G 스탠다드', lines: 2, storeName: '강남 핸드폰 성지', contact: '02-555-0107', address: '서울 강남구 테헤란로2길 12', dx: -110, dy: -290 },
+    { id: 'rn-8', name: '(주)동아물류', segment: 'smb', openedAt: '2025-04-02', device: '갤럭시 S24', plan: '법인 100GB', lines: 11, storeName: '강남 핸드폰 성지', contact: '02-555-0108', address: '서울 강남구 삼성로 320', dx: 4200, dy: -2100 },
+    { id: 'rn-9', name: '리틀별영어학원', segment: 'kids', openedAt: '2025-04-16', device: '아이패드', plan: '키즈 55', lines: 4, storeName: '강남 핸드폰 성지', contact: '02-555-0109', address: '서울 강남구 테헤란로 118', dx: 130, dy: -120 },
+    { id: 'rn-10', name: '(주)성수글로벌제조', segment: 'foreign', openedAt: '2025-05-07', device: '갤럭시 A56', plan: '외국인 근로자 요금제', lines: 18, storeName: '강남 핸드폰 성지', contact: '02-555-0110', address: '서울 성동구 성수이로 60', dx: 4400, dy: 950 },
+    { id: 'rn-11', name: '(주)한강유통', segment: 'smb', openedAt: '2025-05-21', device: '아이폰 16', plan: '법인 150GB', lines: 7, storeName: '강남 핸드폰 성지', contact: '02-555-0111', address: '서울 강남구 언주로 425', dx: 2600, dy: -1300 },
+    { id: 'rn-12', name: '주니어코딩랩', segment: 'kids', openedAt: '2025-06-11', device: '갤럭시 S25', plan: '키즈 55', lines: 2, storeName: '강남 핸드폰 성지', contact: '02-555-0112', address: '서울 강남구 테헤란로 205', dx: 60, dy: 620 },
+    { id: 'rn-13', name: '(주)미래전자', segment: 'smb', openedAt: '2025-08-14', device: '갤럭시 S24', plan: '법인 100GB', lines: 4, storeName: '강남 핸드폰 성지', contact: '02-555-0113', address: '서울 광진구 워커힐로 177', dx: 9200, dy: 3900 },
+    { id: 'rn-14', name: '(주)서강건설', segment: 'smb', openedAt: '2024-10-02', device: '아이폰 15', plan: '법인 100GB', lines: 9, storeName: '강남 핸드폰 성지', contact: '02-555-0114', address: '서울 마포구 서강로 75', dx: -8800, dy: -800 },
+    { id: 'rn-15', name: '이태원할랄마켓', segment: 'foreign', openedAt: '2025-06-27', device: '갤럭시 A56', plan: '외국인 요금제', lines: 2, storeName: '강남 핸드폰 성지', contact: '02-555-0115', address: '서울 용산구 이태원로 120', dx: -3100, dy: 3100 }
+  ];
+
+  var STATUS_KEY = 'lguSeg.statuses.v1';
+  var RENEWAL_CONTACT_KEY = 'lguSeg.renewalContact.v1';
+  var BIZ_KEY = 'lguSeg.businesses.v1';
+  var STORES_KEY = 'lguSeg.stores.v1';
+  var TARGETS_KEY = 'lguSeg.targets.v1';
+
+  function readJSON(key, fallback) {
     try {
-      var raw = global.localStorage.getItem(STATUS_KEY);
-      return raw ? JSON.parse(raw) : {};
-    } catch (e) { return {}; }
+      var raw = global.localStorage.getItem(key);
+      if (!raw) return fallback;
+      var val = JSON.parse(raw);
+      return val == null ? fallback : val;
+    } catch (e) { return fallback; }
+  }
+  function writeJSON(key, val) {
+    try { global.localStorage.setItem(key, JSON.stringify(val)); return true; }
+    catch (e) { return false; }
+  }
+
+  function normalizeBusiness(b) {
+    if (!b) return b;
+    var out = {
+      id: b.id || ('biz-' + String(b.name || '').length + '-' + String(b.address || '').length),
+      name: b.name || '',
+      category: b.category || 'retail',
+      segment: b.segment || catSegment(b.category),
+      address: b.address || '',
+      dx: (typeof b.dx === 'number' && !isNaN(b.dx)) ? b.dx : null,
+      dy: (typeof b.dy === 'number' && !isNaN(b.dy)) ? b.dy : null,
+      distanceM: null
+    };
+    if (typeof b.distanceM === 'number' && !isNaN(b.distanceM)) out.distanceM = b.distanceM;
+    else if (out.dx != null && out.dy != null) out.distanceM = Math.round(Math.hypot(out.dx, out.dy));
+    if (b.storeId) out.storeId = b.storeId;
+    if (b.memo) out.memo = b.memo;
+    return out;
+  }
+
+  function activeBusinesses() {
+    var stored = readJSON(BIZ_KEY, null);
+    if (Array.isArray(stored) && stored.length) return stored.map(normalizeBusiness);
+    return SAMPLE_BUSINESSES;
+  }
+
+  function activeTargets() {
+    var stored = readJSON(TARGETS_KEY, null);
+    if (Array.isArray(stored) && stored.length) return stored;
+    return RENEWAL_SAMPLE.slice();
   }
 
   var SegData = {
+    SEGMENTS: SEGMENTS,
     CATEGORIES: CATEGORIES,
     STATUSES: STATUSES,
-    RADIUS_STEPS: RADIUS_STEPS,
-    MAX_RADIUS: RADIUS_STEPS[RADIUS_STEPS.length - 1],
+    RENEWAL_STATUSES: RENEWAL_STATUSES,
+    COMPARISONS: COMPARISONS,
+    OUTREACH: OUTREACH,
     isSample: true,
+    MAX_RADIUS: 10000,
+    STORAGE_KEYS: {
+      statuses: STATUS_KEY,
+      renewalContact: RENEWAL_CONTACT_KEY,
+      businesses: BIZ_KEY,
+      stores: STORES_KEY,
+      targets: TARGETS_KEY
+    },
 
-    getStore: function () { return Promise.resolve(STORE); },
+    segmentOf: function (key) {
+      return SEGMENTS.filter(function (s) { return s.key === key; })[0] || SEGMENTS[0];
+    },
+    categoriesOf: function (segment) {
+      return CATEGORIES.filter(function (c) { return c.segment === segment; });
+    },
+
+    getStore: function (loginId) {
+      if (loginId) {
+        var stores = readJSON(STORES_KEY, null);
+        if (Array.isArray(stores)) {
+          var s = stores.filter(function (x) { return x && x.loginId === loginId; })[0];
+          if (s) {
+            return Promise.resolve({
+              id: s.id || 'seg-store', name: s.name, address: s.address || '',
+              posCode: s.posCode || '', agency: s.agency || '', agencyType: s.agencyType || '',
+              org: s.org || '', loginId: s.loginId, region: s.region || ''
+            });
+          }
+        }
+      }
+      return Promise.resolve(STORE);
+    },
 
     getBusinesses: function (radiusM) {
-      var list = SAMPLE_BUSINESSES.filter(function (b) { return b.distanceM <= radiusM; });
-      list.sort(function (a, b) { return a.distanceM - b.distanceM; });
+      var list = activeBusinesses().filter(function (b) {
+        return b.distanceM == null || b.distanceM <= radiusM;
+      });
+      list.sort(function (a, b) {
+        var da = a.distanceM == null ? Infinity : a.distanceM;
+        var db = b.distanceM == null ? Infinity : b.distanceM;
+        return da - db;
+      });
       return Promise.resolve(list);
     },
 
     getBoard: function () { return Promise.resolve(SAMPLE_POSTS.slice()); },
 
-    loadStatuses: function () { return Promise.resolve(readStatuses()); },
+    getComparison: function (segment) {
+      return COMPARISONS[segment] || COMPARISONS.smb;
+    },
+
+    getOutreach: function (segment) {
+      return OUTREACH[segment] || OUTREACH.smb;
+    },
+
+    getRenewalTargets: function () { return Promise.resolve(activeTargets()); },
+
+    loadStatuses: function () { return Promise.resolve(readJSON(STATUS_KEY, {})); },
 
     saveStatus: function (bizId, status, memo) {
-      var all = readStatuses();
+      var all = readJSON(STATUS_KEY, {});
       all[bizId] = { status: status, memo: memo || '', updatedAt: new Date().toISOString() };
-      try { global.localStorage.setItem(STATUS_KEY, JSON.stringify(all)); } catch (e) { /* 저장 실패 시에도 화면은 유지 */ }
+      writeJSON(STATUS_KEY, all);
       return Promise.resolve();
+    },
+
+    loadRenewalContacts: function () { return Promise.resolve(readJSON(RENEWAL_CONTACT_KEY, {})); },
+
+    saveRenewalContact: function (targetId, status, memo) {
+      var all = readJSON(RENEWAL_CONTACT_KEY, {});
+      all[targetId] = { status: status, memo: memo || '', updatedAt: new Date().toISOString() };
+      writeJSON(RENEWAL_CONTACT_KEY, all);
+      return Promise.resolve();
+    },
+
+    /* 순수 로직(테스트 가능): 반경·업종·세그먼트 필터와 업종별 집계 */
+    _filter: function (list, radiusM, category, segment) {
+      return list.filter(function (b) {
+        if (b.distanceM != null && b.distanceM > radiusM) return false;
+        if (category && b.category !== category) return false;
+        if (segment && b.segment !== segment) return false;
+        return true;
+      });
+    },
+    _countByCategory: function (list) {
+      var counts = {};
+      CATEGORIES.forEach(function (c) { counts[c.key] = 0; });
+      list.forEach(function (b) { if (b.category in counts) counts[b.category]++; });
+      return counts;
+    },
+    _sampleBusinesses: SAMPLE_BUSINESSES,
+    _renewalSample: RENEWAL_SAMPLE,
+    _samplePosts: SAMPLE_POSTS,
+
+    /* 기변 도래 계산: 개통일 기준 경과 개월 수와 24개월 도래일까지 남은 일수 */
+    _renewalInfo: function (target, now) {
+      var base = now ? new Date(now.getTime()) : new Date();
+      base.setHours(0, 0, 0, 0);
+      var parts = String(target.openedAt || '').split('-');
+      var open = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+      open.setHours(0, 0, 0, 0);
+      if (isNaN(open.getTime())) return null;
+      var months = (base.getFullYear() - open.getFullYear()) * 12 + (base.getMonth() - open.getMonth());
+      if (base.getDate() < open.getDate()) months--;
+      var due = new Date(open.getFullYear(), open.getMonth() + 24, open.getDate());
+      var dday = Math.round((due.getTime() - base.getTime()) / 86400000);
+      return {
+        months: months,
+        dday: dday,
+        dueDate: due.getFullYear() + '-' + String(due.getMonth() + 1).padStart(2, '0') + '-' + String(due.getDate()).padStart(2, '0'),
+        inWindow: months >= 18 && months <= 24,
+        dueThisMonth: due.getFullYear() === base.getFullYear() && due.getMonth() === base.getMonth()
+      };
     }
   };
-
-  /* 순수 로직(테스트 가능): 반경·업종 필터와 업종별 집계 */
-  SegData._filter = function (list, radiusM, category) {
-    return list.filter(function (b) {
-      return b.distanceM <= radiusM && (!category || b.category === category);
-    });
-  };
-  SegData._countByCategory = function (list) {
-    var counts = {};
-    CATEGORIES.forEach(function (c) { counts[c.key] = 0; });
-    list.forEach(function (b) { if (b.category in counts) counts[b.category]++; });
-    return counts;
-  };
-  SegData._sampleBusinesses = SAMPLE_BUSINESSES;
 
   global.SegData = SegData;
   if (typeof module !== 'undefined' && module.exports) module.exports = SegData;
@@ -524,7 +1257,9 @@ ul{margin:0;padding:0;list-style:none}
 </script>
 <script>
 /* LG유플러스 도매·판매점 SEG 공략 웹앱 — 화면 로직
-   데이터는 data.js의 SegData 인터페이스만 사용한다(피클 교체 지점). */
+   데이터는 data.js의 SegData 인터페이스만 사용한다(피클 교체 지점).
+   2027년 3대 SEG(소상공인·소규모법인 / 키즈 / 외국인) · 신규 3기능(POP 전단 ·
+   인스타 홍보물 · 18~24개월 차 기변 관리) · 비교표 자료실을 담는다. */
 (function () {
   'use strict';
 
@@ -540,14 +1275,30 @@ ul{margin:0;padding:0;list-style:none}
   };
 
   var state = {
+    segment: 'smb',
     radius: 1000,
     category: '',
-    businesses: [],      // 현재 반경 내 전체
+    businesses: [],      // 현재 반경 내 전체 세그먼트
     statuses: {},        // bizId -> {status, memo}
     boardKind: '',
+    boardQuery: '',
+    query: '',
+    onlyNone: false,
     posts: [],
     sheetBiz: null,
-    sheetStatus: 'none'
+    sheetStatus: 'none',
+    recOffset: 0,
+    promoMode: 'pop',
+    instaRatio: '11',
+    store: null,
+    renewal: {
+      targets: [],
+      contacts: {},
+      seg: '',
+      month: '',
+      dday: '',
+      status: ''
+    }
   };
 
   var $ = function (id) { return document.getElementById(id); };
@@ -557,7 +1308,10 @@ ul{margin:0;padding:0;list-style:none}
     });
   };
   var catOf = function (key) {
-    return SegData.CATEGORIES.filter(function (c) { return c.key === key; })[0] || { label: key, color: '#999' };
+    return SegData.CATEGORIES.filter(function (c) { return c.key === key; })[0] || { label: key, color: '#999', segment: 'smb', note: '' };
+  };
+  var segOf = function (key) {
+    return SegData.SEGMENTS.filter(function (s) { return s.key === key; })[0] || SegData.SEGMENTS[0];
   };
   var statusOf = function (bizId) {
     var s = state.statuses[bizId];
@@ -567,10 +1321,15 @@ ul{margin:0;padding:0;list-style:none}
     var s = SegData.STATUSES.filter(function (x) { return x.key === key; })[0];
     return s ? s.label : key;
   };
-  var fmtDist = function (m) {
-    if (m < 1000) return m + 'm';
-    return (Math.round(m / 100) / 10) + 'km';
+  var renewalStatusLabel = function (key) {
+    var s = SegData.RENEWAL_STATUSES.filter(function (x) { return x.key === key; })[0];
+    return s ? s.label : key;
   };
+  var fmtDist = function (m) {
+    if (m == null) return '거리 미확인';
+    return m < 1000 ? m + 'm' : (m / 1000).toFixed(1) + 'km';
+  };
+  var CAT_SEG_COLOR = { smb: '#e6007e', kids: '#f08c00', foreign: '#2563eb' };
 
   var toastTimer = null;
   function toast(msg) {
@@ -578,66 +1337,139 @@ ul{margin:0;padding:0;list-style:none}
     el.textContent = msg;
     el.hidden = false;
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { el.hidden = true; }, 2200);
+    toastTimer = setTimeout(function () { el.hidden = true; }, 2400);
+  }
+
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand('copy');
+      ta.remove();
+      return ok;
+    } catch (e) { return false; }
+  }
+  function copyText(text, okMsg) {
+    var done = function (ok) { toast(ok ? okMsg : '복사하지 못했습니다. 길게 눌러 직접 복사해 주세요'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallbackCopy(text)); });
+    }
+    done(fallbackCopy(text));
+    return Promise.resolve();
   }
 
   /* ---------- 로그인 게이트 ---------- */
-  function enterApp() {
+  var SESSION_KEY = 'lguSeg.session.v1';
+  function enterApp(session) {
+    try { localStorage.setItem(SESSION_KEY, JSON.stringify(session || { mode: 'prototype' })); } catch (e) {}
     $('loginGate').hidden = true;
     $('app').hidden = false;
-    initApp();
+    initApp(session);
+  }
+  function restoreSession() {
+    try {
+      var raw = localStorage.getItem(SESSION_KEY);
+      if (raw) { enterApp(JSON.parse(raw)); return true; }
+    } catch (e) {}
+    return false;
   }
   $('loginForm').addEventListener('submit', function (e) {
     e.preventDefault();
     var id = $('loginId').value.trim();
     var pw = $('loginPw').value;
-    SegAuth.login(id, pw).then(enterApp).catch(function (err) {
+    SegAuth.login(id, pw).then(function (sess) { enterApp(sess); }).catch(function (err) {
       var el = $('loginError');
       el.textContent = err.message;
       el.hidden = false;
     });
   });
-  $('demoBtn').addEventListener('click', function () { SegAuth.demo().then(enterApp); });
+  $('demoBtn').addEventListener('click', function () { SegAuth.demo().then(function (sess) { enterApp(sess); }); });
+  $('pwToggle').addEventListener('click', function () {
+    var pw = $('loginPw'); var show = pw.type === 'password';
+    pw.type = show ? 'text' : 'password';
+    $('pwToggle').setAttribute('aria-label', show ? '비밀번호 숨기기' : '비밀번호 보기');
+    $('pwToggle').title = show ? '비밀번호 숨기기' : '비밀번호 보기';
+  });
   $('logoutBtn').addEventListener('click', function () {
+    try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
     $('app').hidden = true;
     $('loginGate').hidden = false;
     $('loginPw').value = '';
   });
+  function syncThemeBtn() {
+    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    $('themeBtn').textContent = dark ? '◐ 밝게' : '◐ 어둡게';
+  }
   $('themeBtn').addEventListener('click', function () {
     var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', next);
     try { localStorage.setItem('lgu2mode.theme', next); } catch (e) {}
+    syncThemeBtn();
+    drawPromo();
   });
+  syncThemeBtn();
 
   /* ---------- 탭 전환 ---------- */
+  var VIEWS = ['viewDash', 'viewStatus', 'viewPromo', 'viewRenewal', 'viewBoard'];
   document.querySelectorAll('.tab').forEach(function (tab) {
     tab.addEventListener('click', function () {
       document.querySelectorAll('.tab').forEach(function (t) { t.classList.toggle('is-on', t === tab); });
-      ['viewDash', 'viewStatus', 'viewBoard'].forEach(function (id) {
-        $(id).hidden = id !== tab.dataset.view;
-      });
+      VIEWS.forEach(function (id) { $(id).hidden = id !== tab.dataset.view; });
       if (tab.dataset.view === 'viewStatus') renderStatusView();
+      if (tab.dataset.view === 'viewPromo') drawPromo();
+      if (tab.dataset.view === 'viewRenewal') loadRenewalData();
+      if (tab.dataset.view === 'viewBoard') { renderComparison(); renderBoard(); }
       window.scrollTo(0, 0);
     });
+  });
+
+  /* ---------- 2027년 3대 SEG 전환 ---------- */
+  function setSegment(seg, opts) {
+    state.segment = seg;
+    state.category = '';
+    state.recOffset = 0;
+    document.querySelectorAll('.seg-tab').forEach(function (b) {
+      var on = b.dataset.segment === seg;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    renderCategoryFilter();
+    renderSummary();
+    renderRecommendations();
+    renderMap();
+    renderBizList();
+    renderComparison();
+    renderBoard();
+    applyPromoPreset(seg, false);
+    if (opts && opts.scrollTop) window.scrollTo(0, 0);
+  }
+  document.querySelectorAll('.seg-tab').forEach(function (btn) {
+    btn.addEventListener('click', function () { setSegment(btn.dataset.segment); });
   });
 
   /* ---------- 대시보드 ---------- */
   document.querySelectorAll('.radius-btn').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      document.querySelectorAll('.radius-btn').forEach(function (b) {
-        var on = b === btn;
-        b.classList.toggle('is-on', on);
-        b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      });
+      document.querySelectorAll('.radius-btn').forEach(function (b) { b.classList.toggle('is-on', b === btn); });
       state.radius = Number(btn.dataset.radius);
+      state.recOffset = 0;
       loadBusinesses();
     });
   });
 
+  function segmentBusinesses() {
+    return state.businesses.filter(function (b) { return b.segment === state.segment; });
+  }
+
   function renderCategoryFilter() {
     var box = $('categoryFilter');
     var html = '<button type="button" class="chip' + (state.category === '' ? ' is-on' : '') + '" data-cat="">전체</button>';
-    SegData.CATEGORIES.forEach(function (c) {
+    SegData.categoriesOf(state.segment).forEach(function (c) {
       html += '<button type="button" class="chip' + (state.category === c.key ? ' is-on' : '') +
         '" data-cat="' + c.key + '">' + esc(c.label) + '</button>';
     });
@@ -645,6 +1477,7 @@ ul{margin:0;padding:0;list-style:none}
     box.querySelectorAll('.chip').forEach(function (chip) {
       chip.addEventListener('click', function () {
         state.category = chip.dataset.cat;
+        renderSummary();
         renderCategoryFilter();
         renderBizList();
         renderMap();
@@ -653,26 +1486,47 @@ ul{margin:0;padding:0;list-style:none}
   }
 
   function renderSummary() {
-    var counts = SegData._countByCategory(state.businesses);
-    $('summaryCards').innerHTML = SegData.CATEGORIES.map(function (c) {
-      return '<div class="summary-card"><div class="num">' + counts[c.key] + '</div>' +
-        '<div class="lbl"><span class="dot" style="background:' + c.color + '"></span>' + esc(c.label) + '</div></div>';
+    var list = segmentBusinesses();
+    var counts = SegData._countByCategory(list);
+    var cats = SegData.categoriesOf(state.segment);
+    $('summaryCards').innerHTML = cats.map(function (c) {
+      return '<button type="button" class="summary-card' + (state.category === c.key ? ' is-on' : '') +
+        '" data-summary-cat="' + c.key + '" aria-pressed="' + (state.category === c.key) + '">' +
+        '<div class="num">' + counts[c.key] + '</div>' +
+        '<div class="lbl"><span class="dot" style="background:' + c.color + '"></span>' + esc(c.label) + '</div></button>';
     }).join('');
+    $('summaryCards').querySelectorAll('[data-summary-cat]').forEach(function (card) {
+      card.addEventListener('click', function () {
+        state.category = state.category === card.dataset.summaryCat ? '' : card.dataset.summaryCat;
+        renderSummary(); renderCategoryFilter(); renderBizList(); renderMap();
+      });
+    });
+    var seg = segOf(state.segment);
+    $('dashContext').textContent = seg.icon + ' ' + seg.label + ' · ' + seg.desc + ' · 반경 ' + fmtDist(state.radius) + ' 안 ' + list.length + '곳';
+    $('recSegBadge').textContent = seg.label;
+    $('recSegBadge').className = 'seg-badge ' + state.segment;
   }
 
   function visibleBusinesses() {
-    return SegData._filter(state.businesses, state.radius, state.category || null);
+    var q = state.query.trim().toLowerCase();
+    return SegData._filter(state.businesses, state.radius, state.category || null, state.segment).filter(function (b) {
+      if (state.onlyNone && statusOf(b.id) !== 'none') return false;
+      if (q && (b.name + ' ' + b.address).toLowerCase().indexOf(q) === -1) return false;
+      return true;
+    });
   }
 
-  function bizItemHtml(b) {
+  function bizItemHtml(b, showUpdated) {
     var c = catOf(b.category);
     var st = statusOf(b.id);
-    var memo = state.statuses[b.id] && state.statuses[b.id].memo;
-    return '<li><button type="button" class="biz-item" data-biz="' + b.id + '">' +
+    var rec = state.statuses[b.id] || {};
+    var updated = showUpdated && rec.updatedAt ? ' · 수정 ' + esc(String(rec.updatedAt).slice(0, 10)) : '';
+    return '<li><button type="button" class="biz-item" data-biz="' + b.id + '" data-biz-id="' + b.id + '">' +
       '<span class="biz-dot" style="background:' + c.color + '"></span>' +
       '<span class="biz-main"><span class="biz-name">' + esc(b.name) + '</span>' +
-      '<span class="biz-meta" style="display:block">' + esc(c.label) + ' · ' + fmtDist(b.distanceM) +
-      (memo ? ' · ' + esc(memo) : '') + '</span></span>' +
+      '<span class="biz-meta" style="display:block">' + esc(c.label) + ' · ' + fmtDist(b.distanceM) + updated +
+      (rec.memo ? ' · ' + esc(rec.memo) : '') + '</span>' +
+      '<span class="biz-addr" style="display:block">' + esc(b.address) + '</span></span>' +
       '<span class="status-pill ' + st + '">' + esc(statusLabel(st)) + '</span>' +
       '</button></li>';
   }
@@ -690,49 +1544,137 @@ ul{margin:0;padding:0;list-style:none}
 
   function renderBizList() {
     var list = visibleBusinesses();
-    $('bizList').innerHTML = list.map(bizItemHtml).join('');
+    $('bizList').innerHTML = list.map(function (b) { return bizItemHtml(b, false); }).join('');
     $('bizEmpty').hidden = list.length > 0;
     bindBizItems($('bizList'));
   }
 
-  /* 지도: 내장 SVG. 실연동 시 피클이 카카오 지도로 교체할 자리다.
-     선택한 반경(500m~10km)에 맞춰 배율·동심원(반경의 1/5 간격)·거리 라벨을 다시 그린다. */
+  /* ---------- 1인 근무 판매점주용 동선: 오늘의 추천 공략 3~5곳 ---------- */
+  function outreachText(biz, kind) {
+    var seg = segOf(state.segment);
+    var tpl = SegData.getOutreach(state.segment);
+    var storeName = (state.store && state.store.name) || '강남 핸드폰 성지';
+    var raw = kind === 'call' ? tpl.call : tpl.sms;
+    return raw
+      .replace(/\{name\}/g, biz.name)
+      .replace(/\{store\}/g, storeName)
+      .replace(/\{distance\}/g, fmtDist(biz.distanceM))
+      .replace(/\{segment\}/g, seg.label);
+  }
+
+  function renderRecommendations() {
+    var list = segmentBusinesses().filter(function (b) { return b.distanceM != null; });
+    var untouched = list.filter(function (b) { return statusOf(b.id) === 'none'; });
+    untouched.sort(function (a, b) { return a.distanceM - b.distanceM; });
+    var pool = untouched.length ? untouched : [];
+    if (!pool.length) {
+      $('recList').innerHTML = '';
+      $('recEmpty').hidden = false;
+      $('recEmpty').textContent = '이 반경의 ' + segOf(state.segment).label + ' 업체를 모두 접촉했습니다. 반경을 넓히거나 공략 현황에서 기록을 확인하세요.';
+      return;
+    }
+    $('recEmpty').hidden = true;
+    var pageSize = 5;
+    if (state.recOffset >= pool.length) state.recOffset = 0;
+    var slice = pool.slice(state.recOffset, state.recOffset + pageSize);
+    if (slice.length < 3 && pool.length > slice.length) {
+      slice = pool.slice(0, pageSize);
+      state.recOffset = 0;
+    }
+    var seg = segOf(state.segment);
+    $('recHint').textContent = '매장 자리에서 반경 ' + fmtDist(state.radius) + ' 안 미접촉 ' + seg.label + ' 업체 중 가까운 ' +
+      slice.length + '곳을 골랐습니다. 멘트를 복사해 연락하고 공략 상태를 기록하세요.';
+    $('recList').innerHTML = slice.map(function (b, i) {
+      var c = catOf(b.category);
+      return '<li class="rec-item">' +
+        '<span class="rec-rank" style="background:' + c.color + '">' + (state.recOffset + i + 1) + '</span>' +
+        '<div class="rec-body">' +
+          '<div class="rec-top"><b class="rec-name">' + esc(b.name) + '</b>' +
+            '<span class="cat-badge" style="--cc:' + c.color + '">' + esc(c.label) + '</span>' +
+            '<span class="rec-dist">' + fmtDist(b.distanceM) + '</span></div>' +
+          '<div class="rec-addr">' + esc(b.address) + '</div>' +
+          '<div class="rec-note">💡 ' + esc(c.note) + '</div>' +
+          '<div class="rec-actions">' +
+            '<button type="button" class="btn-mini" data-rec-sms="' + b.id + '">문자 멘트 복사</button>' +
+            '<button type="button" class="btn-mini" data-rec-call="' + b.id + '">전화 멘트 복사</button>' +
+            '<button type="button" class="btn-mini is-accent" data-rec-open="' + b.id + '">공략 기록</button>' +
+          '</div>' +
+        '</div></li>';
+    }).join('');
+    $('recList').querySelectorAll('[data-rec-sms]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var b = findBusiness(btn.dataset.recSms);
+        if (b) copyText(outreachText(b, 'sms'), b.name + ' · 문자 멘트를 복사했습니다');
+      });
+    });
+    $('recList').querySelectorAll('[data-rec-call]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var b = findBusiness(btn.dataset.recCall);
+        if (b) copyText(outreachText(b, 'call'), b.name + ' · 전화 멘트를 복사했습니다');
+      });
+    });
+    $('recList').querySelectorAll('[data-rec-open]').forEach(function (btn) {
+      btn.addEventListener('click', function () { openSheet(btn.dataset.recOpen); });
+    });
+  }
+  function findBusiness(id) {
+    var all = state.businesses.filter(function (x) { return x.id === id; });
+    return all[0] || null;
+  }
+  $('recRefresh').addEventListener('click', function () {
+    var untouched = segmentBusinesses().filter(function (b) { return b.distanceM != null && statusOf(b.id) === 'none'; });
+    if (untouched.length <= 5) { toast('추천 후보가 ' + untouched.length + '곳뿐입니다'); return; }
+    state.recOffset = (state.recOffset + 5) % untouched.length;
+    renderRecommendations();
+  });
+
+  /* 지도: 내장 SVG. 실연동 시 피클이 카카오 지도로 교체할 자리다. */
   function renderMap() {
     var list = visibleBusinesses();
     var R = state.radius;
     var size = 360, cx = size / 2, cy = size / 2;
     var scale = (size / 2 - 18) / R;
-    /* 넓은 반경에서는 핀이 서로 겹치지 않게 조금 작게 그린다 */
-    var dense = list.length > 40 || R >= 5000;
-    var pinR = R >= 10000 ? 3.8 : (dense ? 4.6 : 6.5);
-    var pinRopen = pinR + 1.2;
-    var haloW = dense ? 1.5 : 2.2;
+    var pinned = list.filter(function (b) { return b.dx != null && b.dy != null; });
+    var dense = pinned.length > 25 || R >= 5000;
+    var pinR = dense ? 4.6 : 6.5;
     var parts = [];
-    parts.push('<svg viewBox="0 0 ' + size + ' ' + size + '" role="img" aria-label="판매점 반경 ' + fmtDist(R) + ', 업체 ' + list.length + '곳 지도">');
+    parts.push('<svg viewBox="0 0 ' + size + ' ' + size + '" role="img" aria-label="판매점 반경 ' + fmtDist(R) + ' 업체 지도">');
     parts.push('<rect width="' + size + '" height="' + size + '" fill="var(--map-bg)"/>');
-    parts.push('<line x1="0" y1="' + cy + '" x2="' + size + '" y2="' + cy + '" stroke="var(--map-road)" stroke-width="14"/>');
-    parts.push('<line x1="' + cx + '" y1="0" x2="' + cx + '" y2="' + size + '" stroke="var(--map-road)" stroke-width="14"/>');
-    parts.push('<circle cx="' + cx + '" cy="' + cy + '" r="' + (R * scale).toFixed(1) +
-      '" fill="rgba(230,0,126,.05)" stroke="#e6007e" stroke-opacity=".45"/>');
-    for (var i = 1; i <= 4; i++) {
-      var rr = (R * i / 5) * scale;
+    for (var i = 1; i <= 3; i++) {
+      var rr = (R * i / 3) * scale;
       parts.push('<circle cx="' + cx + '" cy="' + cy + '" r="' + rr.toFixed(1) +
         '" fill="none" stroke="var(--line)" stroke-dasharray="4 5"/>');
-      parts.push('<text x="' + (cx + 5).toFixed(1) + '" y="' + (cy - rr + 9).toFixed(1) +
-        '" font-size="9" font-weight="700" fill="var(--muted)" stroke="var(--map-halo)" stroke-width="2.5" paint-order="stroke">' +
-        fmtDist(Math.round(R * i / 5)) + '</text>');
     }
-    list.forEach(function (b) {
+    parts.push('<circle cx="' + cx + '" cy="' + cy + '" r="' + (R * scale).toFixed(1) +
+      '" fill="rgba(230,0,126,.05)" stroke="#e6007e" stroke-opacity=".45"/>');
+    parts.push('<line x1="0" y1="' + cy + '" x2="' + size + '" y2="' + cy + '" stroke="var(--map-road)" stroke-width="14"/>');
+    parts.push('<line x1="' + cx + '" y1="0" x2="' + cx + '" y2="' + size + '" stroke="var(--map-road)" stroke-width="14"/>');
+    /* 이름 라벨은 가까운 순으로 최대 5곳만 붙이되, 화면에서 글자가 겹치는 라벨은 건너뛴다. */
+    var labelIds = {}, labelCount = 0;
+    var placed = [{ x1: cx - 36, y1: cy + 13, x2: cx + 36, y2: cy + 31 }, { x1: cx - 10, y1: cy - 10, x2: cx + 10, y2: cy + 10 }];
+    pinned.forEach(function (b) {
+      if (labelCount >= 5) return;
+      var lx = cx + b.dx * scale, ly = cy - b.dy * scale - 11;
+      var w = b.name.length * 9.8 + 6, h = 11;
+      var box = { x1: lx - w / 2, y1: ly - h, x2: lx + w / 2, y2: ly + 3 };
+      var hit = placed.some(function (p) {
+        return !(box.x2 < p.x1 || box.x1 > p.x2 || box.y2 < p.y1 || box.y1 > p.y2);
+      });
+      if (!hit) { labelIds[b.id] = true; labelCount++; placed.push(box); }
+    });
+    pinned.forEach(function (b) {
       var x = cx + b.dx * scale, y = cy - b.dy * scale;
       var c = catOf(b.category);
       var st = statusOf(b.id);
       parts.push('<g class="pin" data-biz="' + b.id + '" tabindex="0" role="button" aria-label="' + esc(b.name) + '">' +
         '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="15" fill="transparent"/>' +
-        '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (st === 'open' ? pinRopen : pinR) +
-        '" fill="' + c.color + '" stroke="var(--map-halo)" stroke-width="' + haloW + '"/>' +
-        (st !== 'none'
-          ? '<text x="' + x.toFixed(1) + '" y="' + (y - 11).toFixed(1) + '" font-size="9.5" font-weight="800" text-anchor="middle" fill="var(--map-label)" stroke="var(--map-halo)" stroke-width="3" paint-order="stroke">' + esc(statusLabel(st)) + '</text>'
-          : '') +
+        '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (st === 'open' ? pinR + 1.5 : pinR) +
+        '" fill="' + c.color + '" stroke="var(--map-halo)" stroke-width="' + (dense ? 1.5 : 2.2) + '"/>' +
+        (labelIds[b.id]
+          ? '<text x="' + x.toFixed(1) + '" y="' + (y - 11).toFixed(1) + '" font-size="9.5" font-weight="800" text-anchor="middle" fill="var(--map-label)" stroke="var(--map-halo)" stroke-width="3" paint-order="stroke">' + esc(b.name) + (st !== 'none' ? ' · ' + esc(statusLabel(st)) : '') + '</text>'
+          : (st !== 'none'
+            ? '<text x="' + x.toFixed(1) + '" y="' + (y - 11).toFixed(1) + '" font-size="9.5" font-weight="800" text-anchor="middle" fill="var(--map-label)" stroke="var(--map-halo)" stroke-width="3" paint-order="stroke">' + esc(statusLabel(st)) + '</text>'
+            : '')) +
         '</g>');
     });
     parts.push('<circle cx="' + cx + '" cy="' + cy + '" r="9" fill="#e6007e" stroke="var(--map-halo)" stroke-width="3"/>');
@@ -740,81 +1682,82 @@ ul{margin:0;padding:0;list-style:none}
     parts.push('<text x="' + cx + '" y="' + (cy + 25.5) + '" font-size="10.5" font-weight="900" text-anchor="middle" fill="var(--map-label)">우리 판매점</text>');
     parts.push('</svg>');
     $('mapBox').innerHTML = parts.join('');
-    $('mapCount').textContent = '반경 ' + fmtDist(R) + ' · ' + list.length + '곳';
-    $('mapLegend').innerHTML = SegData.CATEGORIES.map(function (c) {
+    $('mapCount').textContent = '반경 ' + fmtDist(R) + ' · ' + list.length + '곳' + (list.length > pinned.length ? ' (위치 미확인 ' + (list.length - pinned.length) + '곳 제외)' : '');
+    $('mapLegend').innerHTML = SegData.categoriesOf(state.segment).map(function (c) {
       return '<span><span class="dot" style="background:' + c.color + '"></span>' + esc(c.label) + '</span>';
     }).join('');
-    bindBizItems($('mapBox'));
+    $('mapBox').querySelectorAll('[data-biz]').forEach(function (pin) {
+      pin.addEventListener('click', function () { highlightBiz(pin.dataset.biz); });
+      pin.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); highlightBiz(pin.dataset.biz); }
+      });
+    });
+  }
+  function highlightBiz(bizId) {
+    var el = $('bizList').querySelector('[data-biz-id="' + bizId + '"]');
+    document.querySelectorAll('.biz-item.is-highlight').forEach(function (x) { x.classList.remove('is-highlight'); });
+    if (!el) { openSheet(bizId); return; }
+    el.classList.add('is-highlight');
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    el.focus({ preventScroll: true });
   }
 
   function loadBusinesses() {
     SegData.getBusinesses(state.radius).then(function (list) {
       state.businesses = list;
       renderSummary();
+      renderRecommendations();
       renderMap();
       renderBizList();
     });
   }
 
   /* ---------- 공략 현황 ---------- */
-  function csvCell(v) {
-    var t = String(v == null ? '' : v);
-    return /[",\r\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t;
-  }
-
-  function pad2(n) { return (n < 10 ? '0' : '') + n; }
-  function localDate(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
-  function localStamp(iso) {
-    var d = new Date(iso);
-    if (isNaN(d.getTime())) return '';
-    return localDate(d) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
-  }
-
-  function exportCsv() {
-    SegData.getBusinesses(SegData.MAX_RADIUS).then(function (all) {
-      var rows = [['업체명', '업종', '거리(m)', '공략상태', '메모', '최종수정']];
-      all.forEach(function (b) {
-        var s = state.statuses[b.id];
-        rows.push([
-          b.name, catOf(b.category).label, b.distanceM,
-          statusLabel(s ? s.status : 'none'),
-          (s && s.memo) || '',
-          s && s.updatedAt ? localStamp(s.updatedAt) : ''
-        ]);
-      });
-      var csv = '\ufeff' + rows.map(function (r) { return r.map(csvCell).join(','); }).join('\r\n');
-      var blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
-      var url = URL.createObjectURL(blob);
-      var a = document.createElement('a');
-      a.href = url;
-      a.download = 'SEG-공략현황-' + localDate(new Date()) + '.csv';
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
-      toast('공략 현황 CSV를 내려받았습니다');
-    });
-  }
-  $('csvBtn').addEventListener('click', exportCsv);
-
   function renderStatusView() {
-    SegData.getBusinesses(SegData.MAX_RADIUS).then(function (all) {
+    SegData.getBusinesses(state.radius).then(function (all) {
+      var list = all.filter(function (b) { return b.segment === state.segment; });
       var counts = { none: 0, visit: 0, propose: 0, open: 0 };
-      all.forEach(function (b) { counts[statusOf(b.id)]++; });
-      $('statusSummary').innerHTML = SegData.STATUSES.map(function (s) {
-        return '<div class="summary-card"><div class="num">' + counts[s.key] + '</div>' +
-          '<div class="lbl">' + esc(s.label) + '</div></div>';
+      list.forEach(function (b) { counts[statusOf(b.id)]++; });
+      var touchedCount = list.length - counts.none;
+      var pct = list.length ? Math.round(touchedCount / list.length * 100) : 0;
+      $('statusRadius').textContent = segOf(state.segment).label + ' · 기준 반경 ' + fmtDist(state.radius) + ' · 전체 ' + list.length + '곳 (대시보드 반경·세그먼트 연동)';
+      $('progressBar').style.width = pct + '%';
+      $('progressText').textContent = '공략 진행률 ' + pct + '% (' + touchedCount + '/' + list.length + '곳 접촉)';
+      $('statusSummary').innerHTML = SegData.STATUSES.map(function (st) {
+        return '<div class="summary-card"><div class="num">' + counts[st.key] + '</div>' +
+          '<div class="lbl">' + esc(st.label) + '</div></div>';
       }).join('');
-      var touched = all.filter(function (b) { return statusOf(b.id) !== 'none'; });
-      var rest = all.filter(function (b) { return statusOf(b.id) === 'none'; });
+      var touched = list.filter(function (b) { return statusOf(b.id) !== 'none'; });
+      var rest = list.filter(function (b) { return statusOf(b.id) === 'none'; });
       $('statusList').innerHTML =
-        (touched.length ? touched.map(bizItemHtml).join('') : '') +
-        rest.map(bizItemHtml).join('');
+        (touched.length ? '<li class="list-section">진행 중 (' + touched.length + ')</li>' +
+          touched.map(function (b) { return bizItemHtml(b, true); }).join('') : '') +
+        (rest.length ? '<li class="list-section">미접촉 (' + rest.length + ')</li>' +
+          rest.map(function (b) { return bizItemHtml(b, true); }).join('') : '');
       bindBizItems($('statusList'));
     });
   }
+  $('csvBtn').addEventListener('click', function () {
+    SegData.getBusinesses(state.radius).then(function (all) {
+      var list = all.filter(function (b) { return b.segment === state.segment; });
+      var cell = function (v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; };
+      var rows = [['업체명', '세그먼트', '업종', '주소', '거리(m)', '상태', '메모', '마지막 수정']];
+      list.forEach(function (b) {
+        var rec = state.statuses[b.id] || {};
+        rows.push([b.name, segOf(b.segment).label, catOf(b.category).label, b.address, b.distanceM == null ? '' : b.distanceM,
+          statusLabel(statusOf(b.id)), rec.memo || '', rec.updatedAt ? String(rec.updatedAt).slice(0, 10) : '']);
+      });
+      var csv = '\uFEFF' + rows.map(function (r) { return r.map(cell).join(','); }).join('\r\n');
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+      a.download = 'seg-공략현황-' + state.segment + '-' + fmtDist(state.radius) + '.csv';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 1500);
+      toast('CSV 다운로드 시작');
+    });
+  });
 
-  /* ---------- 자료실 ---------- */
+  /* ---------- 자료실 + 비교표 ---------- */
   document.querySelectorAll('#boardFilter .chip').forEach(function (chip) {
     chip.addEventListener('click', function () {
       document.querySelectorAll('#boardFilter .chip').forEach(function (c) {
@@ -824,17 +1767,61 @@ ul{margin:0;padding:0;list-style:none}
       renderBoard();
     });
   });
+  $('boardSearch').addEventListener('input', function () {
+    state.boardQuery = $('boardSearch').value; renderBoard();
+  });
+
+  function renderComparison() {
+    var seg = state.segment;
+    var cmp = SegData.getComparison(seg);
+    $('cmpTabs').innerHTML = SegData.SEGMENTS.map(function (s) {
+      return '<button type="button" class="chip' + (s.key === seg ? ' is-on' : '') + '" data-cmp-seg="' + s.key + '">' + esc(s.label) + '</button>';
+    }).join('');
+    $('cmpTabs').querySelectorAll('[data-cmp-seg]').forEach(function (b) {
+      b.addEventListener('click', function () { setSegment(b.dataset.cmpSeg); });
+    });
+    $('cmpTable').innerHTML =
+      '<thead><tr><th scope="col">비교 항목</th>' +
+      '<th scope="col" class="cmp-lgu"><span class="uplus-chip" aria-hidden="true">U+</span> LG U+</th>' +
+      '<th scope="col">SK</th><th scope="col">KT</th><th scope="col">알뜰폰</th></tr></thead><tbody>' +
+      cmp.rows.map(function (r) {
+        return '<tr><th scope="row">' + esc(r.item) + '</th>' +
+          '<td class="cmp-lgu">' + esc(r.lgu) + '</td>' +
+          '<td>' + esc(r.sk) + '</td>' +
+          '<td>' + esc(r.kt) + '</td>' +
+          '<td>' + esc(r.mvno) + '</td></tr>';
+      }).join('') + '</tbody>';
+    $('cmpScript').textContent = cmp.script;
+  }
+  $('cmpCopyBtn').addEventListener('click', function () {
+    var cmp = SegData.getComparison(state.segment);
+    copyText(cmp.script, segOf(state.segment).label + ' 상담 멘트를 복사했습니다');
+  });
 
   function renderBoard() {
-    var list = state.posts.filter(function (p) { return !state.boardKind || p.kind === state.boardKind; });
+    var q = state.boardQuery.trim().toLowerCase();
+    var newest = state.posts.reduce(function (m, p) { return p.date > m ? p.date : m; }, '');
+    if ($('boardSegNote')) {
+      $('boardSegNote').textContent = '현재 세그먼트: ' + segOf(state.segment).label + ' · 해당 세그먼트와 공통 자료만 표시합니다. 세그먼트는 위 탭이나 비교표 탭에서 바꿀 수 있습니다.';
+    }
+    var list = state.posts.filter(function (p) {
+      if (p.segment && p.segment !== 'all' && p.segment !== state.segment) return false;
+      if (state.boardKind && p.kind !== state.boardKind) return false;
+      if (q && (p.title + ' ' + p.body).toLowerCase().indexOf(q) === -1) return false;
+      return true;
+    });
     $('boardList').innerHTML = list.map(function (p) {
+      var segTag = (p.segment && p.segment !== 'all')
+        ? ' <span class="seg-badge ' + p.segment + ' tiny">' + esc(segOf(p.segment).short) + '</span>' : '';
       return '<li class="board-item">' +
         '<button type="button" class="board-head" data-post="' + p.id + '" aria-expanded="false">' +
         '<span class="kind-pill ' + p.kind + '">' + (p.kind === 'edu' ? '교육' : '정책') + '</span>' +
-        '<span><span class="board-title">' + esc(p.title) + '</span><br>' +
+        '<span class="board-main"><span class="board-title">' + esc(p.title) + segTag + '</span>' +
+        ((new Date(newest) - new Date(p.date)) <= 7 * 864e5 ? ' <span class="new-badge">NEW</span>' : '') + '<br>' +
         '<span class="board-date">' + esc(p.date) + '</span></span></button>' +
         '<div class="board-body" hidden>' + esc(p.body) + '</div></li>';
     }).join('');
+    $('boardEmpty').hidden = list.length > 0;
     $('boardList').querySelectorAll('[data-post]').forEach(function (head) {
       head.addEventListener('click', function () {
         var body = head.parentElement.querySelector('.board-body');
@@ -847,17 +1834,20 @@ ul{margin:0;padding:0;list-style:none}
 
   /* ---------- 업체 상세 시트 ---------- */
   function openSheet(bizId) {
-    SegData.getBusinesses(SegData.MAX_RADIUS).then(function (all) {
+    SegData.getBusinesses(10000).then(function (all) {
       var b = all.filter(function (x) { return x.id === bizId; })[0];
       if (!b) return;
       state.sheetBiz = b;
       state.sheetStatus = statusOf(b.id);
       $('sheetName').textContent = b.name;
-      $('sheetMeta').textContent = catOf(b.category).label + ' · 판매점에서 ' + fmtDist(b.distanceM) + ' · ' + b.address;
+      $('sheetMeta').textContent = segOf(b.segment).label + ' · ' + catOf(b.category).label + ' · 판매점에서 ' + fmtDist(b.distanceM) + ' · ' + b.address;
       $('sheetMemo').value = (state.statuses[b.id] && state.statuses[b.id].memo) || '';
+      state.sheetMemoSaved = $('sheetMemo').value;
+      $('directions').href = 'https://map.kakao.com/link/search/' + encodeURIComponent(b.name + ' ' + b.address);
       renderSheetStatuses();
       $('sheetBackdrop').hidden = false;
-      document.querySelector('.sheet').focus();
+      var sheet = document.querySelector('.sheet');
+      if (sheet) sheet.focus();
     });
   }
   function renderSheetStatuses() {
@@ -869,16 +1859,43 @@ ul{margin:0;padding:0;list-style:none}
       btn.addEventListener('click', function () {
         state.sheetStatus = btn.dataset.status;
         renderSheetStatuses();
+        if (!state.sheetBiz) return;
+        var biz = state.sheetBiz;
+        var memo = (state.statuses[biz.id] && state.statuses[biz.id].memo) || '';
+        SegData.saveStatus(biz.id, state.sheetStatus, memo).then(function () {
+          state.statuses[biz.id] = { status: state.sheetStatus, memo: memo, updatedAt: new Date().toISOString() };
+          renderMap(); renderBizList(); renderRecommendations();
+          if (!$('viewStatus').hidden) renderStatusView();
+          toast(biz.name + ' · ' + statusLabel(state.sheetStatus) + ' 저장됨');
+        });
       });
     });
   }
-  function closeSheet() { $('sheetBackdrop').hidden = true; state.sheetBiz = null; }
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && !$('sheetBackdrop').hidden) closeSheet();
+  function memoDirty() {
+    return state.sheetBiz && $('sheetMemo').value !== (state.sheetMemoSaved || '');
+  }
+  function closeSheet() {
+    if (memoDirty() && !window.confirm('저장하지 않은 메모가 있습니다. 닫을까요?')) return;
+    $('sheetBackdrop').hidden = true; state.sheetBiz = null;
+  }
+  $('copyAddr').addEventListener('click', function () {
+    if (!state.sheetBiz) return;
+    copyText(state.sheetBiz.address, '주소를 복사했습니다');
+  });
+  $('sheetSms').addEventListener('click', function () {
+    if (!state.sheetBiz) return;
+    copyText(outreachText(state.sheetBiz, 'sms'), state.sheetBiz.name + ' · 문자 멘트를 복사했습니다');
+  });
+  $('sheetCall').addEventListener('click', function () {
+    if (!state.sheetBiz) return;
+    copyText(outreachText(state.sheetBiz, 'call'), state.sheetBiz.name + ' · 전화 멘트를 복사했습니다');
   });
   $('sheetClose').addEventListener('click', closeSheet);
   $('sheetBackdrop').addEventListener('click', function (e) {
     if (e.target === $('sheetBackdrop')) closeSheet();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !$('sheetBackdrop').hidden) closeSheet();
   });
   $('sheetSave').addEventListener('click', function () {
     if (!state.sheetBiz) return;
@@ -886,20 +1903,925 @@ ul{margin:0;padding:0;list-style:none}
     var memo = $('sheetMemo').value.trim();
     SegData.saveStatus(biz.id, state.sheetStatus, memo).then(function () {
       state.statuses[biz.id] = { status: state.sheetStatus, memo: memo, updatedAt: new Date().toISOString() };
-      closeSheet();
+      state.sheetMemoSaved = $('sheetMemo').value;
       renderMap();
       renderBizList();
+      renderRecommendations();
       if (!$('viewStatus').hidden) renderStatusView();
-      toast(biz.name + ' · ' + statusLabel(state.sheetStatus) + ' 저장됨');
+      toast(biz.name + ' 메모 저장됨');
     });
+  });
+
+  $('bizSearch').addEventListener('input', function () {
+    state.query = $('bizSearch').value; renderBizList(); renderMap();
+  });
+  $('onlyNone').addEventListener('change', function () {
+    state.onlyNone = $('onlyNone').checked; renderBizList(); renderMap();
+  });
+
+  /* =========================================================
+     홍보물 제작 — POP 전단(A4) · 인스타 홍보물(1:1 / 4:5)
+     ========================================================= */
+  var FONT = '"Pretendard","Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+  var PALETTES = {
+    pink: { main: '#e6007e', main2: '#ff4d8d', dark: '#9c0054', soft: '#ffe6ef', bg: '#fff6fa', ink: '#2a1520' },
+    blue: { main: '#2563eb', main2: '#5b8cff', dark: '#143a99', soft: '#e8efff', bg: '#f5f8ff', ink: '#101b33' },
+    orange: { main: '#f08c00', main2: '#ffb347', dark: '#a15a00', soft: '#fff3df', bg: '#fffaf2', ink: '#2b1a05' },
+    green: { main: '#0f9d68', main2: '#34c78d', dark: '#075c3c', soft: '#e3f7ee', bg: '#f4fcf8', ink: '#0c2a1f' }
+  };
+  var PROMO_PRESETS = {
+    smb: {
+      popBadge: '소상공인·법인 기변 특가',
+      popTitle: '매장 인터넷+대표전화+CCTV 한 번에',
+      popSub: '12월 방문 상담 시 결합 할인 + 설치 지원',
+      popBenefits: '매장 인터넷 결합 시 월 요금 절감\n법인 휴대폰 회선 묶음 할인\nCCTV 설치·구독 상담 가능\n소상공인 맞춤 결합 설계',
+      instaBadge: '12월 한정',
+      instaTitle: '사장님 매장 통신비, 한 번에 줄이세요',
+      instaBenefits: '매장 인터넷 + 대표전화 + CCTV 결합\n법인 휴대폰 회선 묶음 할인\n방문 상담 시 설치 지원',
+      tags: ['#소상공인', '#소규모법인', '#사업자휴대폰', '#법인요금제', '#매장인터넷']
+    },
+    kids: {
+      popBadge: '키즈 상권 특별 혜택',
+      popTitle: '키즈 요금제·위치 확인·가족 결합 한 번에',
+      popSub: '학원·어린이집·학부모님께 드리는 12월 맞춤 안내',
+      popBenefits: '키즈 전용 요금제 + 키즈폰 라인업\n키즈폰 위치 확인·안심 알림\n학부모 회선 가족 결합 할인\n원내 인터넷·CCTV 상담 가능',
+      instaBadge: '학부모 필독',
+      instaTitle: '우리 아이 첫 폰, 키즈 요금제로 시작하세요',
+      instaBenefits: '키즈 전용 요금제 · 키즈폰 위치 확인\n학부모 회선 가족 결합 할인\n원내 인터넷 · CCTV 함께 상담',
+      tags: ['#키즈폰', '#키즈요금제', '#학부모필독', '#어린이집', '#학원']
+    },
+    foreign: {
+      popBadge: '외국인 근로자 단체 가입',
+      popTitle: '외국인 전용 요금제·국제전화·다국어 안내',
+      popSub: '사업장 단체 가입 시 월 일괄 청구까지 지원',
+      popBenefits: '외국인 전용·선불 요금제 안내\n무료 국제전화·모국 로밍 혜택\n영어·중국어·베트남어 안내 자료\n사업장 단위 단체 가입·월 일괄 청구',
+      instaBadge: '외국인 근로자 환영',
+      instaTitle: '외국인 전용 요금제와 국제전화 혜택을 한 번에',
+      instaBenefits: '외국인 전용 · 선불 요금제 상담\n무료 국제전화 · 모국 로밍 패스\n사업장 단체 가입 · 월 일괄 청구',
+      tags: ['#외국인요금제', '#외국인근로자', '#다문화', '#국제전화', '#LG유플러스']
+    }
+  };
+  var promoPreset = null;
+
+  function resolvePalette(theme, segment) {
+    if (theme && theme !== 'auto' && PALETTES[theme]) return PALETTES[theme];
+    if (segment === 'kids') return PALETTES.orange;
+    if (segment === 'foreign') return PALETTES.blue;
+    return PALETTES.pink;
+  }
+  function roundRectPath(ctx, x, y, w, h, r) {
+    var rr = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rr);
+    ctx.arcTo(x + w, y + h, x, y + h, rr);
+    ctx.arcTo(x, y + h, x, y, rr);
+    ctx.arcTo(x, y, x + w, y, rr);
+    ctx.closePath();
+  }
+  function fillRound(ctx, x, y, w, h, r, fill) {
+    roundRectPath(ctx, x, y, w, h, r); ctx.fillStyle = fill; ctx.fill();
+  }
+  function strokeRound(ctx, x, y, w, h, r, stroke, lineWidth) {
+    roundRectPath(ctx, x, y, w, h, r); ctx.strokeStyle = stroke; ctx.lineWidth = lineWidth || 1; ctx.stroke();
+  }
+  function wrapLines(ctx, text, maxWidth) {
+    var out = [];
+    String(text == null ? '' : text).split('\n').forEach(function (par) {
+      if (!par.trim()) return;
+      var words = par.trim().split(/\s+/);
+      var line = '';
+      words.forEach(function (w) {
+        var test = line ? line + ' ' + w : w;
+        if (ctx.measureText(test).width <= maxWidth) { line = test; return; }
+        if (line) { out.push(line); line = ''; }
+        if (ctx.measureText(w).width > maxWidth) {
+          var chunk = '';
+          for (var i = 0; i < w.length; i++) {
+            if (chunk && ctx.measureText(chunk + w[i]).width > maxWidth) { out.push(chunk); chunk = ''; }
+            chunk += w[i];
+          }
+          line = chunk;
+        } else { line = w; }
+      });
+      if (line) out.push(line);
+    });
+    return out;
+  }
+  function fitText(ctx, text, weight, maxSize, minSize, maxWidth, maxLines) {
+    var size = maxSize;
+    while (size > minSize) {
+      ctx.font = weight + ' ' + size + 'px ' + FONT;
+      var lines = wrapLines(ctx, text, maxWidth);
+      if (lines.length <= maxLines) return { size: size, lines: lines };
+      size -= 3;
+    }
+    ctx.font = weight + ' ' + minSize + 'px ' + FONT;
+    return { size: minSize, lines: wrapLines(ctx, text, maxWidth).slice(0, maxLines) };
+  }
+  function truncateLine(ctx, text, maxWidth) {
+    var t = String(text == null ? '' : text);
+    if (ctx.measureText(t).width <= maxWidth) return t;
+    while (t.length > 1 && ctx.measureText(t + '…').width > maxWidth) t = t.slice(0, -1);
+    return t + '…';
+  }
+  function val(id, fallback) {
+    var el = $(id);
+    var v = el ? String(el.value || '').trim() : '';
+    return v || (fallback || '');
+  }
+  function benefitLines(id, max) {
+    var el = $(id);
+    if (!el) return [];
+    return String(el.value || '').split('\n').map(function (s) { return s.trim(); }).filter(Boolean).slice(0, max || 4);
+  }
+
+  function applyPromoPreset(segment, force) {
+    var p = PROMO_PRESETS[segment] || PROMO_PRESETS.smb;
+    var map = { popBadge: p.popBadge, popTitle: p.popTitle, popSub: p.popSub, popBenefits: p.popBenefits,
+      instaBadge: p.instaBadge, instaTitle: p.instaTitle, instaBenefits: p.instaBenefits };
+    Object.keys(map).forEach(function (id) {
+      var el = $(id);
+      if (!el) return;
+      if (force || !el.value.trim() || (promoPreset && el.value === promoPreset[id])) el.value = map[id];
+    });
+    promoPreset = map;
+    drawPromo();
+  }
+
+  function drawPop() {
+    var canvas = $('popCanvas');
+    if (!canvas) return;
+    var ctx = canvas.getContext('2d');
+    var W = canvas.width, H = canvas.height;
+    var seg = segOf(state.segment);
+    var pal = resolvePalette(val('popTheme', 'auto'), state.segment);
+    var storeName = val('popStore', (state.store && state.store.name) || '강남 핸드폰 성지');
+    var phone = val('popPhone', '02-1234-5678');
+    var addr = val('popAddr', (state.store && state.store.address) || '서울 강남구 테헤란로 101');
+    var badge = val('popBadge', PROMO_PRESETS[state.segment].popBadge);
+    var title = val('popTitle', PROMO_PRESETS[state.segment].popTitle);
+    var sub = val('popSub', PROMO_PRESETS[state.segment].popSub);
+    var benefits = benefitLines('popBenefits', 4);
+    if (!benefits.length) benefits = PROMO_PRESETS[state.segment].popBenefits.split('\n');
+
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, W, H);
+    /* 배경 장식 */
+    ctx.fillStyle = pal.soft; ctx.beginPath(); ctx.arc(W - 60, 120, 330, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.beginPath(); ctx.arc(W - 60, 120, 220, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = pal.main; ctx.globalAlpha = 0.18; ctx.lineWidth = 26;
+    ctx.beginPath(); ctx.arc(-40, H - 320, 240, 0, Math.PI * 2); ctx.stroke();
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = pal.main; ctx.globalAlpha = 0.08;
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(320, 0); ctx.lineTo(0, 320); ctx.closePath(); ctx.fill();
+    ctx.globalAlpha = 1;
+
+    /* 상단 브랜드 */
+    var bgrad = ctx.createLinearGradient(72, 60, 148, 136);
+    bgrad.addColorStop(0, pal.main2); bgrad.addColorStop(1, pal.main);
+    fillRound(ctx, 72, 58, 78, 78, 20, bgrad);
+    ctx.fillStyle = '#ffffff'; ctx.font = '900 30px ' + FONT; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('U+', 111, 99);
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = pal.ink; ctx.font = '900 30px ' + FONT;
+    ctx.fillText('LG U+ 도매·판매점', 168, 108);
+    ctx.fillStyle = '#7a7a88'; ctx.font = '700 24px ' + FONT;
+    ctx.fillText(storeName, 168, 142);
+    /* 세그먼트 배지 */
+    ctx.font = '800 25px ' + FONT;
+    var segText = '2027 SEG · ' + seg.label;
+    var segW = ctx.measureText(segText).width + 44;
+    fillRound(ctx, W - 72 - segW, 72, segW, 52, 26, pal.soft);
+    ctx.fillStyle = pal.main; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(segText, W - 72 - segW / 2, 99);
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+
+    /* 강조 배지 */
+    ctx.font = '900 34px ' + FONT;
+    var badgeW = Math.min(W - 144, ctx.measureText(badge).width + 68);
+    fillRound(ctx, 72, 246, badgeW, 68, 34, pal.main);
+    ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(truncateLine(ctx, badge, badgeW - 52), 72 + badgeW / 2, 281);
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+
+    /* 헤드라인 */
+    var head = fitText(ctx, title, '900', 106, 66, W - 144, 2);
+    ctx.fillStyle = pal.ink; ctx.font = '900 ' + head.size + 'px ' + FONT; ctx.textBaseline = 'top';
+    var y = 362;
+    head.lines.forEach(function (ln) { ctx.fillText(ln, 72, y); y += Math.round(head.size * 1.16); });
+    /* 포인트 밑줄 */
+    ctx.fillStyle = pal.main2; fillRound(ctx, 72, y + 8, 190, 16, 8, pal.main2);
+    y += 58;
+
+    /* 서브 문구 */
+    if (sub) {
+      var subFit = fitText(ctx, sub, '700', 40, 30, W - 144, 2);
+      ctx.fillStyle = '#4a4550'; ctx.font = '700 ' + subFit.size + 'px ' + FONT;
+      subFit.lines.forEach(function (ln) { ctx.fillText(ln, 72, y); y += Math.round(subFit.size * 1.32); });
+      y += 28;
+    }
+
+    /* 혜택 카드 (최대 4줄) */
+    var bottomY = 1436;
+    var startY = Math.max(y, 830);
+    var maxPer = Math.floor((bottomY - startY - 36) / Math.max(benefits.length, 1));
+    var cardH = Math.max(78, Math.min(118, maxPer - 16));
+    benefits.forEach(function (text) {
+      fillRound(ctx, 72, startY, W - 144, cardH, 22, '#ffffff');
+      strokeRound(ctx, 72, startY, W - 144, cardH, 22, 'rgba(0,0,0,.06)', 2);
+      var cr = Math.min(22, cardH / 2 - 10);
+      ctx.fillStyle = pal.main; ctx.beginPath(); ctx.arc(72 + 52, startY + cardH / 2, cr, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#ffffff'; ctx.font = '900 ' + Math.round(cr * 1.25) + 'px ' + FONT;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('✓', 72 + 52, startY + cardH / 2 + 1);
+      ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      var bf = fitText(ctx, text, '700', Math.min(38, cardH - 42), 24, W - 144 - 140, 1);
+      ctx.fillStyle = pal.ink; ctx.font = '700 ' + bf.size + 'px ' + FONT;
+      ctx.fillText(bf.lines[0] || '', 72 + 104, startY + cardH / 2 + 1);
+      startY += cardH + 16;
+    });
+
+    /* 하단 정보 밴드 */
+    var band = ctx.createLinearGradient(0, bottomY, W, H);
+    band.addColorStop(0, pal.dark); band.addColorStop(1, pal.main);
+    fillRound(ctx, 0, bottomY, W, H - bottomY + 24, 44, band);
+    ctx.fillStyle = 'rgba(255,255,255,.86)'; ctx.font = '800 28px ' + FONT; ctx.textBaseline = 'top';
+    ctx.fillText('지금 매장에서 상담하세요', 72, bottomY + 34);
+    ctx.fillStyle = '#ffffff'; ctx.font = '900 76px ' + FONT;
+    ctx.fillText(phone, 72, bottomY + 78);
+    ctx.fillStyle = 'rgba(255,255,255,.86)'; ctx.font = '600 27px ' + FONT;
+    ctx.fillText(truncateLine(ctx, addr, W - 300), 72, bottomY + 176);
+    ctx.fillStyle = 'rgba(255,255,255,.72)'; ctx.font = '700 22px ' + FONT;
+    ctx.fillText(storeName + ' · LG유플러스 도매·판매점', 72, bottomY + 222);
+    /* 오른쪽 원형 마크 */
+    ctx.fillStyle = 'rgba(255,255,255,.16)'; ctx.beginPath(); ctx.arc(W - 118, bottomY + 136, 78, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#ffffff'; ctx.font = '900 44px ' + FONT; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('U+', W - 118, bottomY + 139);
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  }
+
+  function drawInsta() {
+    var canvas = $('instaCanvas');
+    if (!canvas) return;
+    var W = 1080;
+    var H = state.instaRatio === '45' ? 1350 : 1080;
+    if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
+    var ctx = canvas.getContext('2d');
+    var seg = segOf(state.segment);
+    var pal = resolvePalette(val('instaTheme', 'auto'), state.segment);
+    var template = val('instaTemplate', 'bold');
+    var storeName = val('instaStore', (state.store && state.store.name) || '강남 핸드폰 성지');
+    var phone = val('instaPhone', '02-1234-5678');
+    var addr = val('instaAddr', (state.store && state.store.address) || '서울 강남구 테헤란로 101');
+    var handle = val('instaHandle', '');
+    var badge = val('instaBadge', PROMO_PRESETS[state.segment].instaBadge);
+    var title = val('instaTitle', PROMO_PRESETS[state.segment].instaTitle);
+    var benefits = benefitLines('instaBenefits', 3);
+    if (!benefits.length) benefits = PROMO_PRESETS[state.segment].instaBenefits.split('\n');
+
+    ctx.clearRect(0, 0, W, H);
+
+    function drawTopBadge(y) {
+      ctx.font = '900 30px ' + FONT;
+      var bw = ctx.measureText(badge).width + 56;
+      fillRound(ctx, 64, y, bw, 60, 30, 'rgba(255,255,255,.94)');
+      ctx.fillStyle = pal.main; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(badge, 64 + bw / 2, y + 31);
+      ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    }
+
+    if (template === 'clean') {
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = pal.main; ctx.fillRect(0, 0, W, 26);
+      ctx.fillStyle = pal.soft; ctx.beginPath(); ctx.arc(W - 40, 110, 220, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = pal.main; ctx.font = '900 30px ' + FONT; ctx.textBaseline = 'top';
+      ctx.fillText('LG U+ 도매·판매점', 64, 66);
+      ctx.fillStyle = '#777'; ctx.font = '700 26px ' + FONT;
+      ctx.textBaseline = 'alphabetic';
+      ctx.fillText(seg.icon + ' ' + seg.label + ' SEG', 64, 132);
+      var bw2 = ctx.measureText(badge).width;
+      ctx.font = '900 30px ' + FONT; bw2 = ctx.measureText(badge).width + 56;
+      fillRound(ctx, 64, 188, bw2, 60, 30, pal.main);
+      ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(badge, 64 + bw2 / 2, 219);
+      ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+      var hc = fitText(ctx, title, '900', 104, 62, W - 128, 3);
+      ctx.fillStyle = pal.ink; ctx.font = '900 ' + hc.size + 'px ' + FONT;
+      var yc = 292;
+      hc.lines.forEach(function (ln) { ctx.fillText(ln, 64, yc); yc += Math.round(hc.size * 1.16); });
+      ctx.fillStyle = pal.main2; fillRound(ctx, 64, yc + 8, 170, 14, 7, pal.main2);
+      yc += 56;
+      ctx.textBaseline = 'middle';
+      benefits.forEach(function (t) {
+        ctx.fillStyle = pal.main; ctx.beginPath(); ctx.arc(82, yc + 20, 12, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = pal.ink; ctx.font = '800 36px ' + FONT;
+        ctx.fillText(truncateLine(ctx, t, W - 180), 112, yc + 21);
+        yc += 66;
+      });
+      var bandH = 216;
+      var bandY = H - bandH;
+      var bg2 = ctx.createLinearGradient(0, bandY, W, H);
+      bg2.addColorStop(0, pal.dark); bg2.addColorStop(1, pal.main);
+      ctx.fillStyle = bg2; ctx.fillRect(0, bandY, W, bandH);
+      ctx.fillStyle = '#fff'; ctx.font = '900 42px ' + FONT; ctx.textBaseline = 'top';
+      ctx.fillText(storeName, 64, bandY + 34);
+      ctx.font = '800 34px ' + FONT; ctx.fillText(phone, 64, bandY + 92);
+      ctx.fillStyle = 'rgba(255,255,255,.82)'; ctx.font = '600 24px ' + FONT;
+      ctx.fillText(truncateLine(ctx, addr, W - 128), 64, bandY + 146);
+      if (handle) { ctx.textAlign = 'right'; ctx.font = '800 28px ' + FONT; ctx.fillText('@' + handle.replace(/^@/, ''), W - 64, bandY + 92); ctx.textAlign = 'left'; }
+      return;
+    }
+
+    if (template === 'split') {
+      var splitY = Math.round(H * 0.58);
+      var g1 = ctx.createLinearGradient(0, 0, W, splitY);
+      g1.addColorStop(0, pal.main2); g1.addColorStop(1, pal.main);
+      ctx.fillStyle = g1; ctx.fillRect(0, 0, W, splitY);
+      ctx.fillStyle = 'rgba(255,255,255,.10)';
+      ctx.beginPath(); ctx.arc(W - 80, 60, 260, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(80, splitY - 20, 180, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,.94)'; ctx.font = '900 28px ' + FONT; ctx.textBaseline = 'top';
+      ctx.fillText('LG U+ 도매·판매점 · ' + seg.label, 64, 64);
+      drawTopBadge(150);
+      ctx.textBaseline = 'top';
+      var hs = fitText(ctx, title, '900', 100, 58, W - 128, 3);
+      ctx.fillStyle = '#ffffff'; ctx.font = '900 ' + hs.size + 'px ' + FONT;
+      var ys = 246;
+      hs.lines.forEach(function (ln) { ctx.fillText(ln, 64, ys); ys += Math.round(hs.size * 1.15); });
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, splitY, W, H - splitY);
+      var yb = splitY + 46; ctx.textBaseline = 'middle';
+      benefits.forEach(function (t) {
+        ctx.fillStyle = pal.main; ctx.beginPath(); ctx.arc(82, yb + 20, 13, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#ffffff'; ctx.font = '900 22px ' + FONT; ctx.textAlign = 'center';
+        ctx.fillText('✓', 82, yb + 21); ctx.textAlign = 'left';
+        ctx.fillStyle = pal.ink; ctx.font = '800 36px ' + FONT;
+        ctx.fillText(truncateLine(ctx, t, W - 180), 112, yb + 21);
+        yb += 60;
+      });
+      var cardY = H - 206;
+      fillRound(ctx, 48, cardY, W - 96, 166, 26, pal.soft);
+      ctx.fillStyle = pal.ink; ctx.font = '900 38px ' + FONT; ctx.textBaseline = 'top';
+      ctx.fillText(storeName, 80, cardY + 24);
+      ctx.fillStyle = pal.main; ctx.font = '900 36px ' + FONT;
+      ctx.fillText(phone, 80, cardY + 76);
+      ctx.fillStyle = '#6c6675'; ctx.font = '600 23px ' + FONT;
+      ctx.fillText(truncateLine(ctx, addr, W - 320), 80, cardY + 122);
+      if (handle) { ctx.textAlign = 'right'; ctx.fillStyle = pal.main; ctx.font = '800 27px ' + FONT; ctx.fillText('@' + handle.replace(/^@/, ''), W - 80, cardY + 80); ctx.textAlign = 'left'; }
+      return;
+    }
+
+    /* bold (기본) — 컬러 풀배경 */
+    var g = ctx.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, pal.main2); g.addColorStop(0.55, pal.main); g.addColorStop(1, pal.dark);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = 'rgba(255,255,255,.12)';
+    ctx.beginPath(); ctx.arc(W - 60, 40, 300, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(40, H - 260, 240, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,.22)'; ctx.lineWidth = 22;
+    ctx.beginPath(); ctx.arc(W - 40, H - 220, 160, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,.95)'; ctx.font = '900 28px ' + FONT; ctx.textBaseline = 'top';
+    ctx.fillText('LG U+ 도매·판매점', 64, 60);
+    ctx.textAlign = 'right'; ctx.fillText(seg.label + ' SEG', W - 64, 60); ctx.textAlign = 'left';
+    drawTopBadge(126);
+    ctx.textBaseline = 'top';
+    var hb = fitText(ctx, title, '900', 108, 62, W - 128, 3);
+    ctx.fillStyle = '#ffffff'; ctx.font = '900 ' + hb.size + 'px ' + FONT;
+    var yt = 228;
+    hb.lines.forEach(function (ln) { ctx.fillText(ln, 64, yt); yt += Math.round(hb.size * 1.15); });
+    yt += 26; ctx.textBaseline = 'middle';
+    benefits.forEach(function (t) {
+      ctx.fillStyle = 'rgba(255,255,255,.22)'; ctx.beginPath(); ctx.arc(82, yt + 19, 13, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#ffffff'; ctx.font = '900 22px ' + FONT; ctx.textAlign = 'center';
+      ctx.fillText('✓', 82, yt + 20); ctx.textAlign = 'left';
+      ctx.fillStyle = '#ffffff'; ctx.font = '800 35px ' + FONT;
+      ctx.fillText(truncateLine(ctx, t, W - 180), 112, yt + 20);
+      yt += 60;
+    });
+    var cardYb = H - 262;
+    fillRound(ctx, 48, cardYb, W - 96, 196, 28, '#ffffff');
+    ctx.fillStyle = pal.ink; ctx.font = '900 42px ' + FONT; ctx.textBaseline = 'top';
+    ctx.fillText(storeName, 80, cardYb + 26);
+    ctx.fillStyle = pal.main; ctx.font = '900 38px ' + FONT;
+    ctx.fillText(phone, 80, cardYb + 84);
+    ctx.fillStyle = '#6c6675'; ctx.font = '600 24px ' + FONT;
+    ctx.fillText(truncateLine(ctx, addr, W - 320), 80, cardYb + 136);
+    if (handle) { ctx.textAlign = 'right'; ctx.fillStyle = pal.main; ctx.font = '800 28px ' + FONT; ctx.fillText('@' + handle.replace(/^@/, ''), W - 80, cardYb + 90); ctx.textAlign = 'left'; }
+  }
+
+  function drawPromo() {
+    if ($('viewPromo') && $('viewPromo').hidden) return;
+    if (state.promoMode === 'pop') drawPop(); else drawInsta();
+    if (state.promoMode === 'insta') updateCaptionBox();
+  }
+
+  function updateCaptionBox() {
+    var box = $('instaCaption');
+    if (box) box.value = buildCaption();
+  }
+  function buildCaption() {
+    var p = PROMO_PRESETS[state.segment] || PROMO_PRESETS.smb;
+    var badge = val('instaBadge', p.instaBadge);
+    var title = val('instaTitle', p.instaTitle);
+    var benefits = benefitLines('instaBenefits', 3);
+    if (!benefits.length) benefits = p.instaBenefits.split('\n');
+    var storeName = val('instaStore', (state.store && state.store.name) || '강남 핸드폰 성지');
+    var phone = val('instaPhone', '02-1234-5678');
+    var addr = val('instaAddr', (state.store && state.store.address) || '서울 강남구 테헤란로 101');
+    var handle = val('instaHandle', '');
+    var district = (addr.match(/([가-힣]+구)/) || [])[1] || '서울';
+    var tags = ['#LG유플러스', '#' + storeName.replace(/\s+/g, ''), '#' + district + '통신'];
+    (p.tags || []).forEach(function (t) { if (tags.indexOf(t) === -1) tags.push(t); });
+    var lines = [];
+    lines.push('[' + badge + '] ' + title);
+    benefits.forEach(function (b) { lines.push('✔ ' + b); });
+    lines.push('');
+    lines.push('📍 ' + storeName + ' · ' + addr);
+    lines.push('📞 ' + phone + (handle ? '  |  @' + handle.replace(/^@/, '') : ''));
+    lines.push('');
+    lines.push(tags.join(' '));
+    return lines.join('\n');
+  }
+
+  function downloadCanvas(canvas, filename) {
+    if (canvas.toBlob) {
+      canvas.toBlob(function (blob) {
+        if (!blob) { toast('이미지를 만들지 못했습니다'); return; }
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url; a.download = filename;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+        toast(filename + ' 저장을 시작했습니다');
+      }, 'image/png');
+    } else {
+      var a = document.createElement('a');
+      a.href = canvas.toDataURL('image/png'); a.download = filename;
+      document.body.appendChild(a); a.click(); a.remove();
+    }
+  }
+  function printCanvas(canvas) {
+    var dataUrl = canvas.toDataURL('image/png');
+    var w = window.open('', '_blank');
+    if (!w) { toast('팝업이 차단되었습니다. 브라우저 팝업 허용 후 다시 시도해 주세요'); return; }
+    w.document.write('<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>POP 전단 인쇄</title>' +
+      '<style>@page{size:A4 portrait;margin:0}html,body{margin:0;padding:0}img{width:100%;display:block}</style></head>' +
+      '<body><img alt="POP 전단" src="' + dataUrl + '"></body></html>');
+    w.document.close();
+    w.focus();
+    setTimeout(function () { try { w.print(); } catch (e) {} }, 250);
+  }
+  function buildPopPrompt() {
+    var seg = segOf(state.segment);
+    var storeName = val('popStore', '강남 핸드폰 성지');
+    var badge = val('popBadge', '');
+    var title = val('popTitle', '');
+    var sub = val('popSub', '');
+    var benefits = benefitLines('popBenefits', 4).join(' / ');
+    return [
+      '당신은 LG유플러스 도매·판매점 매장의 POP 전단 카피라이터입니다.',
+      '아래 정보로 A4 세로 POP 전단에 바로 넣을 수 있는 짧고 강한 한국어 문구 5세트를 만들어 주세요.',
+      '- 세그먼트: ' + seg.label + ' (' + seg.desc + ')',
+      '- 매장명: ' + storeName,
+      '- 강조 배지: ' + badge,
+      '- 메인 헤드라인(현재): ' + title,
+      '- 서브 문구(현재): ' + sub,
+      '- 혜택/안내: ' + benefits,
+      '',
+      '각 세트는 아래 형식으로 번호를 붙여 출력해 주세요.',
+      '1. 헤드라인(8~16자) / 서브카피(2줄 이내) / 강조 배지(6~12자) / 행동 유도 한 줄',
+      '2. ... (5세트)',
+      '과장·허위 표현은 쓰지 말고, 고객이 매장에 방문해 상담하고 싶어지는 현실적인 문구로 써 주세요.'
+    ].join('\n');
+  }
+
+  $('popPromptBtn').addEventListener('click', function () {
+    copyText(buildPopPrompt(), '무료 AI용 추가 문구 프롬프트를 복사했습니다');
+  });
+  $('popPngBtn').addEventListener('click', function () {
+    drawPop();
+    downloadCanvas($('popCanvas'), 'POP_전단_' + (state.segment) + '_' + localDate(new Date()) + '.png');
+  });
+  $('popPrintBtn').addEventListener('click', function () { drawPop(); printCanvas($('popCanvas')); });
+  $('instaPngBtn').addEventListener('click', function () {
+    drawInsta();
+    downloadCanvas($('instaCanvas'), '인스타_홍보물_' + state.instaRatio + '_' + state.segment + '_' + localDate(new Date()) + '.png');
+  });
+  $('instaCaptionBtn').addEventListener('click', function () {
+    copyText(buildCaption(), '추천 캡션과 해시태그를 복사했습니다');
+  });
+  $('instaHashtagBtn').addEventListener('click', function () {
+    var cap = buildCaption();
+    var idx = cap.lastIndexOf('\n');
+    copyText(idx >= 0 ? cap.slice(idx + 1) : cap, '해시태그를 복사했습니다');
+  });
+  $('popPresetBtn').addEventListener('click', function () { applyPromoPreset(state.segment, true); toast('세그먼트 기본 문구를 넣었습니다'); });
+  $('instaPresetBtn').addEventListener('click', function () { applyPromoPreset(state.segment, true); toast('세그먼트 기본 문구를 넣었습니다'); });
+
+  document.querySelectorAll('#promoMode .mode-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.promoMode = btn.dataset.promo;
+      document.querySelectorAll('#promoMode .mode-btn').forEach(function (b) {
+        var on = b === btn; b.classList.toggle('is-on', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      var pop = state.promoMode === 'pop';
+      $('popForm').hidden = !pop;
+      $('instaForm').hidden = pop;
+      $('popPreviewWrap').hidden = !pop;
+      $('instaPreviewWrap').hidden = pop;
+      drawPromo();
+    });
+  });
+  document.querySelectorAll('#instaRatioGroup .mode-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.instaRatio = btn.dataset.ratio;
+      document.querySelectorAll('#instaRatioGroup .mode-btn').forEach(function (b) { b.classList.toggle('is-on', b === btn); });
+      drawInsta();
+      updateCaptionBox();
+    });
+  });
+  ['popBadge', 'popTitle', 'popSub', 'popBenefits', 'popStore', 'popPhone', 'popAddr', 'popTheme'].forEach(function (id) {
+    $(id).addEventListener('input', drawPop);
+    $(id).addEventListener('change', drawPop);
+  });
+  ['instaBadge', 'instaTitle', 'instaBenefits', 'instaStore', 'instaPhone', 'instaAddr', 'instaHandle', 'instaTemplate', 'instaTheme'].forEach(function (id) {
+    $(id).addEventListener('input', function () { drawInsta(); updateCaptionBox(); });
+    $(id).addEventListener('change', function () { drawInsta(); updateCaptionBox(); });
+  });
+
+  /* =========================================================
+     18~24개월 차 기변 대상 관리
+     ========================================================= */
+  function localDate(d) {
+    var p = function (n) { return n < 10 ? '0' + n : '' + n; };
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+  }
+  function parseDateOnly(s) {
+    if (!s) return null;
+    var t = String(s).trim();
+    var m = t.match(/^(\d{4})[.\-\/년\s]+(\d{1,2})[.\-\/월\s]+(\d{1,2})/);
+    if (!m) m = t.match(/^(\d{4})(\d{2})(\d{2})$/);
+    if (!m) return null;
+    var y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+    if (mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+    var dt = new Date(y, mo - 1, d);
+    if (dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== d) return null;
+    return y + '-' + String(mo).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+  }
+  function normalizeSegmentValue(v, fallback) {
+    var s = String(v || '').trim().toLowerCase();
+    if (!s) return fallback || 'smb';
+    if (s.indexOf('키즈') >= 0 || s.indexOf('kid') >= 0 || s.indexOf('아동') >= 0) return 'kids';
+    if (s.indexOf('외국') >= 0 || s.indexOf('다문화') >= 0 || s.indexOf('foreign') >= 0) return 'foreign';
+    if (s.indexOf('소상공') >= 0 || s.indexOf('법인') >= 0 || s.indexOf('smb') >= 0) return 'smb';
+    return fallback || 'smb';
+  }
+  function normalizeRenewStatus(v) {
+    var s = String(v || '').trim();
+    if (s === 'notified' || s.indexOf('안내') >= 0) return 'notified';
+    if (s === 'booked' || s.indexOf('예약') >= 0) return 'booked';
+    return 'none';
+  }
+
+  function renewInfo(t) {
+    return SegData._renewalInfo(t, new Date());
+  }
+  function loadRenewalData() {
+    var now = new Date();
+    $('renewBase').innerHTML = '기준일 <b>' + localDate(now) + '</b> · 개통일 기준 18~24개월 차 고객을 자동으로 골라 연락 상태를 관리합니다.';
+    Promise.all([SegData.getRenewalTargets(), SegData.loadRenewalContacts()]).then(function (res) {
+      state.renewal.targets = res[0] || [];
+      state.renewal.contacts = res[1] || {};
+      renderRenewal();
+    });
+  }
+  function renewStatusOf(id) {
+    var c = state.renewal.contacts[id];
+    return c ? c.status : 'none';
+  }
+  function filteredRenewTargets() {
+    var r = state.renewal;
+    return r.targets.map(function (t) { return { t: t, info: renewInfo(t) }; }).filter(function (x) {
+      if (!x.info || !x.info.inWindow) return false;
+      if (r.seg && x.t.segment !== r.seg) return false;
+      if (r.status && renewStatusOf(x.t.id) !== r.status) return false;
+      if (r.month) {
+        if (r.month === '18-19' && !(x.info.months >= 18 && x.info.months <= 19)) return false;
+        if (r.month === '20-21' && !(x.info.months >= 20 && x.info.months <= 21)) return false;
+        if (r.month === '22-23' && !(x.info.months >= 22 && x.info.months <= 23)) return false;
+        if (r.month === '24' && x.info.months !== 24) return false;
+      }
+      if (r.dday) {
+        if (r.dday === '30' && !(x.info.dday >= 0 && x.info.dday <= 30)) return false;
+        if (r.dday === '60' && !(x.info.dday >= 0 && x.info.dday <= 60)) return false;
+        if (r.dday === 'passed' && !(x.info.dday < 0)) return false;
+      }
+      return true;
+    }).sort(function (a, b) { return a.info.dday - b.info.dday; });
+  }
+  function ddayLabel(dday) {
+    if (dday > 0) return 'D-' + dday;
+    if (dday < 0) return 'D+' + (-dday);
+    return 'D-DAY';
+  }
+  function renewMessage(t, info, kind) {
+    var storeName = (state.store && state.store.name) || '강남 핸드폰 성지';
+    var honor = t.segment === 'kids' ? '원장님' : (t.segment === 'foreign' ? '대표님' : '담당자님');
+    var device = t.device || '단말기';
+    var plan = t.plan || '요금제';
+    var lines = t.lines ? t.lines + '회선' : '회선';
+    if (kind === 'call') {
+      return t.name + ' ' + honor + ', LG유플러스 ' + storeName + '입니다. ' + (t.openedAt || '') + '에 개통하신 ' + device + ' ' + lines + '이 이제 ' + info.months + '개월 차라 재약정·기변 혜택을 안내드리려고 연락드렸습니다. 잠깐 통화 가능하실까요?';
+    }
+    return '[' + storeName + '] ' + t.name + ' ' + honor + ', 안녕하세요. ' + (t.openedAt || '') + ' 개통하신 ' + device + '(' + plan + ')가 이제 ' + info.months + '개월 차로 기기변경·재약정 시점이 다가왔습니다. ' + lines + ' 그대로 재약정하시면 월 요금 절감 상담이 가능합니다. 방문 또는 통화 가능하신 시간을 알려주세요.';
+  }
+
+  function renderRenewal() {
+    var all = state.renewal.targets.map(function (t) { return { t: t, info: renewInfo(t) }; }).filter(function (x) { return x.info; });
+    var inWin = all.filter(function (x) { return x.info.inWindow; });
+    var dueSoon = inWin.filter(function (x) { return x.info.dday >= 0 && x.info.dday <= 30; });
+    var notified = inWin.filter(function (x) { return renewStatusOf(x.t.id) === 'notified'; });
+    var booked = inWin.filter(function (x) { return renewStatusOf(x.t.id) === 'booked'; });
+    $('renewKpi').innerHTML = [
+      { lbl: '18~24개월 대상', num: inWin.length, sub: '등록 ' + all.length + '건 중' },
+      { lbl: '30일 내 도래', num: dueSoon.length, sub: 'D-30 이내' },
+      { lbl: '안내완료', num: notified.length, sub: '연락 완료' },
+      { lbl: '예약확정', num: booked.length, sub: '방문·통화 예약' }
+    ].map(function (k) {
+      return '<div class="summary-card"><div class="num">' + k.num + '</div><div class="lbl">' + k.lbl + '</div><div class="muted small">' + k.sub + '</div></div>';
+    }).join('');
+
+    var outEarly = all.filter(function (x) { return x.info.months < 18; }).length;
+    var outLate = all.filter(function (x) { return x.info.months > 24; }).length;
+    $('renewScopeNote').textContent = '18~24개월 차 ' + inWin.length + '곳 표시 · 범위 밖 제외 ' + (outEarly + outLate) + '곳 (18개월 미만 ' + outEarly + ', 24개월 초과 ' + outLate + ')';
+
+    var list = filteredRenewTargets();
+    $('renewEmpty').hidden = list.length > 0;
+    $('renewList').innerHTML = list.map(function (x) {
+      var t = x.t, info = x.info;
+      var seg = segOf(t.segment);
+      var st = renewStatusOf(t.id);
+      var contactRec = state.renewal.contacts[t.id] || {};
+      var urgency = info.dday < 0 ? 'urgent' : (info.dday <= 30 ? 'soon' : 'later');
+      return '<li class="renew-item card" data-renew-id="' + esc(t.id) + '">' +
+        '<div class="renew-top">' +
+          '<div class="renew-title"><b>' + esc(t.name) + '</b>' +
+            '<span class="seg-badge ' + t.segment + ' tiny">' + esc(seg.short) + '</span>' +
+            '<span class="renew-month">' + info.months + '개월 차</span></div>' +
+          '<span class="dday-badge ' + urgency + '">' + ddayLabel(info.dday) + ' · ' + info.dueDate + '</span>' +
+        '</div>' +
+        '<div class="renew-meta">개통일 ' + esc(t.openedAt) + (t.device ? ' · ' + esc(t.device) : '') + (t.plan ? ' · ' + esc(t.plan) : '') + (t.lines ? ' · ' + esc(t.lines) + '회선' : '') + '</div>' +
+        '<div class="renew-meta">' + (t.contact ? '연락처 ' + esc(t.contact) : '연락처 미등록') + (t.address ? ' · ' + esc(t.address) : '') + '</div>' +
+        '<div class="renew-status-row" role="group" aria-label="연락 상태">' +
+          SegData.RENEWAL_STATUSES.map(function (s) {
+            return '<button type="button" class="status-btn' + (st === s.key ? ' is-on' : '') + '" data-renew-status="' + s.key + '" data-id="' + esc(t.id) + '">' + esc(s.label) + '</button>';
+          }).join('') +
+        '</div>' +
+        '<div class="renew-actions">' +
+          '<button type="button" class="btn-mini is-accent" data-renew-sms="' + esc(t.id) + '">기변 안내 문자 복사</button>' +
+          '<button type="button" class="btn-mini" data-renew-call="' + esc(t.id) + '">전화 멘트 복사</button>' +
+          '<input type="text" class="renew-memo" data-renew-memo="' + esc(t.id) + '" placeholder="메모 (예: 1/3 재통화 약속)" value="' + esc(contactRec.memo || '') + '" aria-label="연락 메모">' +
+        '</div>' +
+      '</li>';
+    }).join('');
+
+    $('renewList').querySelectorAll('[data-renew-status]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var id = btn.dataset.id, status = btn.dataset.renewStatus;
+        var rec = state.renewal.contacts[id] || {};
+        SegData.saveRenewalContact(id, status, rec.memo || '').then(function () {
+          state.renewal.contacts[id] = { status: status, memo: rec.memo || '', updatedAt: new Date().toISOString() };
+          renderRenewal();
+          toast(btn.closest('.renew-item').querySelector('b').textContent + ' · ' + renewalStatusLabel(status) + ' 저장됨');
+        });
+      });
+    });
+    $('renewList').querySelectorAll('[data-renew-sms]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var x = list.filter(function (y) { return y.t.id === btn.dataset.renewSms; })[0];
+        if (x) copyText(renewMessage(x.t, x.info, 'sms'), x.t.name + ' · 기변 안내 문자를 복사했습니다');
+      });
+    });
+    $('renewList').querySelectorAll('[data-renew-call]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var x = list.filter(function (y) { return y.t.id === btn.dataset.renewCall; })[0];
+        if (x) copyText(renewMessage(x.t, x.info, 'call'), x.t.name + ' · 전화 멘트를 복사했습니다');
+      });
+    });
+    $('renewList').querySelectorAll('[data-renew-memo]').forEach(function (inp) {
+      inp.addEventListener('change', function () {
+        var id = inp.dataset.renewMemo;
+        var rec = state.renewal.contacts[id] || {};
+        var status = rec.status || 'none';
+        SegData.saveRenewalContact(id, status, inp.value.trim()).then(function () {
+          state.renewal.contacts[id] = { status: status, memo: inp.value.trim(), updatedAt: new Date().toISOString() };
+          toast('메모를 저장했습니다');
+        });
+      });
+    });
+    renderRenewalMap(inWin);
+  }
+
+  function renderRenewalMap(inWin) {
+    var R = 10000, size = 320, cx = size / 2, cy = size / 2;
+    var scale = (size / 2 - 18) / R;
+    var pinned = inWin.filter(function (x) { return x.t.dx != null && x.t.dy != null && Math.hypot(x.t.dx, x.t.dy) <= R; });
+    var parts = [];
+    parts.push('<svg viewBox="0 0 ' + size + ' ' + size + '" role="img" aria-label="기변 대상 위치 지도">');
+    parts.push('<rect width="' + size + '" height="' + size + '" fill="var(--map-bg)"/>');
+    [1, 2, 3].forEach(function (i) {
+      parts.push('<circle cx="' + cx + '" cy="' + cy + '" r="' + ((R * i / 3) * scale).toFixed(1) + '" fill="none" stroke="var(--line)" stroke-dasharray="4 5"/>');
+    });
+    parts.push('<line x1="0" y1="' + cy + '" x2="' + size + '" y2="' + cy + '" stroke="var(--map-road)" stroke-width="12"/>');
+    parts.push('<line x1="' + cx + '" y1="0" x2="' + cx + '" y2="' + size + '" stroke="var(--map-road)" stroke-width="12"/>');
+    pinned.forEach(function (x) {
+      var px = cx + x.t.dx * scale, py = cy - x.t.dy * scale;
+      var color = CAT_SEG_COLOR[x.t.segment] || '#e6007e';
+      parts.push('<g class="pin" data-renew-pin="' + esc(x.t.id) + '">' +
+        '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="12" fill="transparent"/>' +
+        '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="7" fill="' + color + '" stroke="var(--map-halo)" stroke-width="2.2"/>' +
+        '<title>' + esc(x.t.name) + ' · ' + x.info.months + '개월 차</title></g>');
+    });
+    parts.push('<circle cx="' + cx + '" cy="' + cy + '" r="9" fill="#e6007e" stroke="var(--map-halo)" stroke-width="3"/>');
+    parts.push('<text x="' + cx + '" y="' + (cy + 24) + '" font-size="10.5" font-weight="900" text-anchor="middle" fill="var(--map-label)" stroke="var(--map-halo)" stroke-width="3" paint-order="stroke">우리 판매점</text>');
+    parts.push('</svg>');
+    $('renewMap').innerHTML = parts.join('');
+    $('renewMapCount').textContent = '지도 표시 ' + pinned.length + ' / ' + inWin.length + '곳';
+  }
+
+  ['renewSeg', 'renewMonth', 'renewDday'].forEach(function (id) {
+    $(id).addEventListener('change', function () {
+      state.renewal.seg = $('renewSeg').value;
+      state.renewal.month = $('renewMonth').value;
+      state.renewal.dday = $('renewDday').value;
+      renderRenewal();
+    });
+  });
+  document.querySelectorAll('#renewStatusFilter .chip').forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      document.querySelectorAll('#renewStatusFilter .chip').forEach(function (c) { c.classList.toggle('is-on', c === chip); });
+      state.renewal.status = chip.dataset.rstatus;
+      renderRenewal();
+    });
+  });
+
+  /* ---------- CSV 공통 파서 (개통실적 업로드용) ---------- */
+  function parseCsvText(text) {
+    var rows = [], row = [], cur = '', inQ = false, i = 0;
+    text = String(text || '').replace(/^\uFEFF/, '');
+    while (i < text.length) {
+      var ch = text[i];
+      if (inQ) {
+        if (ch === '"') {
+          if (text[i + 1] === '"') { cur += '"'; i += 2; continue; }
+          inQ = false; i++; continue;
+        }
+        cur += ch; i++; continue;
+      }
+      if (ch === '"') { inQ = true; i++; continue; }
+      if (ch === ',') { row.push(cur); cur = ''; i++; continue; }
+      if (ch === '\r') { i++; continue; }
+      if (ch === '\n') { row.push(cur); cur = ''; rows.push(row); row = []; i++; continue; }
+      cur += ch; i++;
+    }
+    if (cur.length || row.length) { row.push(cur); rows.push(row); }
+    return rows.filter(function (r) { return r.some(function (c) { return String(c).trim() !== ''; }); });
+  }
+  function decodeCsvBuffer(buf) {
+    try { return new TextDecoder('utf-8', { fatal: true }).decode(buf); }
+    catch (e) { try { return new TextDecoder('euc-kr').decode(buf); } catch (e2) { return new TextDecoder('utf-8').decode(buf); } }
+  }
+  function readCsvFile(file) {
+    if (file.arrayBuffer) return file.arrayBuffer().then(function (b) { return decodeCsvBuffer(b); });
+    return new Promise(function (resolve, reject) {
+      var fr = new FileReader();
+      fr.onload = function () { resolve(String(fr.result || '')); };
+      fr.onerror = function () { reject(new Error('파일을 읽지 못했습니다')); };
+      fr.readAsText(file, 'utf-8');
+    });
+  }
+  function normHeader(s) { return String(s || '').replace(/^\uFEFF/, '').replace(/\s+/g, '').replace(/[()_\-\[\]]/g, '').toLowerCase(); }
+
+  function parseRenewalCsv(text) {
+    var rows = parseCsvText(text);
+    if (!rows.length) return { rows: [], errors: ['파일이 비어 있습니다.'] };
+    var header = rows[0].map(normHeader);
+    var ALIASES = {
+      name: ['고객명', '법인명', '업체명', '상호', '거래처명', '고객사', '상호명'],
+      segment: ['세그먼트', 'seg', '구분', '분류'],
+      openedAt: ['개통일', '개통일자', '개통날짜', '가입일', '가입일자'],
+      device: ['단말기', '기기', '단말기명', '모델', '모델명'],
+      plan: ['요금제', '요금제명', '상품'],
+      lines: ['회선수', '회선', '건수', '수량'],
+      storeName: ['담당판매점', '판매점', '판매점명'],
+      contact: ['연락처', '전화', '전화번호', '대표번호'],
+      memo: ['메모', '비고'],
+      address: ['주소', '사업장주소'],
+      dx: ['동쪽거리m', '동쪽거리', 'dx', 'x'],
+      dy: ['북쪽거리m', '북쪽거리', 'dy', 'y']
+    };
+    var idx = {};
+    Object.keys(ALIASES).forEach(function (key) {
+      idx[key] = -1;
+      for (var c = 0; c < header.length; c++) {
+        if (ALIASES[key].indexOf(header[c]) >= 0) { idx[key] = c; break; }
+      }
+    });
+    if (idx.name < 0) return { rows: [], errors: ['「고객명」 또는 「법인명」 항목을 찾지 못했습니다. 첫 줄을 항목 이름으로 맞춰 주세요.'] };
+    if (idx.openedAt < 0) return { rows: [], errors: ['「개통일」 항목을 찾지 못했습니다. 첫 줄을 항목 이름으로 맞춰 주세요.'] };
+    var out = [], errors = [];
+    for (var r = 1; r < rows.length; r++) {
+      var cells = rows[r];
+      var get = function (k) { return idx[k] >= 0 ? String(cells[idx[k]] == null ? '' : cells[idx[k]]).trim() : ''; };
+      var name = get('name');
+      if (!name) { errors.push((r + 1) + '행: 고객명이 비어 있어 건너뜁니다.'); continue; }
+      var opened = parseDateOnly(get('openedAt'));
+      if (!opened) { errors.push((r + 1) + '행: 개통일「' + get('openedAt') + '」을 날짜로 읽지 못해 건너뜁니다.'); continue; }
+      var dx = parseFloat(get('dx').replace(/[^0-9.\-]/g, ''));
+      var dy = parseFloat(get('dy').replace(/[^0-9.\-]/g, ''));
+      out.push({
+        id: 'csv-rn-' + (r + 1) + '-' + name.length,
+        name: name,
+        segment: normalizeSegmentValue(get('segment'), 'smb'),
+        openedAt: opened,
+        device: get('device'),
+        plan: get('plan'),
+        lines: Number(get('lines').replace(/[^0-9]/g, '')) || 1,
+        storeName: get('storeName'),
+        contact: get('contact'),
+        address: get('address'),
+        dx: isNaN(dx) ? null : dx,
+        dy: isNaN(dy) ? null : dy,
+        memo: get('memo')
+      });
+    }
+    return { rows: out, errors: errors };
+  }
+
+  $('renewalUploadBtn').addEventListener('click', function () { $('renewalCsv').click(); });
+  $('renewalCsv').addEventListener('change', function () {
+    var file = $('renewalCsv').files && $('renewalCsv').files[0];
+    if (!file) return;
+    readCsvFile(file).then(function (text) {
+      var parsed = parseRenewalCsv(text);
+      if (!parsed.rows.length) {
+        toast('반영할 행이 없습니다. ' + (parsed.errors[0] || 'CSV 항목 이름을 확인해 주세요'));
+        $('renewalCsv').value = '';
+        return;
+      }
+      SegData.getRenewalTargets().then(function (existing) {
+        var merged = existing.slice();
+        var added = 0, updated = 0;
+        parsed.rows.forEach(function (n) {
+          var hit = merged.filter(function (x) { return x.name === n.name && x.openedAt === n.openedAt; })[0];
+          if (hit) {
+            Object.keys(n).forEach(function (k) { if (n[k] !== '' && n[k] != null) hit[k] = n[k]; });
+            updated++;
+          } else { merged.push(n); added++; }
+        });
+        try { localStorage.setItem(SegData.STORAGE_KEYS.targets, JSON.stringify(merged)); } catch (e) {}
+        toast('개통실적 CSV 반영: 신규 ' + added + '건 · 갱신 ' + updated + '건' + (parsed.errors.length ? ' (건너뜀 ' + parsed.errors.length + '행)' : ''));
+        $('renewalCsv').value = '';
+        loadRenewalData();
+      });
+    }).catch(function () { toast('CSV 파일을 읽지 못했습니다'); });
+  });
+  $('renewalSampleBtn').addEventListener('click', function () {
+    var rows = [
+      ['고객명', '세그먼트', '개통일', '단말기', '요금제', '회선수', '담당판매점', '연락처', '메모', '주소', '동쪽거리(m)', '북쪽거리(m)'],
+      ['예시법인', '소상공인·법인', '2025-02-10', '갤럭시 S25', '법인 100GB', '5', '강남 핸드폰 성지', '02-0000-0000', '새 CSV 양식 예시', '서울 강남구 테헤란로 100', '350', '-120'],
+      ['해맑은어린이집', '키즈', '2025-03-05', '아이패드', '키즈 55', '3', '강남 핸드폰 성지', '02-0000-0001', '', '서울 강남구 테헤란로1길 18', '-170', '150']
+    ];
+    var csv = '\uFEFF' + rows.map(function (r) {
+      return r.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(',');
+    }).join('\r\n');
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    a.download = '개통실적_기변대상_샘플양식.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1500);
+    toast('샘플 CSV 양식을 내려받습니다');
   });
 
   /* ---------- 초기화 ---------- */
   var inited = false;
-  function initApp() {
+  function initApp(session) {
     if (inited) return;
     inited = true;
-    SegData.getStore().then(function (store) { var el = $('storeName'); el.textContent = store.name + (store.posCode ? ' · ' + store.posCode : ''); });
+    var loginId = session && session.accountId && session.accountId !== 'demo' ? session.accountId : null;
+    SegData.getStore(loginId).then(function (store) {
+      state.store = store;
+      var el = $('storeName');
+      el.textContent = store.name + (store.posCode ? ' · ' + store.posCode : '');
+      if (store.org || store.agency) {
+        el.title = [store.name, store.posCode, store.org, store.agency, store.agencyType].filter(Boolean).join(' · ');
+      }
+      el.setAttribute('data-store', store.name);
+      /* 홍보물 기본 매장 정보 */
+      ['popStore', 'instaStore'].forEach(function (id) { if ($(id) && !$(id).value) $(id).value = store.name; });
+      ['popPhone', 'instaPhone'].forEach(function (id) { if ($(id) && !$(id).value) $(id).value = '02-1234-5678'; });
+      ['popAddr', 'instaAddr'].forEach(function (id) { if ($(id) && !$(id).value) $(id).value = store.address || '서울 강남구 테헤란로 101'; });
+    });
     SegData.loadStatuses().then(function (s) {
       state.statuses = s || {};
       renderCategoryFilter();
@@ -909,7 +2831,11 @@ ul{margin:0;padding:0;list-style:none}
       state.posts = posts;
       renderBoard();
     });
+    applyPromoPreset('smb', true);
+    renderComparison();
+    loadRenewalData();
   }
+  restoreSession();
 })();
 
 </script>
