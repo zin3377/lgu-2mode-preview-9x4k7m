@@ -14,9 +14,9 @@
 })();
 </script>
 <title>LG유플러스 도매·판매점 SEG 공략</title>
-<meta name="description" content="판매점 인근 소상공인·소규모법인·키즈·외국인 SEG 공략 웹앱. 고객 DB·개인정보를 수집하지 않습니다.">
+<meta name="description" content="판매점 인근 소상공인·소규모법인·키즈·외국인 SEG 공략 웹앱 미리보기. 입력·CSV 데이터는 현재 브라우저에만 저장될 수 있습니다.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e6007e'/%3E%3Ctext x='32' y='42' font-size='26' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='white'%3EU+%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="seg.css?v=20261218a">
+<link rel="stylesheet" href="seg.css?v=20261218b">
 </head>
 <body>
 
@@ -39,10 +39,9 @@
       <button type="button" id="demoBtn" class="btn-ghost">체험 모드로 둘러보기</button>
     </form>
     <p class="login-note">프로토타입이라 실제 인증은 아직 연결되지 않았습니다.
-      정식 버전에서는 서버 인증으로 교체되며, 추후 판매점주별 계정 발급으로 확장됩니다.<br>
-      샘플 계정: <b>seg-gangnam</b> / <b>1234</b> (강남 핸드폰 성지 · 어떤 아이디·비밀번호든 통과)</p>
-    <p class="login-note">고객 DB·개인정보는 수집하지 않습니다.</p>
-    <p class="login-note admin-note">운영·관리 담당자용: <a class="admin-link" href="../admin.html">2안 풀세팅 관리자 콘솔 미리보기 →</a></p>
+      정식 버전에서는 서버 인증으로 교체되며, 추후 판매점주별 계정 발급으로 확장됩니다.</p>
+    <p class="login-note">서버로 고객 DB·개인정보를 수집하지 않습니다. 입력·CSV 데이터는 이 브라우저에만 저장될 수 있으니 공용 기기에서는 실제 개인정보를 넣지 마세요.</p>
+    <p class="login-note admin-note">운영·관리 담당자용: <a class="admin-link" href="../admin.html">무인증 공개 관리자 화면 미리보기(시연용) →</a></p>
   </div>
 </section>
 
@@ -72,7 +71,7 @@
       </div>
     </div>
   </header>
-  <div class="sample-banner">판매점 5곳은 실제 판매점리스트(2026-12-14)에서 발췌했습니다. 주변 업체·정책 자료·비교표는 서울 기준 샘플입니다.</div>
+  <div class="sample-banner">판매점·주변 업체·정책 자료·비교표는 모두 시연용 가상 샘플입니다. 주변 업체는 서울 가상 샘플 120곳입니다.</div>
 
   <main class="wrap">
     <!-- 2. 인근 밀도 대시보드 -->
@@ -133,8 +132,8 @@
       <div class="progress-wrap" aria-label="공략 진행률"><div id="progressBar" class="progress-bar"></div></div>
       <p id="progressText" class="muted small"></p>
       <div id="statusSummary" class="summary-grid"></div>
-      <p class="muted">업체를 눌러 상태를 바꾸면 이 기기에 저장됩니다.
-        정식 버전에서는 직영·대리점·연구소팀과 공유됩니다.</p>
+      <p class="muted">업체를 눌러 상태를 바꾸면 이 브라우저에 저장됩니다.
+        현재 기록은 같은 브라우저 임시 저장에만 남고 다른 기기와 공유되지 않습니다.</p>
       <ul id="statusList" class="biz-list"></ul>
     </section>
 
@@ -157,16 +156,16 @@
           <div id="popForm">
             <h3>POP 전단 만들기 <span class="muted small">A4 세로 · 인쇄·비치용</span></h3>
             <label>강조 배지
-              <input id="popBadge" type="text" maxlength="24" placeholder="예: 소상공인·법인 기변 특가">
+              <input id="popBadge" type="text" maxlength="24" placeholder="예: 소상공인·법인 상담 안내 (샘플)">
             </label>
             <label>메인 헤드라인
               <input id="popTitle" type="text" maxlength="46" placeholder="예: 매장 인터넷+전화+CCTV 한 번에">
             </label>
             <label>서브 문구
-              <input id="popSub" type="text" maxlength="70" placeholder="예: 12월 방문 상담 시 결합 할인 + 사은품">
+              <input id="popSub" type="text" maxlength="70" placeholder="예: 방문 상담 시 요금·결합 조건 확인">
             </label>
-            <label>혜택 · 안내 (한 줄에 하나씩, 최대 4줄)
-              <textarea id="popBenefits" rows="4" placeholder="매장 인터넷 결합 시 월 요금 절감&#10;법인 휴대폰 회선 묶음 할인&#10;CCTV 설치·구독 상담 가능"></textarea>
+            <label>안내 문구 (한 줄에 하나씩, 최대 4줄 · 확정 혜택 아님)
+              <textarea id="popBenefits" rows="4" placeholder="매장 인터넷·대표전화 상담&#10;법인 휴대폰 회선 조건 확인&#10;CCTV 설치 가능 여부 상담"></textarea>
             </label>
             <div class="form-cols">
               <label>매장명
@@ -177,7 +176,7 @@
               </label>
             </div>
             <label>매장 위치 (주소)
-              <input id="popAddr" type="text" maxlength="60" placeholder="서울 강남구 테헤란로 101">
+              <input id="popAddr" type="text" maxlength="60" placeholder="서울 강남구 샘플로 1 (가상 주소)">
             </label>
             <label>컬러 테마
               <select id="popTheme">
@@ -203,19 +202,19 @@
             </div>
             <label>템플릿
               <select id="instaTemplate">
-                <option value="bold">혜택 강조형 (컬러 풀배경)</option>
+                <option value="bold">문구 강조형 (컬러 풀배경)</option>
                 <option value="clean">화이트 카드형</option>
                 <option value="split">반반 컬러형</option>
               </select>
             </label>
             <label>강조 배지
-              <input id="instaBadge" type="text" maxlength="24" placeholder="예: 이번 주 한정">
+              <input id="instaBadge" type="text" maxlength="24" placeholder="예: 상담 안내">
             </label>
             <label>헤드라인
-              <input id="instaTitle" type="text" maxlength="40" placeholder="예: 법인 기변 최대 지원">
+              <input id="instaTitle" type="text" maxlength="40" placeholder="예: 법인 기변 조건 확인">
             </label>
-            <label>서브 · 혜택 (한 줄에 하나씩, 최대 3줄)
-              <textarea id="instaBenefits" rows="3" placeholder="법인 휴대폰 5회선 이상 결합 할인&#10;매장 인터넷 · CCTV 동시 상담&#10;방문 상담 시 사은품 증정"></textarea>
+            <label>서브 · 안내 (한 줄에 하나씩, 최대 3줄 · 확정 혜택 아님)
+              <textarea id="instaBenefits" rows="3" placeholder="법인 휴대폰 회선 조건 확인&#10;매장 인터넷 · CCTV 동시 상담&#10;실제 요금·혜택은 상담 시 확인"></textarea>
             </label>
             <div class="form-cols">
               <label>매장명
@@ -226,7 +225,7 @@
               </label>
             </div>
             <label>매장 위치 (주소)
-              <input id="instaAddr" type="text" maxlength="60" placeholder="서울 강남구 테헤란로 101">
+              <input id="instaAddr" type="text" maxlength="60" placeholder="서울 강남구 샘플로 1 (가상 주소)">
             </label>
             <label>인스타 계정 (선택)
               <input id="instaHandle" type="text" maxlength="30" placeholder="예: gangnam_uplus">
@@ -347,21 +346,21 @@
       </div>
     </section>
 
-    <!-- 6. 교육·정책 자료실 (SK·KT·알뜰폰 대비 비교표) -->
+    <!-- 6. 교육·정책 자료실 (통신 상담 항목 예시) -->
     <section id="viewBoard" class="view" aria-label="교육·정책 자료" hidden>
       <h2 class="view-title">교육·정책 자료실</h2>
 
-      <div class="card cmp-card" aria-label="SK·KT·알뜰폰 대비 LG U+ 강점 비교">
+      <div class="card cmp-card" aria-label="통신 상담 항목 예시">
         <div class="cmp-head">
           <div>
-            <h3>SK·KT·알뜰폰 대비 LG U+ 강점 비교 <span class="sample-badge">샘플</span></h3>
-            <p class="muted small">2027년 3대 SEG별 현장 비교표와 바로 쓰는 상담 멘트입니다.</p>
+            <h3>통신 상담 항목 예시 <span class="sample-badge">샘플</span></h3>
+            <p class="muted small">2027년 3대 SEG별 상담 항목 예시입니다. 확정 정책·경쟁사 비교가 아니며, 실제 조건은 상담 시 확인해야 합니다.</p>
           </div>
           <div class="filter-row cmp-tabs" id="cmpTabs" role="group" aria-label="비교표 세그먼트"></div>
         </div>
         <div class="table-wrap"><table class="cmp-table" id="cmpTable"></table></div>
         <div class="cmp-script">
-          <div class="cmp-script-head"><b>바로 쓰는 상담 멘트</b>
+          <div class="cmp-script-head"><b>상담 멘트 예시 (샘플)</b>
             <button type="button" id="cmpCopyBtn" class="btn-small">상담 멘트 복사</button></div>
           <p id="cmpScript"></p>
         </div>
@@ -381,7 +380,7 @@
     </section>
 
     <footer class="foot">
-      고객 DB·개인정보를 수집하지 않습니다. 공략 메모에 고객 개인정보를 입력하지 마세요.
+      서버로 고객 DB·개인정보를 수집하지 않습니다. 입력·CSV 데이터는 현재 브라우저 localStorage에 저장될 수 있습니다. 공용 PC에서는 실제 개인정보를 넣지 말고, 사용 후 브라우저 사이트 데이터를 삭제하세요.
     </footer>
   </main>
 
@@ -422,7 +421,7 @@
 
 <div id="toast" class="toast" role="status" hidden></div>
 
-<script src="data.js?v=20261218a"></script>
-<script src="seg.js?v=20261218a"></script>
+<script src="data.js?v=20261218b"></script>
+<script src="seg.js?v=20261218b"></script>
 </body>
 </html>

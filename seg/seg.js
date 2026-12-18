@@ -295,7 +295,7 @@
   function outreachText(biz, kind) {
     var seg = segOf(state.segment);
     var tpl = SegData.getOutreach(state.segment);
-    var storeName = (state.store && state.store.name) || '강남 핸드폰 성지';
+    var storeName = (state.store && state.store.name) || '샘플판매점 A (강남)';
     var raw = kind === 'call' ? tpl.call : tpl.sms;
     return raw
       .replace(/\{name\}/g, biz.name)
@@ -673,33 +673,33 @@
   };
   var PROMO_PRESETS = {
     smb: {
-      popBadge: '소상공인·법인 기변 특가',
+      popBadge: '소상공인·법인 상담 안내 (샘플)',
       popTitle: '매장 인터넷+대표전화+CCTV 한 번에',
-      popSub: '12월 방문 상담 시 결합 할인 + 설치 지원',
-      popBenefits: '매장 인터넷 결합 시 월 요금 절감\n법인 휴대폰 회선 묶음 할인\nCCTV 설치·구독 상담 가능\n소상공인 맞춤 결합 설계',
-      instaBadge: '12월 한정',
-      instaTitle: '사장님 매장 통신비, 한 번에 줄이세요',
-      instaBenefits: '매장 인터넷 + 대표전화 + CCTV 결합\n법인 휴대폰 회선 묶음 할인\n방문 상담 시 설치 지원',
+      popSub: '방문 상담 시 요금·결합·설치 조건 확인 (샘플 문구)',
+      popBenefits: '매장 인터넷·대표전화 상담\n법인 휴대폰 회선 조건 확인\nCCTV 설치 가능 여부 상담\n실제 요금·혜택은 상담 시 확인',
+      instaBadge: '상담 안내 (샘플)',
+      instaTitle: '사장님 매장 통신 조건, 한 번에 확인하세요',
+      instaBenefits: '매장 인터넷 + 대표전화 + CCTV 상담\n법인 휴대폰 회선 조건 확인\n실제 요금·혜택은 상담 시 확인',
       tags: ['#소상공인', '#소규모법인', '#사업자휴대폰', '#법인요금제', '#매장인터넷']
     },
     kids: {
-      popBadge: '키즈 상권 특별 혜택',
+      popBadge: '키즈 상권 상담 안내 (샘플)',
       popTitle: '키즈 요금제·위치 확인·가족 결합 한 번에',
-      popSub: '학원·어린이집·학부모님께 드리는 12월 맞춤 안내',
-      popBenefits: '키즈 전용 요금제 + 키즈폰 라인업\n키즈폰 위치 확인·안심 알림\n학부모 회선 가족 결합 할인\n원내 인터넷·CCTV 상담 가능',
-      instaBadge: '학부모 필독',
-      instaTitle: '우리 아이 첫 폰, 키즈 요금제로 시작하세요',
-      instaBenefits: '키즈 전용 요금제 · 키즈폰 위치 확인\n학부모 회선 가족 결합 할인\n원내 인터넷 · CCTV 함께 상담',
+      popSub: '학원·어린이집·학부모님 상담 안내 (샘플 문구)',
+      popBenefits: '키즈 요금제·단말 조건 확인\n위치 확인 기능 제공 범위 확인\n가족 결합 가능 여부 확인\n원내 인터넷·CCTV 상담',
+      instaBadge: '학부모 상담 안내',
+      instaTitle: '우리 아이 첫 폰, 요금제 조건부터 확인하세요',
+      instaBenefits: '키즈 요금제 · 위치 확인 기능 확인\n가족 결합 가능 여부 확인\n원내 인터넷 · CCTV 함께 상담',
       tags: ['#키즈폰', '#키즈요금제', '#학부모필독', '#어린이집', '#학원']
     },
     foreign: {
-      popBadge: '외국인 근로자 단체 가입',
-      popTitle: '외국인 전용 요금제·국제전화·다국어 안내',
-      popSub: '사업장 단체 가입 시 월 일괄 청구까지 지원',
-      popBenefits: '외국인 전용·선불 요금제 안내\n무료 국제전화·모국 로밍 혜택\n영어·중국어·베트남어 안내 자료\n사업장 단위 단체 가입·월 일괄 청구',
-      instaBadge: '외국인 근로자 환영',
-      instaTitle: '외국인 전용 요금제와 국제전화 혜택을 한 번에',
-      instaBenefits: '외국인 전용 · 선불 요금제 상담\n무료 국제전화 · 모국 로밍 패스\n사업장 단체 가입 · 월 일괄 청구',
+      popBadge: '외국인 근로자 상담 안내 (샘플)',
+      popTitle: '외국인 요금제·국제전화·안내 언어 확인',
+      popSub: '사업장 단체 가입 가능 여부·청구 방식 확인',
+      popBenefits: '요금제 가입 조건 확인\n국제전화·로밍 요금 확인\n안내 가능 언어 확인\n단체 가입 가능 여부·청구 방식 확인',
+      instaBadge: '외국인 근로자 상담 안내',
+      instaTitle: '외국인 요금제와 국제전화 요금을 한 번에 확인',
+      instaBenefits: '요금제 가입 조건 상담\n국제전화 · 로밍 요금 확인\n단체 가입 가능 여부 확인',
       tags: ['#외국인요금제', '#외국인근로자', '#다문화', '#국제전화', '#LG유플러스']
     }
   };
@@ -798,9 +798,9 @@
     var W = canvas.width, H = canvas.height;
     var seg = segOf(state.segment);
     var pal = resolvePalette(val('popTheme', 'auto'), state.segment);
-    var storeName = val('popStore', (state.store && state.store.name) || '강남 핸드폰 성지');
+    var storeName = val('popStore', (state.store && state.store.name) || '샘플판매점 A (강남)');
     var phone = val('popPhone', '02-1234-5678');
-    var addr = val('popAddr', (state.store && state.store.address) || '서울 강남구 테헤란로 101');
+    var addr = val('popAddr', (state.store && state.store.address) || '서울 강남구 샘플로 1 (가상 주소)');
     var badge = val('popBadge', PROMO_PRESETS[state.segment].popBadge);
     var title = val('popTitle', PROMO_PRESETS[state.segment].popTitle);
     var sub = val('popSub', PROMO_PRESETS[state.segment].popSub);
@@ -864,7 +864,7 @@
       y += 28;
     }
 
-    /* 혜택 카드 (최대 4줄) */
+    /* 안내 문구 카드 (최대 4줄) */
     var bottomY = 1436;
     var startY = Math.max(y, 830);
     var maxPer = Math.floor((bottomY - startY - 36) / Math.max(benefits.length, 1));
@@ -913,9 +913,9 @@
     var seg = segOf(state.segment);
     var pal = resolvePalette(val('instaTheme', 'auto'), state.segment);
     var template = val('instaTemplate', 'bold');
-    var storeName = val('instaStore', (state.store && state.store.name) || '강남 핸드폰 성지');
+    var storeName = val('instaStore', (state.store && state.store.name) || '샘플판매점 A (강남)');
     var phone = val('instaPhone', '02-1234-5678');
-    var addr = val('instaAddr', (state.store && state.store.address) || '서울 강남구 테헤란로 101');
+    var addr = val('instaAddr', (state.store && state.store.address) || '서울 강남구 샘플로 1 (가상 주소)');
     var handle = val('instaHandle', '');
     var badge = val('instaBadge', PROMO_PRESETS[state.segment].instaBadge);
     var title = val('instaTitle', PROMO_PRESETS[state.segment].instaTitle);
@@ -1067,9 +1067,9 @@
     var title = val('instaTitle', p.instaTitle);
     var benefits = benefitLines('instaBenefits', 3);
     if (!benefits.length) benefits = p.instaBenefits.split('\n');
-    var storeName = val('instaStore', (state.store && state.store.name) || '강남 핸드폰 성지');
+    var storeName = val('instaStore', (state.store && state.store.name) || '샘플판매점 A (강남)');
     var phone = val('instaPhone', '02-1234-5678');
-    var addr = val('instaAddr', (state.store && state.store.address) || '서울 강남구 테헤란로 101');
+    var addr = val('instaAddr', (state.store && state.store.address) || '서울 강남구 샘플로 1 (가상 주소)');
     var handle = val('instaHandle', '');
     var district = (addr.match(/([가-힣]+구)/) || [])[1] || '서울';
     var tags = ['#LG유플러스', '#' + storeName.replace(/\s+/g, ''), '#' + district + '통신'];
@@ -1115,7 +1115,7 @@
   }
   function buildPopPrompt() {
     var seg = segOf(state.segment);
-    var storeName = val('popStore', '강남 핸드폰 성지');
+    var storeName = val('popStore', '샘플판매점 A (강남)');
     var badge = val('popBadge', '');
     var title = val('popTitle', '');
     var sub = val('popSub', '');
@@ -1128,7 +1128,7 @@
       '- 강조 배지: ' + badge,
       '- 메인 헤드라인(현재): ' + title,
       '- 서브 문구(현재): ' + sub,
-      '- 혜택/안내: ' + benefits,
+      '- 안내 문구(확정 혜택 아님): ' + benefits,
       '',
       '각 세트는 아래 형식으로 번호를 붙여 출력해 주세요.',
       '1. 헤드라인(8~16자) / 서브카피(2줄 이내) / 강조 배지(6~12자) / 행동 유도 한 줄',
@@ -1267,15 +1267,15 @@
     return 'D-DAY';
   }
   function renewMessage(t, info, kind) {
-    var storeName = (state.store && state.store.name) || '강남 핸드폰 성지';
+    var storeName = (state.store && state.store.name) || '샘플판매점 A (강남)';
     var honor = t.segment === 'kids' ? '원장님' : (t.segment === 'foreign' ? '대표님' : '담당자님');
     var device = t.device || '단말기';
     var plan = t.plan || '요금제';
     var lines = t.lines ? t.lines + '회선' : '회선';
     if (kind === 'call') {
-      return t.name + ' ' + honor + ', LG유플러스 ' + storeName + '입니다. ' + (t.openedAt || '') + '에 개통하신 ' + device + ' ' + lines + '이 이제 ' + info.months + '개월 차라 재약정·기변 혜택을 안내드리려고 연락드렸습니다. 잠깐 통화 가능하실까요?';
+      return '[샘플 문구·확정 정책 아님] ' + t.name + ' ' + honor + ', LG유플러스 ' + storeName + '입니다. ' + (t.openedAt || '') + '에 개통하신 ' + device + ' ' + lines + '이 이제 ' + info.months + '개월 차라 재약정·기변 조건을 확인해 안내드리려고 연락드렸습니다. 잠깐 통화 가능하실까요?';
     }
-    return '[' + storeName + '] ' + t.name + ' ' + honor + ', 안녕하세요. ' + (t.openedAt || '') + ' 개통하신 ' + device + '(' + plan + ')가 이제 ' + info.months + '개월 차로 기기변경·재약정 시점이 다가왔습니다. ' + lines + ' 그대로 재약정하시면 월 요금 절감 상담이 가능합니다. 방문 또는 통화 가능하신 시간을 알려주세요.';
+    return '[샘플 문구·확정 정책 아님] [' + storeName + '] ' + t.name + ' ' + honor + ', 안녕하세요. ' + (t.openedAt || '') + ' 개통하신 ' + device + '(' + plan + ')가 이제 ' + info.months + '개월 차로 기기변경·재약정 시점이 다가왔습니다. ' + lines + ' 재약정·기변 조건과 월 요금은 실제 정책 기준으로 확인해 안내드리겠습니다. 방문 또는 통화 가능하신 시간을 알려주세요.';
   }
 
   function renderRenewal() {
@@ -1531,8 +1531,8 @@
   $('renewalSampleBtn').addEventListener('click', function () {
     var rows = [
       ['고객명', '세그먼트', '개통일', '단말기', '요금제', '회선수', '담당판매점', '연락처', '메모', '주소', '동쪽거리(m)', '북쪽거리(m)'],
-      ['예시법인', '소상공인·법인', '2025-02-10', '갤럭시 S25', '법인 100GB', '5', '강남 핸드폰 성지', '02-0000-0000', '새 CSV 양식 예시', '서울 강남구 테헤란로 100', '350', '-120'],
-      ['해맑은어린이집', '키즈', '2025-03-05', '아이패드', '키즈 55', '3', '강남 핸드폰 성지', '02-0000-0001', '', '서울 강남구 테헤란로1길 18', '-170', '150']
+      ['예시법인', '소상공인·법인', '2025-02-10', '갤럭시 S25', '법인 100GB', '5', '샘플판매점 A (강남)', '02-0000-0000', '새 CSV 양식 예시', '서울 강남구 테헤란로 100', '350', '-120'],
+      ['해맑은어린이집', '키즈', '2025-03-05', '아이패드', '키즈 55', '3', '샘플판매점 A (강남)', '02-0000-0001', '', '서울 강남구 테헤란로1길 18', '-170', '150']
     ];
     var csv = '\uFEFF' + rows.map(function (r) {
       return r.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(',');
@@ -1562,7 +1562,7 @@
       /* 홍보물 기본 매장 정보 */
       ['popStore', 'instaStore'].forEach(function (id) { if ($(id) && !$(id).value) $(id).value = store.name; });
       ['popPhone', 'instaPhone'].forEach(function (id) { if ($(id) && !$(id).value) $(id).value = '02-1234-5678'; });
-      ['popAddr', 'instaAddr'].forEach(function (id) { if ($(id) && !$(id).value) $(id).value = store.address || '서울 강남구 테헤란로 101'; });
+      ['popAddr', 'instaAddr'].forEach(function (id) { if ($(id) && !$(id).value) $(id).value = store.address || '서울 강남구 샘플로 1 (가상 주소)'; });
     });
     SegData.loadStatuses().then(function (s) {
       state.statuses = s || {};

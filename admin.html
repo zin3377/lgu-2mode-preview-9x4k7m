@@ -13,11 +13,11 @@
   } catch (e) { document.documentElement.setAttribute('data-theme', 'light'); }
 })();
 </script>
-<title>2안 풀세팅 관리자 콘솔 · LG유플러스 도매·판매점 SEG 공략</title>
-<meta name="description" content="도매·판매점 SEG 공략 2안(풀세팅) 관리자 콘솔 미리보기. 판매점 계정·주변 업체·자료실을 관리하는 프로토타입입니다.">
+<title>무인증 공개 관리자 화면 미리보기 · LG유플러스 도매·판매점 SEG 공략</title>
+<meta name="description" content="도매·판매점 SEG 공략 무인증 공개 관리자 화면 미리보기. 시연용 가상 데이터와 같은 브라우저 임시 저장을 사용하는 프로토타입입니다.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e6007e'/%3E%3Ctext x='32' y='42' font-size='26' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='white'%3EU+%3C/text%3E%3C/svg%3E">
 <style>
-/* 2안 풀세팅 관리자 콘솔 — index.html과 같은 색 변수·톤(Pretendard, 라이트/다크)을 쓴다. */
+/* 무인증 공개 관리자 화면 미리보기 — index.html과 같은 색 변수·톤(Pretendard, 라이트/다크)을 쓴다. */
 :root{
   --pink:#ff2d78; --pink-dark:#df0f5d; --pink-soft:#ffe6ef; --pink-line:#ffc9dc;
   --ink:#1b1b26; --ink-2:#3c3c4e; --muted:#787887; --line:#e9e9f0;
@@ -297,8 +297,8 @@ table.csv-tbl thead th{background:var(--card);position:sticky;top:0;font-size:11
     <div class="brand">
       <span class="brand-mark" aria-hidden="true">U+</span>
       <span class="brand-text">
-        <b>도매·판매점 SEG 공략 · 관리자 콘솔</b>
-        <small>2안 풀세팅 미리보기 · 도매연구소팀</small>
+        <b>도매·판매점 SEG 공략 · 관리자 화면 미리보기</b>
+        <small>무인증 공개 미리보기 · 시연용 가상 데이터</small>
       </span>
     </div>
     <div class="topbar-right">
@@ -308,32 +308,32 @@ table.csv-tbl thead th{background:var(--card);position:sticky;top:0;font-size:11
     </div>
   </div>
   <div class="notice">
-    <span><b>2안 풀세팅 관리자 콘솔 미리보기</b> (현재 저장은 이 브라우저 임시 체험용)</span>
+    <span><b>무인증 공개 미리보기(시연용)</b> — 실제 관리자 시스템이 아닙니다. 인증 없이 열리며, 저장은 이 브라우저 임시 저장에만 됩니다.</span>
     <button type="button" class="reset-btn" id="resetBtn">샘플로 되돌리기</button>
   </div>
 </header>
 
 <nav class="admin-nav" aria-label="관리자 화면">
   <div class="admin-nav-inner">
-    <button type="button" class="nav-btn is-on" data-view="viewAgg"><span class="nav-no">①</span> 전체 공략 현황</button>
+    <button type="button" class="nav-btn is-on" data-view="viewAgg"><span class="nav-no">①</span> 공략 현황 미리보기</button>
     <button type="button" class="nav-btn" data-view="viewStores"><span class="nav-no">②</span> 판매점 계정</button>
     <button type="button" class="nav-btn" data-view="viewBiz"><span class="nav-no">③</span> 주변 업체 데이터</button>
     <button type="button" class="nav-btn" data-view="viewBoard"><span class="nav-no">④</span> 교육·정책 자료실</button>
-    <button type="button" class="nav-btn" data-view="viewCsv"><span class="nav-no">⑤</span> 사내 PC CSV 업로드</button>
+    <button type="button" class="nav-btn" data-view="viewCsv"><span class="nav-no">⑤</span> CSV 업로드 미리보기</button>
   </div>
 </nav>
 
 <main class="wrap">
 
-  <!-- ① 전체 공략 현황 취합 -->
-  <section id="viewAgg" class="view" aria-label="전체 공략 현황 취합">
+  <!-- ① 공략 현황 미리보기 취합 -->
+  <section id="viewAgg" class="view" aria-label="공략 현황 미리보기 취합">
     <div class="sec-head">
       <div class="titles">
-        <h2>전체 공략 현황 취합</h2>
-        <p>판매점이 기록한 미접촉 · 방문 · 제안 · 개통을 한 화면에서 모아 봅니다.</p>
+        <h2>공략 현황 취합 미리보기</h2>
+        <p>같은 브라우저 임시 저장에 기록된 미접촉 · 방문 · 제안 · 개통을 한 화면에서 모아 보는 미리보기입니다. 다른 기기·판매점 기록은 모이지 않습니다.</p>
       </div>
       <div class="sec-actions">
-        <button type="button" class="btn" id="csvBtn">전체 CSV 취합 다운로드</button>
+        <button type="button" class="btn" id="csvBtn">이 브라우저 CSV 다운로드</button>
       </div>
     </div>
 
@@ -368,8 +368,7 @@ table.csv-tbl thead th{background:var(--card);position:sticky;top:0;font-size:11
       <p class="scroll-hint">좁은 화면에서는 표를 좌우로 밀어 전체 항목을 볼 수 있습니다.</p>
     </div>
 
-    <p class="hint">취합 값은 ③ 주변 업체 데이터에 기록된 업체별 공략 상태에서 바로 계산됩니다.
-      정식 버전에서는 판매점 앱이 서버로 보낸 기록을 실시간으로 모으고, CSV는 직영·대리점·연구소팀 보고용 양식으로 내려받게 됩니다.</p>
+    <p class="hint">취합 값은 같은 브라우저 임시 저장의 업체별 공략 상태에서 계산됩니다. 서버 실시간 취합이 아니며, 다른 PC·휴대폰·판매점과는 공유되지 않습니다.</p>
   </section>
 
   <!-- ② 판매점 계정·로그인 게이트 관리 -->
@@ -378,7 +377,7 @@ table.csv-tbl thead th{background:var(--card);position:sticky;top:0;font-size:11
       <div class="titles">
         <h2>판매점 계정 · 로그인 게이트 관리</h2>
         <p>판매점을 추가하고 접속을 승인하거나 중지합니다. 초기 접속코드는 재발급할 수 있습니다.</p>
-        <p class="hint">샘플 5곳은 2026-12-14 판매점리스트(전국 13,100행 · POS코드 기준 10,101곳)에서 서울 강남·서초·마포 5곳을 발췌한 실제 판매점입니다. POS코드·대리점·주소는 원본 값이고, 정식 버전에서는 전국 판매점을 일괄 등록합니다.</p>
+        <p class="hint">샘플 5곳은 모두 시연용 가상 판매점입니다. 실제 판매점명·주소·POS코드·대리점·조직 정보는 포함하지 않으며, 정식 버전에서는 서버 인증과 함께 실제 데이터를 별도로 연결해야 합니다.</p>
       </div>
     </div>
 
@@ -390,7 +389,7 @@ table.csv-tbl thead th{background:var(--card);position:sticky;top:0;font-size:11
             <input id="storeName" type="text" placeholder="예: 판매점명" autocomplete="off">
           </label>
           <label>로그인 아이디
-            <input id="storeLoginId" type="text" placeholder="예: seg-gangnam" autocomplete="off">
+            <input id="storeLoginId" type="text" placeholder="예: 가상 아이디" autocomplete="off">
           </label>
           <label>지역
             <input id="storeRegion" type="text" placeholder="예: 서울 강남구" autocomplete="off">
@@ -502,15 +501,15 @@ table.csv-tbl thead th{background:var(--card);position:sticky;top:0;font-size:11
     </div>
   </section>
 
-  <!-- ⑤ 사내 PC CSV 업로드 -->
-  <section id="viewCsv" class="view" aria-label="사내 PC CSV 업로드" hidden>
+  <!-- ⑤ CSV 업로드 미리보기 -->
+  <section id="viewCsv" class="view" aria-label="CSV 업로드 미리보기" hidden>
     <div class="sec-head">
       <div class="titles">
-        <h2>사내 PC CSV 업로드</h2>
-        <p>사내 PC에서 내려받은 판매점 · 대상점(주변 업체) · 개통실적 CSV 파일을 끌어다 놓거나 파일을 선택해 미리 확인한 뒤 바로 반영합니다.</p>
+        <h2>CSV 업로드 미리보기</h2>
+        <p>판매점 · 대상점(주변 업체) · 개통실적 CSV 파일을 끌어다 놓거나 파일을 선택해 미리 확인한 뒤 이 브라우저 임시 저장에만 반영합니다. 서버로 전송되지 않습니다.</p>
       </div>
     </div>
-    <p class="hint" style="margin:0 0 14px">CSV 안내: 첫 줄은 항목 이름으로 읽고, 인코딩은 UTF-8과 EUC-KR을 모두 지원합니다. 기존 서울 샘플은 지우지 않고 겹치는 항목만 갱신하며, CSV에 지역 값이 비어 있으면 기존 판매점의 지역을 그대로 유지합니다. 고객 주민번호 등 민감한 개인정보는 넣지 마세요.</p>
+    <p class="hint" style="margin:0 0 14px">CSV 안내: 첫 줄은 항목 이름으로 읽고, 인코딩은 UTF-8과 EUC-KR을 모두 지원합니다. 반영한 고객명·연락처·주소·메모는 현재 브라우저 localStorage에 평문으로 저장될 수 있습니다. 공용 PC에서는 실제 개인정보를 올리지 마세요. 삭제는 상단 샘플로 되돌리기와 브라우저 사이트 데이터 삭제로 합니다. 고객 주민번호 등 민감한 개인정보는 넣지 마세요.</p>
     <div class="csv-grid" id="csvGrid">
       <!-- ① 판매점 -->
       <article class="card pad csv-card" data-csv-type="stores">
@@ -570,12 +569,12 @@ table.csv-tbl thead th{background:var(--card);position:sticky;top:0;font-size:11
         </div>
       </article>
     </div>
-    <p class="hint">반영한 내용은 이 브라우저의 판매점 앱 화면(대시보드 · 기변 관리)에도 바로 보입니다. 잘못 반영했을 때는 상단의 <b>샘플로 되돌리기</b>로 초기화할 수 있습니다.</p>
+    <p class="hint">반영한 내용은 같은 브라우저의 판매점 앱 화면에만 보입니다. 다른 기기와 공유되지 않습니다. 잘못 반영했거나 실제 개인정보를 올렸다면 상단의 <b>샘플로 되돌리기</b>를 누르고 브라우저 사이트 데이터도 삭제하세요.</p>
   </section>
 
   <footer class="foot">
-    도매·판매점 SEG 공략 2안(풀세팅) 관리자 콘솔 미리보기 · 판매점 5곳은 실제 판매점리스트, 주변 업체는 가상 데이터 · 실제 서버·인증 연동 전<br>
-    저장은 이 브라우저에만 됩니다. 고객 DB·개인정보는 수집하지 않습니다.
+    도매·판매점 SEG 공략 관리자 화면 미리보기 · 무인증 공개 시연용 · 판매점·주변 업체 모두 가상 데이터 · 실제 서버·인증 연동 전<br>
+    저장은 이 브라우저 localStorage에만 됩니다. 서버로 수집하지 않지만, CSV로 올린 고객 정보는 이 브라우저에 평문 저장될 수 있습니다. 공용 PC에서는 실제 개인정보를 올리지 말고 사용 후 샘플로 되돌리기와 브라우저 사이트 데이터 삭제를 하세요.
   </footer>
 </main>
 
@@ -612,7 +611,7 @@ table.csv-tbl thead th{background:var(--card);position:sticky;top:0;font-size:11
 
 <div id="toast" class="toast" role="status" hidden></div>
 
-<script src="seg/data.js?v=20261218a"></script>
+<script src="seg/data.js?v=20261218b"></script>
 <script>
 (function () {
   'use strict';
@@ -652,25 +651,22 @@ table.csv-tbl thead th{background:var(--card);position:sticky;top:0;font-size:11
     targets: 'lguSeg.targets.v1'
   };
 
-  /* 샘플 판매점 5곳 — 2026-12-14 전국 판매점리스트(13,100행 · POS코드 기준 10,101곳)에서
-     서울 강남·서초·마포 5곳을 그대로 발췄다. 상호·주소·POS코드·조직·대리점·유형은 원본 값이고,
-     좌표는 주소를 카카오 지오코딩으로 변환해 확인했다(다섯 곳 모두 중복 없는 POS코드).
-     '강남 핸드폰 성지'는 seg/ 테스트 페이지(STORE)와 같은 계정(seg-gangnam / 1234)이다. */
+  /* 샘플 판매점 5곳 — 모두 시연용 가상 데이터다. 실제 판매점명·주소·코드·조직 정보는 포함하지 않는다. */
   var DEFAULT = {
     stores: [
-      { id: 'store-1', name: '강남 핸드폰 성지', loginId: 'seg-gangnam', region: '서울 강남구', code: '1234', state: 'approved', lastLogin: '2026-12-14 06:58', createdAt: '2026-11-24',
-        posCode: 'P397563', address: '서울특별시 강남구 테헤란로 101 1층 D-24호 (역삼동, 이즈타워)', org: '강북도매영업팀', agency: '(주)동원아이티', agencyCode: '313995', agencyType: '(모바일)창업지원3' },
-      { id: 'store-2', name: '헤이HEY', loginId: 'seg-hey', region: '서울 강남구', code: '2345', state: 'approved', lastLogin: '2026-12-13 21:14', createdAt: '2026-11-28',
-        posCode: 'P603600', address: '서울특별시 강남구 언주로 313 106동 1층 나호 (역삼동)', org: '강동도매영업팀', agency: '서울강동도매직영점', agencyCode: '372777', agencyType: '도매직영점' },
-      { id: 'store-3', name: '휴대폰아울렛 이수역점', loginId: 'seg-seocho', region: '서울 서초구', code: '3456', state: 'approved', lastLogin: '2026-12-13 19:02', createdAt: '2026-12-02',
-        posCode: 'P302853', address: '서울특별시 서초구 서초대로 14 1층 (방배동, 대주빌딩)', org: '강동도매영업팀', agency: '주식회사 드림엔아이', agencyCode: '311573', agencyType: '(모바일)창업지원3' },
-      { id: 'store-4', name: '스마트통신', loginId: 'seg-mapo', region: '서울 마포구', code: '4567', state: 'approved', lastLogin: '2026-12-12 15:40', createdAt: '2026-12-05',
-        posCode: 'P924735', address: '서울특별시 마포구 독막로 146 1층 (창전동)', org: '강북도매영업팀', agency: '서울남부도매직영점', agencyCode: '372776', agencyType: '도매직영점' },
-      { id: 'store-5', name: '합정 휴대폰성지 폰싼집', loginId: 'seg-hapjeong', region: '서울 마포구', code: '5678', state: 'paused', lastLogin: '2026-12-09 11:02', createdAt: '2026-12-08',
-        posCode: 'P871343', address: '서울특별시 마포구 양화로 45 물동 1층 119호 (서교동, 메세나폴리스)', org: '강동도매영업팀', agency: '드림엔아이투', agencyCode: '314940', agencyType: '(모바일)창업지원3' }
+      { id: 'store-1', name: '샘플판매점 A (강남)', loginId: 'demo-store-a', region: '서울 강남구', code: 'DEMO-0001', state: 'approved', lastLogin: '2026-12-14 06:58', createdAt: '2026-11-24',
+        posCode: 'SAMPLE-POS-01', address: '서울특별시 강남구 샘플로 1 (가상 주소)', org: '샘플조직 A', agency: '샘플대리점 A', agencyCode: 'SAMPLE-AG-01', agencyType: '샘플유형' },
+      { id: 'store-2', name: '샘플판매점 B (강남)', loginId: 'demo-store-b', region: '서울 강남구', code: 'DEMO-0002', state: 'approved', lastLogin: '2026-12-13 21:14', createdAt: '2026-11-28',
+        posCode: 'SAMPLE-POS-02', address: '서울특별시 강남구 샘플로 2 (가상 주소)', org: '샘플조직 B', agency: '샘플대리점 B', agencyCode: 'SAMPLE-AG-02', agencyType: '샘플유형' },
+      { id: 'store-3', name: '샘플판매점 C (서초)', loginId: 'demo-store-c', region: '서울 서초구', code: 'DEMO-0003', state: 'approved', lastLogin: '2026-12-13 19:02', createdAt: '2026-12-02',
+        posCode: 'SAMPLE-POS-03', address: '서울특별시 서초구 샘플로 3 (가상 주소)', org: '샘플조직 B', agency: '샘플대리점 C', agencyCode: 'SAMPLE-AG-03', agencyType: '샘플유형' },
+      { id: 'store-4', name: '샘플판매점 D (마포)', loginId: 'demo-store-d', region: '서울 마포구', code: 'DEMO-0004', state: 'approved', lastLogin: '2026-12-12 15:40', createdAt: '2026-12-05',
+        posCode: 'SAMPLE-POS-04', address: '서울특별시 마포구 샘플로 4 (가상 주소)', org: '샘플조직 A', agency: '샘플대리점 D', agencyCode: 'SAMPLE-AG-04', agencyType: '샘플유형' },
+      { id: 'store-5', name: '샘플판매점 E (마포)', loginId: 'demo-store-e', region: '서울 마포구', code: 'DEMO-0005', state: 'paused', lastLogin: '2026-12-09 11:02', createdAt: '2026-12-08',
+        posCode: 'SAMPLE-POS-05', address: '서울특별시 마포구 샘플로 5 (가상 주소)', org: '샘플조직 B', agency: '샘플대리점 E', agencyCode: 'SAMPLE-AG-05', agencyType: '샘플유형' }
     ],
     /* id는 seg/data.js 샘플 업체와 같은 번호를 써서, 앱에서 기록한 공략 상태가 그대로 모이게 했다.
-       2027년 3대 SEG(소상공인·소규모법인 / 키즈 / 외국인) 서울 샘플 118곳 전체를 기본으로 싣는다.
+       2027년 3대 SEG(소상공인·소규모법인 / 키즈 / 외국인) 서울 가상 샘플 120곳 전체를 기본으로 싣는다.
        앞선 biz-1~30의 담당 판매점·공략 상태는 기존 값을 유지했다. */
     businesses: (function () {
       var legacyStore = { 'biz-1': 'store-1', 'biz-2': 'store-1', 'biz-3': 'store-1', 'biz-4': 'store-1', 'biz-5': 'store-1', 'biz-6': 'store-1', 'biz-7': 'store-1', 'biz-8': 'store-1',
@@ -700,7 +696,7 @@ table.csv-tbl thead th{background:var(--card);position:sticky;top:0;font-size:11
       { id: 'post-2', kind: 'policy', segment: 'all', date: '2026-12-08', title: '[정책] 판매점 공략 상태 기록 기준', body: '미접촉 → 방문 → 제안 → 개통 순서로 기록합니다. 같은 업체를 여러 판매점이 중복 공략하지 않도록 상태 공유가 중요합니다. (샘플 내용)' }
     ],
     targets: (window.SegData && SegData._renewalSample) ? JSON.parse(JSON.stringify(SegData._renewalSample)) : [],
-    schemaVersion: 3
+    schemaVersion: 4
   };
 
   var $ = function (id) { return document.getElementById(id); };
@@ -779,7 +775,21 @@ table.csv-tbl thead th{background:var(--card);position:sticky;top:0;font-size:11
 
   function migrate(saved) {
     if (!saved || !saved.stores || !saved.businesses || !saved.posts) return saved;
-    if (saved.schemaVersion === 3) return saved;
+    if (saved.schemaVersion === 4) return saved;
+    if (saved.schemaVersion === 3) {
+      /* 공개 미리보기 정리: 기존 샘플 판매점(store-1~5)을 가상 데이터로 교체한다.
+         사용자가 추가한 판매점과 공략 기록은 유지한다. */
+      var sampleIds = { 'store-1': 1, 'store-2': 1, 'store-3': 1, 'store-4': 1, 'store-5': 1 };
+      var kept = saved.stores.filter(function (s) { return !sampleIds[s.id]; });
+      saved.stores = clone(DEFAULT.stores).concat(kept);
+      if (Array.isArray(saved.targets)) {
+        saved.targets.forEach(function (t) {
+          if (t && /^rn-/.test(t.id || '')) t.storeName = DEFAULT.stores[0].name;
+        });
+      }
+      saved.schemaVersion = 4;
+      return saved;
+    }
     /* 12-14~18 이전 저장본: 2027년 3대 SEG 새 샘플(키즈·외국인)과 기변 대상을 더한다.
        사용자가 고친 기존 업체·판매점·글은 건드리지 않는다. */
     var haveBiz = {};
@@ -799,7 +809,7 @@ table.csv-tbl thead th{background:var(--card);position:sticky;top:0;font-size:11
       var sharedTargets = readJSON(SHARED_KEYS.targets, null);
       saved.targets = (Array.isArray(sharedTargets) && sharedTargets.length) ? sharedTargets : clone(DEFAULT.targets);
     }
-    saved.schemaVersion = 3;
+    saved.schemaVersion = 4;
     return saved;
   }
 
@@ -977,7 +987,7 @@ table.csv-tbl thead th{background:var(--card);position:sticky;top:0;font-size:11
   function buildCsv() {
     var all = countsFor(db.businesses);
     var lines = [];
-    lines.push(csvLine(['2안 풀세팅 관리자 콘솔 · 전체 공략 현황 취합']));
+    lines.push(csvLine(['관리자 화면 미리보기 · 같은 브라우저 임시 저장 기반 공략 현황']));
     lines.push(csvLine(['기준 시각', stamp(), '판매점', db.stores.length + '곳', '업체', all.total + '건']));
     lines.push('');
     lines.push(csvLine(['판매점별 집계']));
@@ -1011,7 +1021,7 @@ table.csv-tbl thead th{background:var(--card);position:sticky;top:0;font-size:11
       a.click();
       a.remove();
       setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
-      toast('전체 취합 CSV를 내려받았습니다');
+      toast('이 브라우저 기준 CSV를 내려받았습니다');
     } catch (e) {
       toast('CSV를 만들지 못했습니다. 다시 시도해 주세요');
     }
@@ -1392,7 +1402,7 @@ table.csv-tbl thead th{background:var(--card);position:sticky;top:0;font-size:11
     }
   });
 
-  /* ---------- ⑤ 사내 PC CSV 업로드 ---------- */
+  /* ---------- ⑤ CSV 업로드 미리보기 ---------- */
   var csvState = { stores: null, biz: null, renewal: null };
 
   var CSV_SPECS = {
@@ -1412,8 +1422,8 @@ table.csv-tbl thead th{background:var(--card);position:sticky;top:0;font-size:11
       required: ['name'],
       sampleHeader: ['판매점명', '로그인아이디', '지역', 'POS코드', '주소', '대리점', '소속조직', '대리점유형', '접속코드', '상태'],
       sampleRows: [
-        ['강남 핸드폰 성지', 'seg-gangnam', '', 'P397563', '서울특별시 강남구 테헤란로 101 1층 D-24호 (역삼동, 이즈타워)', '(주)동원아이티', '강북도매영업팀', '(모바일)창업지원3', '1234', '승인'],
-        ['신규 테스트 판매점', 'seg-test', '서울 강남구', 'P999001', '서울특별시 강남구 테헤란로 200', '(주)테스트', '강북도매영업팀', '(모바일)창업지원3', 'TEST-0001', '승인']
+        ['샘플판매점 A (강남)', 'demo-store-a', '', 'SAMPLE-POS-01', '서울특별시 강남구 샘플로 1 (가상 주소)', '샘플대리점 A', '샘플조직 A', '샘플유형', 'DEMO-0001', '승인'],
+        ['신규 가상 판매점', 'demo-store-new', '서울 강남구', 'SAMPLE-POS-99', '서울특별시 강남구 샘플로 99 (가상 주소)', '샘플대리점', '샘플조직', '샘플유형', 'DEMO-0099', '승인']
       ],
       previewCols: [
         { label: '판매점명', get: function (r) { return r.name; } },
@@ -1438,8 +1448,8 @@ table.csv-tbl thead th{background:var(--card);position:sticky;top:0;font-size:11
       required: ['name'],
       sampleHeader: ['업체명', '세그먼트', '업종', '주소', '담당판매점', '공략상태', '동쪽거리(m)', '북쪽거리(m)'],
       sampleRows: [
-        ['리틀별영어학원', '키즈', '학원·교육', '서울 강남구 테헤란로 118', '강남 핸드폰 성지', '미접촉', '', ''],
-        ['신규 외국인 마트', '외국인', '외국인 식당·마트', '서울 강남구 테헤란로 300', '강남 핸드폰 성지', '미접촉', '420', '-260']
+        ['리틀별영어학원', '키즈', '학원·교육', '서울 강남구 테헤란로 118', '샘플판매점 A (강남)', '미접촉', '', ''],
+        ['신규 외국인 마트', '외국인', '외국인 식당·마트', '서울 강남구 테헤란로 300', '샘플판매점 A (강남)', '미접촉', '420', '-260']
       ],
       previewCols: [
         { label: '업체명', get: function (r) { return r.name; } },
@@ -1468,8 +1478,8 @@ table.csv-tbl thead th{background:var(--card);position:sticky;top:0;font-size:11
       required: ['name', 'openedAt'],
       sampleHeader: ['고객명', '세그먼트', '개통일', '단말기', '요금제', '회선수', '담당판매점', '연락처', '연락상태', '메모', '주소', '동쪽거리(m)', '북쪽거리(m)'],
       sampleRows: [
-        ['예시법인', '소상공인·법인', '2025-02-10', '갤럭시 S25', '법인 100GB', '5', '강남 핸드폰 성지', '02-0000-0000', '미연락', '새 CSV 양식 예시', '서울 강남구 테헤란로 100', '350', '-120'],
-        ['해맑은어린이집', '키즈', '2025-03-05', '아이패드', '키즈 55', '3', '강남 핸드폰 성지', '02-0000-0001', '', '', '서울 강남구 테헤란로1길 18', '-170', '150']
+        ['예시법인', '소상공인·법인', '2025-02-10', '갤럭시 S25', '법인 100GB', '5', '샘플판매점 A (강남)', '02-0000-0000', '미연락', '새 CSV 양식 예시', '서울 강남구 테헤란로 100', '350', '-120'],
+        ['해맑은어린이집', '키즈', '2025-03-05', '아이패드', '키즈 55', '3', '샘플판매점 A (강남)', '02-0000-0001', '', '', '서울 강남구 테헤란로1길 18', '-170', '150']
       ],
       previewCols: [
         { label: '고객명', get: function (r) { return r.name; } },
@@ -1881,8 +1891,15 @@ table.csv-tbl thead th{background:var(--card);position:sticky;top:0;font-size:11
 
   /* ---------- 샘플 초기화 ---------- */
   $('resetBtn').addEventListener('click', function () {
-    if (!window.confirm('이 브라우저에 저장한 판매점·업체·자료 수정을 모두 지우고 샘플 상태로 되돌릴까요?')) return;
-    try { localStorage.removeItem(ADMIN_KEY); } catch (e) {}
+    if (!window.confirm('이 브라우저에 저장한 판매점·업체·자료·CSV 반영·공략 기록을 모두 지우고 가상 샘플 상태로 되돌릴까요?')) return;
+    try {
+      localStorage.removeItem(ADMIN_KEY);
+      localStorage.removeItem(SHARED_KEYS.businesses);
+      localStorage.removeItem(SHARED_KEYS.stores);
+      localStorage.removeItem(SHARED_KEYS.targets);
+      localStorage.removeItem(STATUS_KEY);
+      localStorage.removeItem('lguSeg.renewalContact.v1');
+    } catch (e) {}
     db = clone(DEFAULT);
     save();
     closeBizModal();

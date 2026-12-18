@@ -7,7 +7,7 @@
  *   SegData.getStore(loginId?)            -> Promise<{id,name,address,posCode,...}>
  *   SegData.getBusinesses(radiusM)        -> Promise<Business[]>  // 반경 내 주변 업체
  *   SegData.getBoard()                    -> Promise<Post[]>      // 교육·정책 자료
- *   SegData.getComparison(segment)        -> {title, rows, script} // SK·KT·알뜰폰 대비 비교표
+ *   SegData.getComparison(segment)        -> {title, rows, script} // 통신 상담 항목 예시(샘플)
  *   SegData.getOutreach(segment)          -> {sms, call}           // 문자·전화 멘트 기본 문구
  *   SegData.getRenewalTargets()           -> Promise<Target[]>     // 18~24개월 차 기변 대상
  *   SegData.saveStatus(bizId, status, memo)          -> Promise<void>
@@ -20,19 +20,11 @@
  *   dx,dy: 판매점 기준 동/북 방향 미터 오프셋 (지도 표시용. 실연동 시 주소 기반으로 계산해 채우면 된다)
  * Post: {id,kind:'edu'|'policy',segment:'smb'|'kids'|'foreign'|'all',title,date,body}
  *
- * 판매점 정보(STORE)는 계약 전 샘플 적용분이다. 2026-12-14 전국 판매점리스트
- * (13,100행 · POS코드 기준 10,101곳)에서 서울 강남·서초·마포 5곳을 발췌해
- * 그중 1곳(강남)을 이 화면의 접속 판매점으로 쓴다. 나머지 4곳은 관리자
- * 콘솔(admin.html)의 판매점 계정 목록에 들어 있다.
- *   P397563 강남 핸드폰 성지 / 테헤란로 101 (역삼동) / 강북도매영업팀 · (주)동원아이티
- *   P603600 헤이HEY / 언주로 313 (역삼동) / 강동도매영업팀 · 서울강동도매직영점
- *   P302853 휴대폰아울렛 이수역점 / 서초대로 14 (방배동) / 강동도매영업팀 · 주식회사 드림엔아이
- *   P924735 스마트통신 / 독막로 146 (창전동) / 강북도매영업팀 · 서울남부도매직영점
- *   P871343 합정 휴대폰성지 폰싼집 / 양화로 45 (서교동) / 강동도매영업팀 · 드림엔아이투
+ * 판매점 정보(STORE)는 계약 전 시연용 가상 데이터다. 실제 판매점명·주소·코드·조직 정보는 포함하지 않는다.
  * 주변 업체 집계는 서울 강남·서초·마포 일대의 가상 샘플이며, 실제 상권 집계는
- * 정식 버전에서 카카오 로컬 API 등으로 교체한다. 고객 DB·개인정보는 수집하지 않는다.
+ * 정식 버전에서 카카오 로컬 API 등으로 교체한다. 서버로 고객 DB·개인정보를 수집하지 않으며, 입력·CSV 데이터는 현재 브라우저에만 저장될 수 있다.
  *
- * 관리자 콘솔이 사내 PC CSV 를 반영하면 아래 브라우저 저장소에 전체 목록을 펴고,
+ * 관리자 화면 미리보기에서 CSV를 반영하면 아래 브라우저 저장소에 전체 목록을 펴고,
  * 이 화면은 저장값이 있으면 샘플 대신 그것을 읽는다(서울 샘플은 관리자 기본값에 유지).
  *   lguSeg.businesses.v1   주변 업체 목록(관리자 반영본)
  *   lguSeg.stores.v1       판매점 계정 목록(관리자 반영본)
@@ -66,18 +58,18 @@
     { key: 'food', label: '음식', segment: 'smb', color: '#e6007e', note: '점심·주문 전화가 많은 시간대에 방문하면 반응이 좋습니다' },
     { key: 'cafe', label: '카페', segment: 'smb', color: '#f59e0b', note: '대기 손님용 와이파이·매장 음악·카드 단말을 함께 제안해 보세요' },
     { key: 'retail', label: '동네상점', segment: 'smb', color: '#2563eb', note: '카드 단말·매장 인터넷·CCTV 결합을 한 번에 제안하기 좋습니다' },
-    { key: 'service', label: '서비스', segment: 'smb', color: '#16a34a', note: '예약 전화·대표번호·문자 발송을 묶으면 상담이 쉬워집니다' },
-    { key: 'corp', label: '소규모법인', segment: 'smb', color: '#7c3aed', note: '회선 수·인터넷·법인 휴대폰을 합친 절감액부터 확인해 드리세요' },
+    { key: 'service', label: '서비스', segment: 'smb', color: '#16a34a', note: '예약 전화·대표번호·문자 안내 방식을 상담 항목으로 확인해 보세요' },
+    { key: 'corp', label: '소규모법인', segment: 'smb', color: '#7c3aed', note: '회선 수·인터넷·법인 휴대폰 조건을 먼저 확인해 보세요' },
 
     { key: 'academy', label: '학원·교육', segment: 'kids', color: '#f08c00', note: '학부모 안내·원생 위치확인·교직원 요금제를 함께 제안해 보세요' },
     { key: 'daycare', label: '어린이집·유치원', segment: 'kids', color: '#16a34a', note: '원내 CCTV·비상연락망·학부모 알림을 제안하기 좋습니다' },
     { key: 'kidsplay', label: '키즈카페·놀이', segment: 'kids', color: '#e6007e', note: '매장 와이파이·CCTV·방문 고객 이벤트를 함께 제안해 보세요' },
     { key: 'kidshop', label: '아동용품·의류', segment: 'kids', color: '#0ea5e9', note: '가족 결합·키즈폰·매장 인터넷을 한 번에 안내해 보세요' },
 
-    { key: 'foreignfood', label: '외국인 식당·마트', segment: 'foreign', color: '#2563eb', note: '다국어 안내·국제전화·외국인 전용 요금제를 제안해 보세요' },
-    { key: 'multiculture', label: '다문화·지원기관', segment: 'foreign', color: '#16a34a', note: '다국어 상담·가족 결합·선불 요금제를 안내하기 좋습니다' },
-    { key: 'foreignwork', label: '외국인 근로자 사업장', segment: 'foreign', color: '#7c3aed', note: '외국인 근로자 단체 가입·국제전화·비대면 개통을 제안해 보세요' },
-    { key: 'studyabroad', label: '유학·행정 서비스', segment: 'foreign', color: '#f59e0b', note: '유학생 비대면 개통·로밍·국제전화를 안내해 보세요' }
+    { key: 'foreignfood', label: '외국인 식당·마트', segment: 'foreign', color: '#2563eb', note: '안내 가능 언어·국제전화 요금·요금제 조건을 확인해 보세요' },
+    { key: 'multiculture', label: '다문화·지원기관', segment: 'foreign', color: '#16a34a', note: '상담 가능 언어·가족 결합 가능 여부·선불 요금제 조건을 확인해 보세요' },
+    { key: 'foreignwork', label: '외국인 근로자 사업장', segment: 'foreign', color: '#7c3aed', note: '단체 가입 가능 여부·국제전화 요금·개통 절차를 확인해 보세요' },
+    { key: 'studyabroad', label: '유학·행정 서비스', segment: 'foreign', color: '#f59e0b', note: '개통 절차·로밍·국제전화 요금을 확인해 보세요' }
   ];
 
   var STATUSES = [
@@ -94,16 +86,15 @@
     { key: 'booked', label: '예약확정', cls: 'open' }
   ];
 
-  /* 접속 판매점: 실제 판매점리스트에서 발췌한 서울 강남 1곳(로그인 아이디 seg-gangnam은
-     기존 체험 계정 그대로 둔다). posCode·agency·org는 리스트 원본 값이다. */
+  /* 접속 판매점: 시연용 가상 판매점이다. 실제 판매점 정보가 아니다. */
   var STORE = {
-    id: 'seg-gangnam',
-    name: '강남 핸드폰 성지',
-    address: '서울특별시 강남구 테헤란로 101 1층 D-24호 (역삼동, 이즈타워)',
-    posCode: 'P397563',
-    agency: '(주)동원아이티',
-    agencyType: '창업지원3',
-    org: '강북도매영업팀'
+    id: 'demo-store-a',
+    name: '샘플판매점 A (강남)',
+    address: '서울특별시 강남구 샘플로 1 (가상 주소)',
+    posCode: 'SAMPLE-POS-01',
+    agency: '샘플대리점 A',
+    agencyType: '샘플유형',
+    org: '샘플조직 A'
   };
 
   function catSegment(key) {
@@ -113,7 +104,7 @@
 
   /* 샘플 업체: 서울 강남·서초·마포 등 서울 일대의 가상 업체다(실제 상호·주소 아님).
      dx/dy는 판매점(강남점) 기준 동/북 방향 미터 오프셋.
-     앞선 54곳(소상공인·소규모법인) + 키즈 32곳 + 외국인 32곳 = 118곳. */
+     소상공인·소규모법인 56곳 + 키즈 32곳 + 외국인 32곳 = 서울 가상 샘플 120곳. */
   var SAMPLE_SMB = [
     ['역삼분식', 'food', '서울 강남구 테헤란로2길 14', 120, 40], ['테헤란밥상', 'food', '서울 강남구 테헤란로4길 21', -210, 90],
     ['역삼치킨', 'food', '서울 강남구 역삼로 158', 260, -140], ['강남대로횟집', 'food', '서울 강남구 강남대로 382', -80, -320],
@@ -213,7 +204,7 @@
     {
       id: 'post-2', kind: 'policy', segment: 'smb', date: '2026-12-16',
       title: '[정책] 12월 법인 결합 상품 정책 안내 (샘플)',
-      body: '샘플 게시글입니다. 실제 정책 내용은 도매연구소팀이 등록합니다. 결합 할인 조건과 개통 절차를 이곳에서 공유합니다.'
+      body: '샘플 게시글입니다. 실제 정책 내용은 도매연구소팀이 등록합니다. 결합 가능 여부·요금 조건과 개통 절차는 확정 정책으로 교체해 공유합니다. (샘플 내용)'
     },
     {
       id: 'post-3', kind: 'edu', segment: 'smb', date: '2026-12-10',
@@ -233,97 +224,94 @@
     {
       id: 'post-6', kind: 'edu', segment: 'foreign', date: '2026-12-17',
       title: '[교육] 2027 외국인 SEG — 외국인 상권·근로자 사업장 공략 가이드',
-      body: '외국인 밀집 상권은 식당·마트·행정사가 모여 있어 한 곳을 개통하면 옆 가게 소개가 잘 이뤄집니다. 외국인 근로자 사업장은 사업주에게 단체 가입·월 일괄 청구·국제전화 혜택을 설명하고, 근로자에게는 다국어 안내와 비대면 개통 절차를 준비해 가세요. (샘플 내용)'
+      body: '외국인 밀집 상권은 식당·마트·행정사가 모여 있어 한 곳을 개통하면 옆 가게 소개가 잘 이뤄집니다. 외국인 근로자 사업장은 사업주에게 단체 가입 가능 여부·청구 방식·국제전화 요금을 확인해 설명하고, 근로자에게는 안내 가능 언어와 개통 절차를 먼저 확인해 안내하세요. (샘플 내용 · 확정 정책 아님)'
     },
     {
       id: 'post-7', kind: 'policy', segment: 'smb', date: '2026-12-18',
-      title: '[정책] SK·KT·알뜰폰 대비 LG U+ 소상공인·법인 강점 (샘플)',
-      body: '자료실 상단 비교표의 소상공인·소규모법인 항목을 현장에서 그대로 설명할 수 있게 정리한 요약입니다. 매장 인터넷·대표전화·CCTV 결합, 법인 회선 묶음, 개통·AS 대응을 중심으로 상담합니다. (샘플 내용 · 정책 변동 시 도매연구소팀 확정본으로 교체)'
+      title: '[샘플] 소상공인·법인 통신 상담 항목 예시 (확정 정책 아님)',
+      body: '자료실 상단 상담 항목 예시의 요약입니다. 매장 인터넷·대표전화·CCTV, 법인 회선, 개통·AS 조건은 실제 정책과 요금을 확인한 뒤 상담하세요. (샘플 내용 · 확정 정책 아님)'
     },
     {
       id: 'post-8', kind: 'policy', segment: 'kids', date: '2026-12-18',
-      title: '[정책] SK·KT·알뜰폰 대비 LG U+ 키즈 강점 (샘플)',
-      body: '자료실 상단 비교표의 키즈 항목을 학원·어린이집·학부모 상담에 맞게 정리한 요약입니다. 키즈 전용 요금제·위치 확인·가족 결합·원내 인터넷·CCTV를 중심으로 상담합니다. (샘플 내용 · 정책 변동 시 도매연구소팀 확정본으로 교체)'
+      title: '[샘플] 키즈 통신 상담 항목 예시 (확정 정책 아님)',
+      body: '자료실 상단 상담 항목 예시의 요약입니다. 키즈 요금제·위치 확인·가족 결합·원내 인터넷·CCTV 조건은 실제 정책을 확인한 뒤 상담하세요. (샘플 내용 · 확정 정책 아님)'
     },
     {
       id: 'post-9', kind: 'policy', segment: 'foreign', date: '2026-12-18',
-      title: '[정책] SK·KT·알뜰폰 대비 LG U+ 외국인 강점 (샘플)',
-      body: '자료실 상단 비교표의 외국인 항목을 다국어 상담·국제전화·외국인 근로자 단체 가입 관점에서 정리한 요약입니다. (샘플 내용 · 정책 변동 시 도매연구소팀 확정본으로 교체)'
+      title: '[샘플] 외국인 통신 상담 항목 예시 (확정 정책 아님)',
+      body: '자료실 상단 상담 항목 예시의 요약입니다. 안내 가능 언어·국제전화 요금·단체 가입 가능 여부는 실제 정책을 확인한 뒤 상담하세요. (샘플 내용 · 확정 정책 아님)'
     }
   ];
 
-  /* 세그먼트별 SK·KT·알뜰폰 대비 LG U+ 강점 비교표(샘플).
-     화면의 비교표와 바로 복사하는 상담 멘트에 쓴다. */
+  /* 세그먼트별 통신 상담 항목 예시(샘플·확정 정책 아님). 경쟁사 우열을 단정하지 않는다. */
   var COMPARISONS = {
     smb: {
       title: '소상공인·소규모법인',
       rows: [
-        { item: '매장 인터넷·와이파이', lgu: '매장 전용 인터넷 + 공유기 설치, 매장 전화·CCTV와 결합 할인', sk: 'B 인터넷 별도, 매장 결합 상품 분리', kt: '비즈 인터넷 별도, 결합 상품 분리', mvno: '인터넷 결합 상품 거의 없음', win: 'lgu' },
-        { item: '매장 CCTV', lgu: 'U+ CCTV 월 구독 + 설치 지원, 휴대폰 앱으로 실시간 확인', sk: '스마트 CCTV 별도 신청', kt: '올레 CCTV 별도 신청', mvno: '미제공', win: 'lgu' },
-        { item: '대표전화·법인 회선', lgu: '대표번호·법인 휴대폰·인터넷을 한 장부로 묶어 월 일괄 관리', sk: '법인 요금제 중심, 인터넷과 결합 조건 별도 확인', kt: '법인 요금제 중심, 인터넷과 결합 조건 별도 확인', mvno: '법인 대표번호·후불 관리 제한', win: 'lgu' },
-        { item: '개통·AS 대응', lgu: '직영·대리점 방문 즉시 개통, 담당 판매점이 직접 사후 관리', sk: '대리점 방문 개통', kt: '대리점 방문 개통', mvno: '온라인·셀프 개통 중심, 현장 AS 어려움', win: 'lgu' },
-        { item: '소상공인 맞춤 지원', lgu: '매장 규모에 맞춘 결합 상품 설계, 판매점 담당자 방문 상담', sk: '지점 상담 중심', kt: '지점 상담 중심', mvno: '요금제 단품 중심', win: 'lgu' }
+        { item: '매장 인터넷·와이파이', lgu: '상담 항목 예시: 설치 가능 여부·요금·결합 조건 확인', sk: '상담 시 확인', kt: '상담 시 확인', mvno: '상담 시 확인', win: '' },
+        { item: '매장 CCTV', lgu: '상담 항목 예시: 장비·설치·월 요금 조건 확인', sk: '상담 시 확인', kt: '상담 시 확인', mvno: '상담 시 확인', win: '' },
+        { item: '대표전화·법인 회선', lgu: '상담 항목 예시: 회선 수·청구 방식·약정 조건 확인', sk: '상담 시 확인', kt: '상담 시 확인', mvno: '상담 시 확인', win: '' },
+        { item: '개통·AS 대응', lgu: '상담 항목 예시: 개통 절차·방문 가능 범위·AS 조건 확인', sk: '상담 시 확인', kt: '상담 시 확인', mvno: '상담 시 확인', win: '' }
       ],
-      script: '사장님, LG유플러스 도매·판매점 담당자입니다. 매장 인터넷과 대표전화·CCTV를 함께 묶으면 따로 쓰실 때보다 월 통신비를 줄일 수 있는 경우가 많습니다. SK·KT 대비 CCTV는 설치·구독 형태로 바로 확인하실 수 있고, 알뜰폰은 매장 인터넷·대표번호 결합이 어렵습니다. 회선 수와 현재 쓰시는 인터넷만 알려주시면 2분 안에 절감액을 계산해 드리겠습니다.'
+      script: '[샘플 문구·확정 정책 아님] 사장님, 매장 인터넷·대표전화·CCTV와 법인 회선 조건을 현재 사용 형태에 맞춰 확인해 드릴 수 있습니다. 실제 요금·결합 가능 여부·설치 조건은 상담 시 확정해 안내드리겠습니다. 편한 방문 시간을 알려주세요.'
     },
     kids: {
       title: '키즈',
       rows: [
-        { item: '키즈 전용 요금제', lgu: '키즈 전용 요금제와 키즈폰 단말 라인업 운영', sk: '키즈 요금제·전용 단말 운영', kt: '키즈 요금제·전용 단말 운영', mvno: '저가 단품 요금제 중심, 전용 관리 기능 제한', win: 'lgu' },
-        { item: '위치 확인·안심 기능', lgu: '키즈폰 위치 확인·안심 알림을 앱에서 한 번에 관리', sk: '위치 확인 앱 별도 제공', kt: '위치 확인 앱 별도 제공', mvno: '기능 제공 범위 제한', win: 'lgu' },
-        { item: '가족 결합 할인', lgu: '학부모 회선과 키즈 회선을 가족 결합으로 묶어 할인', sk: '가족 결합 운영', kt: '가족 결합 운영', mvno: '가족 결합 거의 없음', win: 'lgu' },
-        { item: '학원·어린이집 매장 상품', lgu: '원내 인터넷·CCTV·비상연락망을 한 번에 설계, 학부모 안내 자료 지원', sk: '매장 인터넷·CCTV 별도 신청', kt: '매장 인터넷·CCTV 별도 신청', mvno: '매장 상품 미제공', win: 'lgu' },
-        { item: '개통·사후 관리', lgu: '담당 판매점이 방문 상담·개통·AS까지 연결', sk: '매장 방문 개통', kt: '매장 방문 개통', mvno: '온라인 개통 중심', win: 'lgu' }
+        { item: '키즈 요금제·단말', lgu: '상담 항목 예시: 요금제·단말·약정 조건 확인', sk: '상담 시 확인', kt: '상담 시 확인', mvno: '상담 시 확인', win: '' },
+        { item: '위치 확인·안심 기능', lgu: '상담 항목 예시: 기능 제공 범위·앱 조건 확인', sk: '상담 시 확인', kt: '상담 시 확인', mvno: '상담 시 확인', win: '' },
+        { item: '가족 결합', lgu: '상담 항목 예시: 결합 가능 회선·할인 조건 확인', sk: '상담 시 확인', kt: '상담 시 확인', mvno: '상담 시 확인', win: '' },
+        { item: '학원·어린이집 매장 상품', lgu: '상담 항목 예시: 원내 인터넷·CCTV 설치 가능 여부 확인', sk: '상담 시 확인', kt: '상담 시 확인', mvno: '상담 시 확인', win: '' }
       ],
-      script: '원장님, LG유플러스 도매·판매점 담당자입니다. 키즈 요금제와 키즈폰 위치 확인 기능은 학부모님이 가장 많이 물어보시는 부분이고, 학부모 회선과 가족 결합으로 묶으면 할인 폭이 커집니다. 원내 인터넷·CCTV·비상연락망도 한 번에 설계해 드릴 수 있어요. 원생 수와 학부모 안내 계획만 알려주시면 맞춤 제안서를 만들어 드리겠습니다.'
+      script: '[샘플 문구·확정 정책 아님] 원장님, 키즈 요금제·위치 확인 기능·가족 결합과 원내 인터넷·CCTV 조건을 실제 정책 기준으로 확인해 안내드리겠습니다. 원생 수와 학부모 안내 계획을 알려주시면 상담 항목을 정리해 드리겠습니다.'
     },
     foreign: {
       title: '외국인',
       rows: [
-        { item: '다국어 안내·상담', lgu: '영어·중국어·베트남어 안내 자료와 상담 지원', sk: '일부 언어 안내, 지점별 대응', kt: '일부 언어 안내, 지점별 대응', mvno: '다국어 상담 지원 제한', win: 'lgu' },
-        { item: '외국인 전용 요금제', lgu: '외국인 전용 요금제·선불 요금제 운영, 국제전화 혜택 결합', sk: '외국인 요금제 일부 운영', kt: '외국인 요금제 일부 운영', mvno: '저가 단품 중심, 국제전화 혜택 제한', win: 'lgu' },
-        { item: '외국인 근로자 단체 가입', lgu: '사업장 단위 단체 가입·월 일괄 청구·담당자 전담 창구', sk: '법인 단체 가입 별도 협의', kt: '법인 단체 가입 별도 협의', mvno: '단체 가입·일괄 청구 어려움', win: 'lgu' },
-        { item: '개통 편의', lgu: '외국인등록번호 기반 비대면 개통 절차 안내', sk: '대리점 방문 개통 중심', kt: '대리점 방문 개통 중심', mvno: '온라인 개통 절차 제한', win: 'lgu' },
-        { item: '국제전화·로밍', lgu: '무료 국제전화·모국 로밍 패스를 함께 안내', sk: '국제전화 부가 상품 별도', kt: '국제전화 부가 상품 별도', mvno: '로밍·국제전화 부가 상품 제한', win: 'lgu' }
+        { item: '안내 언어·상담', lgu: '상담 항목 예시: 안내 가능 언어·자료 제공 여부 확인', sk: '상담 시 확인', kt: '상담 시 확인', mvno: '상담 시 확인', win: '' },
+        { item: '요금제 조건', lgu: '상담 항목 예시: 가입 자격·요금·약정 조건 확인', sk: '상담 시 확인', kt: '상담 시 확인', mvno: '상담 시 확인', win: '' },
+        { item: '사업장 단체 가입', lgu: '상담 항목 예시: 단체 가입 가능 여부·청구 방식 확인', sk: '상담 시 확인', kt: '상담 시 확인', mvno: '상담 시 확인', win: '' },
+        { item: '개통 절차', lgu: '상담 항목 예시: 필요 서류·방문/비대면 가능 여부 확인', sk: '상담 시 확인', kt: '상담 시 확인', mvno: '상담 시 확인', win: '' },
+        { item: '국제전화·로밍', lgu: '상담 항목 예시: 국제전화·로밍 요금과 제공 조건 확인', sk: '상담 시 확인', kt: '상담 시 확인', mvno: '상담 시 확인', win: '' }
       ],
-      script: '대표님, LG유플러스 도매·판매점 담당자입니다. 외국인 근로자분들은 국제전화와 모국 로밍 혜택을 많이 찾으시는데, 외국인 전용 요금제와 함께 사업장 단체 가입으로 월 일괄 청구까지 처리해 드릴 수 있습니다. 영어·중국어·베트남어 안내 자료도 준비되어 있어요. 근로자 수와 국적 구성을 알려주시면 견적을 정리해 드리겠습니다.'
+      script: '[샘플 문구·확정 정책 아님] 대표님, 외국인 근로자 요금제·단체 가입 가능 여부·국제전화 요금·안내 가능 언어를 실제 정책 기준으로 확인해 안내드리겠습니다. 근로자 수와 필요한 안내 언어를 알려주세요.'
     }
   };
 
   /* 세그먼트별 1인 근무 판매점주용 문자·전화 멘트 기본 문구 */
   var OUTREACH = {
     smb: {
-      sms: '{name} 사장님, 안녕하세요. LG유플러스 {store} 담당자입니다. 매장 인터넷·대표전화·법인 휴대폰을 함께 묶으면 월 통신비를 줄일 수 있어요. 2분이면 절감액 확인해 드립니다. 방문 가능한 시간 편하실 때 알려주세요.',
-      call: '{name} 사장님, 안녕하세요. LG유플러스 {store} 담당자입니다. 매장에서 {distance} 거리에 계셔서 인사드렸어요. 인터넷·전화·CCTV를 함께 쓰시면 결합으로 절감되는 경우가 많아 1분만 확인해 드려도 될까요?'
+      sms: '[샘플 문구·확정 정책 아님] {name} 사장님, 안녕하세요. LG유플러스 {store} 담당자입니다. 매장 인터넷·대표전화·법인 휴대폰 조건을 현재 사용 형태에 맞춰 확인해 드릴 수 있습니다. 실제 요금과 결합 가능 여부는 상담 시 안내드리겠습니다. 방문 가능한 시간을 알려주세요.',
+      call: '[샘플 문구·확정 정책 아님] {name} 사장님, 안녕하세요. LG유플러스 {store} 담당자입니다. 매장에서 {distance} 거리에 계셔서 인사드렸어요. 인터넷·전화·CCTV 조건을 실제 정책 기준으로 확인해 안내드려도 될까요?'
     },
     kids: {
-      sms: '{name} 원장님, 안녕하세요. LG유플러스 {store} 담당자입니다. 키즈 요금제·키즈폰 위치 확인과 학부모 가족 결합, 원내 인터넷·CCTV를 한 번에 제안해 드릴 수 있어요. 원생 수만 알려주시면 맞춤 견적 보내드리겠습니다.',
-      call: '{name} 원장님, 안녕하세요. LG유플러스 {store} 담당자입니다. {distance} 거리에서 인사드렸어요. 학부모님이 많이 찾으시는 키즈 요금제와 위치 확인, 원내 인터넷·CCTV 결합을 1분만 설명드려도 될까요?'
+      sms: '[샘플 문구·확정 정책 아님] {name} 원장님, 안녕하세요. LG유플러스 {store} 담당자입니다. 키즈 요금제·위치 확인 기능·가족 결합과 원내 인터넷·CCTV 조건을 실제 정책 기준으로 확인해 안내드리겠습니다.',
+      call: '[샘플 문구·확정 정책 아님] {name} 원장님, 안녕하세요. LG유플러스 {store} 담당자입니다. {distance} 거리에서 인사드렸어요. 키즈 요금제와 위치 확인, 원내 인터넷·CCTV 조건을 확인해 안내드려도 될까요?'
     },
     foreign: {
-      sms: '{name} 대표님, 안녕하세요. LG유플러스 {store} 담당자입니다. 외국인 근로자 단체 가입·국제전화 혜택·다국어 안내를 한 번에 준비해 드릴 수 있어요. 근로자 수와 국적만 알려주시면 견적 정리해 드리겠습니다.',
-      call: '{name} 대표님, 안녕하세요. LG유플러스 {store} 담당자입니다. {distance} 거리에서 인사드렸어요. 외국인 전용 요금제와 근로자 단체 가입, 국제전화 혜택을 1분만 안내드려도 될까요?'
+      sms: '[샘플 문구·확정 정책 아님] {name} 대표님, 안녕하세요. LG유플러스 {store} 담당자입니다. 외국인 근로자 단체 가입 가능 여부·국제전화 요금·안내 가능 언어를 실제 정책 기준으로 확인해 안내드리겠습니다.',
+      call: '[샘플 문구·확정 정책 아님] {name} 대표님, 안녕하세요. LG유플러스 {store} 담당자입니다. {distance} 거리에서 인사드렸어요. 요금제와 단체 가입 가능 여부, 국제전화 요금을 확인해 안내드려도 될까요?'
     }
   };
 
   /* 18~24개월 차 기변 대상 서울 샘플. 기준일 2026-12-18 기준 12곳이 18~24개월 차에 들어온다.
      실제 서비스에서는 사내 PC 개통실적 CSV 를 업로드해 이 목록을 채운다. */
   var RENEWAL_SAMPLE = [
-    { id: 'rn-1', name: '(주)서초물산', segment: 'smb', openedAt: '2024-12-05', device: '갤럭시 S24+', plan: '법인 100GB', lines: 8, storeName: '강남 핸드폰 성지', contact: '02-555-0101', address: '서울 서초구 효령로 210', dx: -2900, dy: -500 },
-    { id: 'rn-2', name: '(주)합정테크', segment: 'smb', openedAt: '2024-12-20', device: '아이폰 16 프로', plan: '법인 150GB', lines: 5, storeName: '강남 핸드폰 성지', contact: '02-555-0102', address: '서울 마포구 동교로 130', dx: -8600, dy: 3000 },
-    { id: 'rn-3', name: '대치탑영어학원', segment: 'kids', openedAt: '2025-01-08', device: '아이패드 + 키즈폰', plan: '키즈 55', lines: 12, storeName: '강남 핸드폰 성지', contact: '02-555-0103', address: '서울 강남구 영동대로 220', dx: 1900, dy: 1100 },
-    { id: 'rn-4', name: '(주)한빛제조', segment: 'foreign', openedAt: '2025-01-22', device: '갤럭시 A56', plan: '외국인 근로자 요금제', lines: 22, storeName: '강남 핸드폰 성지', contact: '02-555-0104', address: '서울 강남구 학동로 240', dx: -820, dy: 1150 },
-    { id: 'rn-5', name: '해맑은어린이집', segment: 'kids', openedAt: '2025-02-14', device: '갤럭시 S24', plan: '키즈 55', lines: 3, storeName: '강남 핸드폰 성지', contact: '02-555-0105', address: '서울 강남구 테헤란로1길 18', dx: -170, dy: 150 },
-    { id: 'rn-6', name: '(주)정우식품', segment: 'smb', openedAt: '2025-03-04', device: '아이폰 15', plan: '법인 100GB', lines: 6, storeName: '강남 핸드폰 성지', contact: '02-555-0106', address: '서울 서초구 효령로 88', dx: -1380, dy: -640 },
-    { id: 'rn-7', name: '서울비즈니스이민행정사', segment: 'foreign', openedAt: '2025-03-18', device: '갤럭시 S25', plan: '5G 스탠다드', lines: 2, storeName: '강남 핸드폰 성지', contact: '02-555-0107', address: '서울 강남구 테헤란로2길 12', dx: -110, dy: -290 },
-    { id: 'rn-8', name: '(주)동아물류', segment: 'smb', openedAt: '2025-04-02', device: '갤럭시 S24', plan: '법인 100GB', lines: 11, storeName: '강남 핸드폰 성지', contact: '02-555-0108', address: '서울 강남구 삼성로 320', dx: 4200, dy: -2100 },
-    { id: 'rn-9', name: '리틀별영어학원', segment: 'kids', openedAt: '2025-04-16', device: '아이패드', plan: '키즈 55', lines: 4, storeName: '강남 핸드폰 성지', contact: '02-555-0109', address: '서울 강남구 테헤란로 118', dx: 130, dy: -120 },
-    { id: 'rn-10', name: '(주)성수글로벌제조', segment: 'foreign', openedAt: '2025-05-07', device: '갤럭시 A56', plan: '외국인 근로자 요금제', lines: 18, storeName: '강남 핸드폰 성지', contact: '02-555-0110', address: '서울 성동구 성수이로 60', dx: 4400, dy: 950 },
-    { id: 'rn-11', name: '(주)한강유통', segment: 'smb', openedAt: '2025-05-21', device: '아이폰 16', plan: '법인 150GB', lines: 7, storeName: '강남 핸드폰 성지', contact: '02-555-0111', address: '서울 강남구 언주로 425', dx: 2600, dy: -1300 },
-    { id: 'rn-12', name: '주니어코딩랩', segment: 'kids', openedAt: '2025-06-11', device: '갤럭시 S25', plan: '키즈 55', lines: 2, storeName: '강남 핸드폰 성지', contact: '02-555-0112', address: '서울 강남구 테헤란로 205', dx: 60, dy: 620 },
-    { id: 'rn-13', name: '(주)미래전자', segment: 'smb', openedAt: '2025-08-14', device: '갤럭시 S24', plan: '법인 100GB', lines: 4, storeName: '강남 핸드폰 성지', contact: '02-555-0113', address: '서울 광진구 워커힐로 177', dx: 9200, dy: 3900 },
-    { id: 'rn-14', name: '(주)서강건설', segment: 'smb', openedAt: '2024-10-02', device: '아이폰 15', plan: '법인 100GB', lines: 9, storeName: '강남 핸드폰 성지', contact: '02-555-0114', address: '서울 마포구 서강로 75', dx: -8800, dy: -800 },
-    { id: 'rn-15', name: '이태원할랄마켓', segment: 'foreign', openedAt: '2025-06-27', device: '갤럭시 A56', plan: '외국인 요금제', lines: 2, storeName: '강남 핸드폰 성지', contact: '02-555-0115', address: '서울 용산구 이태원로 120', dx: -3100, dy: 3100 }
+    { id: 'rn-1', name: '(주)서초물산', segment: 'smb', openedAt: '2024-12-05', device: '갤럭시 S24+', plan: '법인 100GB', lines: 8, storeName: '샘플판매점 A (강남)', contact: '02-555-0101', address: '서울 서초구 효령로 210', dx: -2900, dy: -500 },
+    { id: 'rn-2', name: '(주)합정테크', segment: 'smb', openedAt: '2024-12-20', device: '아이폰 16 프로', plan: '법인 150GB', lines: 5, storeName: '샘플판매점 A (강남)', contact: '02-555-0102', address: '서울 마포구 동교로 130', dx: -8600, dy: 3000 },
+    { id: 'rn-3', name: '대치탑영어학원', segment: 'kids', openedAt: '2025-01-08', device: '아이패드 + 키즈폰', plan: '키즈 55', lines: 12, storeName: '샘플판매점 A (강남)', contact: '02-555-0103', address: '서울 강남구 영동대로 220', dx: 1900, dy: 1100 },
+    { id: 'rn-4', name: '(주)한빛제조', segment: 'foreign', openedAt: '2025-01-22', device: '갤럭시 A56', plan: '외국인 근로자 요금제', lines: 22, storeName: '샘플판매점 A (강남)', contact: '02-555-0104', address: '서울 강남구 학동로 240', dx: -820, dy: 1150 },
+    { id: 'rn-5', name: '해맑은어린이집', segment: 'kids', openedAt: '2025-02-14', device: '갤럭시 S24', plan: '키즈 55', lines: 3, storeName: '샘플판매점 A (강남)', contact: '02-555-0105', address: '서울 강남구 테헤란로1길 18', dx: -170, dy: 150 },
+    { id: 'rn-6', name: '(주)정우식품', segment: 'smb', openedAt: '2025-03-04', device: '아이폰 15', plan: '법인 100GB', lines: 6, storeName: '샘플판매점 A (강남)', contact: '02-555-0106', address: '서울 서초구 효령로 88', dx: -1380, dy: -640 },
+    { id: 'rn-7', name: '서울비즈니스이민행정사', segment: 'foreign', openedAt: '2025-03-18', device: '갤럭시 S25', plan: '5G 스탠다드', lines: 2, storeName: '샘플판매점 A (강남)', contact: '02-555-0107', address: '서울 강남구 테헤란로2길 12', dx: -110, dy: -290 },
+    { id: 'rn-8', name: '(주)동아물류', segment: 'smb', openedAt: '2025-04-02', device: '갤럭시 S24', plan: '법인 100GB', lines: 11, storeName: '샘플판매점 A (강남)', contact: '02-555-0108', address: '서울 강남구 삼성로 320', dx: 4200, dy: -2100 },
+    { id: 'rn-9', name: '리틀별영어학원', segment: 'kids', openedAt: '2025-04-16', device: '아이패드', plan: '키즈 55', lines: 4, storeName: '샘플판매점 A (강남)', contact: '02-555-0109', address: '서울 강남구 테헤란로 118', dx: 130, dy: -120 },
+    { id: 'rn-10', name: '(주)성수글로벌제조', segment: 'foreign', openedAt: '2025-05-07', device: '갤럭시 A56', plan: '외국인 근로자 요금제', lines: 18, storeName: '샘플판매점 A (강남)', contact: '02-555-0110', address: '서울 성동구 성수이로 60', dx: 4400, dy: 950 },
+    { id: 'rn-11', name: '(주)한강유통', segment: 'smb', openedAt: '2025-05-21', device: '아이폰 16', plan: '법인 150GB', lines: 7, storeName: '샘플판매점 A (강남)', contact: '02-555-0111', address: '서울 강남구 언주로 425', dx: 2600, dy: -1300 },
+    { id: 'rn-12', name: '주니어코딩랩', segment: 'kids', openedAt: '2025-06-11', device: '갤럭시 S25', plan: '키즈 55', lines: 2, storeName: '샘플판매점 A (강남)', contact: '02-555-0112', address: '서울 강남구 테헤란로 205', dx: 60, dy: 620 },
+    { id: 'rn-13', name: '(주)미래전자', segment: 'smb', openedAt: '2025-08-14', device: '갤럭시 S24', plan: '법인 100GB', lines: 4, storeName: '샘플판매점 A (강남)', contact: '02-555-0113', address: '서울 광진구 워커힐로 177', dx: 9200, dy: 3900 },
+    { id: 'rn-14', name: '(주)서강건설', segment: 'smb', openedAt: '2024-10-02', device: '아이폰 15', plan: '법인 100GB', lines: 9, storeName: '샘플판매점 A (강남)', contact: '02-555-0114', address: '서울 마포구 서강로 75', dx: -8800, dy: -800 },
+    { id: 'rn-15', name: '이태원할랄마켓', segment: 'foreign', openedAt: '2025-06-27', device: '갤럭시 A56', plan: '외국인 요금제', lines: 2, storeName: '샘플판매점 A (강남)', contact: '02-555-0115', address: '서울 용산구 이태원로 120', dx: -3100, dy: 3100 }
   ];
 
   var STATUS_KEY = 'lguSeg.statuses.v1';
@@ -405,6 +393,7 @@
         var stores = readJSON(STORES_KEY, null);
         if (Array.isArray(stores)) {
           var s = stores.filter(function (x) { return x && x.loginId === loginId; })[0];
+          if (s && /^store-[1-5]$/.test(s.id || '')) return Promise.resolve(STORE);
           if (s) {
             return Promise.resolve({
               id: s.id || 'seg-store', name: s.name, address: s.address || '',
